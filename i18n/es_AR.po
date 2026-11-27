@@ -1997,6 +1997,12 @@ msgstr "Solo el dueño del hallazgo puede verificar las acciones."
 
 #. module: iso_sgc
 #. odoo-python
+#: code:addons/iso_sgc/models/iso_finding.py:0
+msgid "Only the analysis responsible can write the cause analysis."
+msgstr "Solo el responsable del análisis puede escribir el análisis de causa."
+
+#. module: iso_sgc
+#. odoo-python
 #: code:addons/iso_sgc/models/iso_finding_action.py:0
 msgid "Only the planner can change what, who or when of an action."
 msgstr "Solo quien planifica puede cambiar qué, quién o cuándo de una acción."
