@@ -52,7 +52,7 @@ stateDiagram-v2
     aprobacion_final --> rechazada: aprobador final rechaza
 ```
 
-1. **Borrador:** el creador completa la propuesta, marca las áreas que aplican, elige revisor de cada una y fija la fecha límite.
+1. **Borrador:** el creador completa la propuesta, marca las áreas que aplican, elige revisor de cada una y fija la fecha límite (general, y opcionalmente una propia por área). Al menos un área tiene que aplicar.
 2. **Revisión:** cada revisor responde *Aplica* (Sí/No/N/A) y, si es Sí, *Requiere acción*. Cada acción requerida se crea desde su fila.
    Solo el revisor asignado decide (ni siquiera un admin; un admin puede *reasignar* al revisor).
    **Aprobar** exige todo respondido y todas las acciones creadas; **rechazar** no exige nada.

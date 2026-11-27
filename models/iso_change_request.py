@@ -237,11 +237,12 @@ class IsoChangeRequest(models.Model):
                 raise ValidationError(
                     self.env._("Select the reviewer of: %s.", ", ".join(missing.mapped("area_id.name"))),
                 )
-            if not r.review_deadline:
+            # Each area may have its own deadline; the general one fills in the areas that have none.
+            if any(not (v.date_deadline or r.review_deadline) for v in active):
                 raise ValidationError(self.env._("Set the review deadline."))
             for v in r.review_ids:
                 if v.applies:
-                    v._transition({"state": "pending", "date_deadline": r.review_deadline})
+                    v._transition({"state": "pending", "date_deadline": v.date_deadline or r.review_deadline})
                 else:
                     # Non-applicable areas are approved automatically (legacy).
                     v._transition({"state": "approved", "user_id": False, "date_deadline": False})
@@ -251,7 +252,7 @@ class IsoChangeRequest(models.Model):
             for v in active:
                 r.sudo().activity_schedule(
                     "mail.mail_activity_data_todo",
-                    date_deadline=r.review_deadline,
+                    date_deadline=v.date_deadline,
                     user_id=v.user_id.id,
                     summary=self.env._("Review %s for %s", v.area_id.name, r.name),
                 )
@@ -414,7 +415,7 @@ class IsoChangeReview(models.Model):
 
     def write(self, vals):
         """Reviews change only through the workflow; see `_check_edit_rights` for who may edit which field."""
-        self._check_protected(vals, {"state", "action_date", "area_id", "request_id", "date_deadline"})
+        self._check_protected(vals, {"state", "action_date", "area_id", "request_id"})
         if not self.env.context.get("iso_transition"):
             self._check_edit_rights(set(vals))
         old = {v.id: v.user_id for v in self}
@@ -441,10 +442,10 @@ class IsoChangeReview(models.Model):
                     if state not in ("draft", "pending_review") or (state != "draft" and v.state != "pending"):
                         raise UserError(self.env._("Only the reviewer of an open review can be reassigned."))
             return
-        if {"applies", "user_id"} & keys:
+        if {"applies", "user_id", "date_deadline"} & keys:
             for v in self:
                 if v.request_id.state != "draft" or not v.request_id._is_creator_or_admin():
-                    raise AccessError(self.env._("Areas and reviewers can only be set by the creator, in draft."))
+                    raise AccessError(self.env._("Areas, reviewers and deadlines can only be set by the creator, in draft."))
         if "comments" in keys:
             for v in self:
                 if self.env.user != v.user_id or v.request_id.state != "pending_review" or v.state != "pending":

@@ -169,7 +169,7 @@
                     <group string="Sector reviews">
                         <field name="review_deadline" readonly="not can_edit_definition" invisible="state != 'draft'"/>
                         <div class="text-muted" invisible="state != 'draft'" colspan="2">
-                            Tick the areas that must review this change and choose who reviews each. Areas left unticked are approved automatically.
+                            Tick the areas that must review this change and choose who reviews each. Areas left unticked are approved automatically. Each area can have its own deadline; the general review deadline applies to the areas without one.
                         </div>
                         <field name="review_ids" nolabel="1" colspan="2" readonly="state != 'draft' or not can_edit_definition">
                             <list create="0" delete="0" editable="bottom" decoration-success="state == 'approved' and applies"
@@ -177,7 +177,7 @@
                                 <field name="area_id" readonly="1"/>
                                 <field name="applies" widget="boolean_toggle"/>
                                 <field name="user_id" widget="many2one_avatar_user" readonly="not applies"/>
-                                <field name="date_deadline" readonly="1"/>
+                                <field name="date_deadline" readonly="not applies"/>
                                 <field name="state" widget="badge" readonly="1"/>
                             </list>
                         </field>
