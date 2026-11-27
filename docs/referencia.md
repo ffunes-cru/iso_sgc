@@ -240,6 +240,7 @@ ISO finding action.
 | `finding_id` | many2one → `iso.finding` | Finding | obligatorio |
 | `implementation_comment` | text | Implementation Comment |  |
 | `name` | text | Description | obligatorio |
+| `special_release_id` | many2one → `iso.special.release` | Special release | calculado; related `finding_id.special_release_id` |
 | `state` | selection | State | obligatorio; valores: `pending`, `finished`, `cancelled`, `rejected` |
 | `user_id` | many2one → `res.users` | Responsible | obligatorio |
 | `verification_comment` | text | Verification Comment |  |
@@ -319,10 +320,12 @@ Métodos públicos (`action_*`, invocables por RPC o desde botones) y quién los
 | `iso.change.review.line` | `action_link_action` | — | iso_change_request.py |
 | `iso.change.review.line` | `action_remove_action` | iso_change_request_views.xml | — |
 | `iso.finding` | `action_ids` | — | — |
+| `iso.finding` | `action_open_special_release` | iso_finding_views.xml | iso_finding_action.py |
 | `iso.finding` | `action_save_analysis` | iso_finding_views.xml | — |
 | `iso.finding.action` | `action_cancel_action` | iso_finding_views.xml | — |
 | `iso.finding.action` | `action_execute` | — | iso_finding_action.py |
 | `iso.finding.action` | `action_finish` | iso_finding_views.xml | — |
+| `iso.finding.action` | `action_open_special_release` | iso_finding_views.xml | iso_finding_action.py |
 | `iso.finding.action` | `action_reject` | iso_finding_views.xml | — |
 | `iso.finding.action` | `action_verify` | — | iso_finding_action.py |
 | `iso.finding.action` | `action_verify_nok` | iso_finding_views.xml | — |

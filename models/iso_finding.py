@@ -210,6 +210,19 @@ class IsoFinding(models.Model):
             f._transition({"state": "pending_action"})
         return True
 
+    def action_open_special_release(self):
+        """Go to the special release this finding was created for (from the finding or from the agenda)."""
+        self.ensure_one()
+        if not self.special_release_id:
+            raise UserError(self.env._("This finding is not linked to a special release."))
+        return {
+            "type": "ir.actions.act_window",
+            "res_model": "iso.special.release",
+            "res_id": self.special_release_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
     def _after_action_executed(self):
         """Re-evaluate the finding after an action left `pending`."""
         self.ensure_one()

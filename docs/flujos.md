@@ -38,6 +38,8 @@ stateDiagram-v2
 - La firma la da solo el aprobador asignado (o un admin); **rechazar exige comentario**.
 - Un administrador puede corregir una firma una vez enviada.
 - En borrador, el creador puede agregar acciones: cada una crea un hallazgo ya *pendiente de acción*.
+- **Si la liberación se rechaza** el flujo termina: se cancelan las acciones pendientes de sus hallazgos vinculados (se cierran sus tareas y queda una nota). Las acciones ya finalizadas no se tocan.
+- Desde el hallazgo o la acción vinculados, el botón *Ver liberación especial* lleva a la liberación (también desde la agenda).
 - Borrar una LE (solo admin) borra también sus hallazgos vinculados.
 
 ## Solicitud de cambio

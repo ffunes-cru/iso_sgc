@@ -25,10 +25,13 @@
                 <header>
                     <button name="action_save_analysis" type="object" string="Save analysis" class="btn-primary"
                             invisible="state != 'pending_analysis'"/>
+                    <button name="action_open_special_release" type="object" string="View special release"
+                            invisible="not special_release_id"/>
                     <field name="state" widget="statusbar"
                            statusbar_visible="pending_analysis,pending_action,pending_verification,completed"/>
                 </header>
                 <sheet>
+                    <field name="special_release_id" invisible="1"/>
                     <div class="alert alert-info mb-3" role="alert" invisible="not next_step">
                         <i class="fa fa-info-circle me-1" role="img" title="Information" aria-label="Information"/><field name="next_step" nolabel="1" class="d-inline"/>
                     </div>
@@ -109,9 +112,12 @@
                             invisible="state != 'finished' or verification_state != 'unverified'"/>
                     <button name="action_verify_nok" type="object" string="Not effective"
                             invisible="state != 'finished' or verification_state != 'unverified'"/>
+                    <button name="action_open_special_release" type="object" string="View special release"
+                            invisible="not special_release_id"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
+                    <field name="special_release_id" invisible="1"/>
                     <group>
                         <field name="finding_id" readonly="id"/>
                         <field name="name"/>

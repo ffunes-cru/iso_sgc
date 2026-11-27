@@ -235,6 +235,31 @@ class IsoSpecialRelease(models.Model):
                 r._transition({"state": new})
                 if new in ("approved", "rejected"):
                     r._notify_resolution(new)
+                if new == "rejected":
+                    r._cancel_linked_actions()
+
+    def _cancel_linked_actions(self):
+        """A rejected release ends the flow: cancel the pending actions of its linked findings.
+
+        Finished actions are not touched (they were carried out and still have to be verified).
+        """
+        self.ensure_one()
+        reason = self.env._("Special release %s was rejected.", self.name)
+        cancelled = self.env["iso.finding.action"]
+        for finding in self.linked_finding_ids.filtered(lambda f: f.state == "pending_action"):
+            pending = finding.action_ids.filtered(lambda a: a.state == "pending")
+            if not pending:
+                continue
+            pending.sudo().activity_unlink(["mail.mail_activity_data_todo"])
+            pending.sudo().with_context(iso_transition=True).write(
+                {"state": "cancelled", "implementation_comment": reason, "execution_date": fields.Datetime.now()},
+            )
+            finding._after_action_executed()
+            cancelled |= pending
+        if cancelled:
+            self.sudo().message_post(
+                body=self.env._("%s linked action(s) were cancelled because the release was rejected.", len(cancelled)),
+            )
 
     def _notify_resolution(self, state):
         """Tell the creator, approvers and Posventa the final resolution (once, on the transition)."""

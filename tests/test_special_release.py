@@ -226,6 +226,44 @@ class TestSpecialRelease(TransactionCase):
         self.assertEqual(f.action_ids.user_id, self.o)
         self.assertIn(r.name, f.description)
 
+    def test_rejection_cancels_pending_linked_actions(self):
+        """A rejected release ends the flow: its pending linked actions are cancelled and their to-dos closed."""
+        r = self._ready()
+        f1 = r.with_user(self.creator).action_add_linked_action("Reinspeccionar", self.o, self.today + timedelta(days=3))
+        f2 = r.with_user(self.creator).action_add_linked_action("Segregar", self.e, self.today + timedelta(days=3))
+        r.with_user(self.creator).action_send_for_approval()
+        self._row(r, "calidad").with_user(self.q).action_evaluate("rejected", "no cumple")
+        self.assertEqual(r.state, "rejected")
+        for f in (f1, f2):
+            self.assertEqual(f.action_ids.state, "cancelled")
+            self.assertEqual(f.state, "cancelled")
+            self.assertIn("rejected", f.action_ids.implementation_comment)
+            self.assertFalse(f.action_ids.activity_ids)
+        self.assertIn("2 linked action(s) were cancelled", r.message_ids[0].body)
+
+    def test_rejection_leaves_finished_actions_alone(self):
+        r = self._ready()
+        f_done = r.with_user(self.creator).action_add_linked_action("Hecha", self.o, self.today + timedelta(days=3))
+        f_open = r.with_user(self.creator).action_add_linked_action("Abierta", self.e, self.today + timedelta(days=3))
+        r.with_user(self.creator).action_send_for_approval()
+        f_done.action_ids.with_user(self.o).action_execute("finished", "listo")
+        self._row(r, "calidad").with_user(self.q).action_evaluate("rejected", "no cumple")
+        self.assertEqual(f_done.action_ids.state, "finished")
+        self.assertEqual(f_done.state, "pending_verification")
+        self.assertEqual(f_open.action_ids.state, "cancelled")
+
+    def test_open_special_release_from_finding_and_action(self):
+        r = self._release()
+        f = r.with_user(self.creator).action_add_linked_action("Reinspeccionar", self.o, self.today + timedelta(days=3))
+        for rec in (f, f.action_ids):
+            act = rec.with_user(self.o).action_open_special_release()
+            self.assertEqual((act["res_model"], act["res_id"]), ("iso.special.release", r.id))
+        plain = self.env["iso.finding"].with_user(self.creator).create(
+            {"origin": "x", "type": "t", "process": "p", "description": "d", "analysis_user_id": self.o.id},
+        )
+        with self.assertRaises(UserError):
+            plain.action_open_special_release()
+
     def test_linked_action_only_creator_and_only_in_draft(self):
         r = self._ready()
         with self.assertRaises(AccessError):
