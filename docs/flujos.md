@@ -8,7 +8,7 @@ Cada flujo avanza **solo** con los botones indicados. Entre paréntesis, quién 
 stateDiagram-v2
     [*] --> pendiente_analisis: crear (correctivo)
     [*] --> pendiente_accion: crear (mejora, sin análisis)
-    pendiente_analisis --> pendiente_accion: Guardar análisis<br/>(dueño, responsable del análisis, admin)
+    pendiente_analisis --> pendiente_accion: Guardar análisis<br/>(responsable del análisis, admin)
     pendiente_accion --> pendiente_verificacion: todas las acciones terminadas
     pendiente_accion --> rechazado: alguna acción rechazada (todas terminadas)
     pendiente_accion --> cancelado: todas canceladas
@@ -18,6 +18,7 @@ stateDiagram-v2
 
 | Quién | Qué | Condición |
 |---|---|---|
+| Responsable del análisis | Escribir y guardar el análisis de causa | Hallazgo *pendiente de análisis*; el dueño solo lo asigna y no puede hacerlo |
 | Responsable del análisis (correctivo) o dueño (mejora) | Agregar acciones | Hallazgo *pendiente de acción*; fecha límite no pasada |
 | Responsable de la acción | **Finalizar / Cancelar / Rechazar** con informe | Acción pendiente; el comentario es obligatorio |
 | Dueño | **Eficaz / No eficaz** por acción finalizada | Una vez por acción |

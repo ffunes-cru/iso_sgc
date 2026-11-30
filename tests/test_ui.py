@@ -95,7 +95,7 @@ class TestUI(TransactionCase):
             {"origin": "x", "type": "t", "process": "p", "description": "d", "analysis_user_id": self.analyst.id},
         )
         self.assertIn("cause analysis", f.next_step)
-        f.analysis_summary = "ok"
+        f.with_user(self.analyst).analysis_summary = "ok"
         f.with_user(self.analyst).action_save_analysis()
         self.assertIn("add the actions", f.next_step)
         a = self.env["iso.finding.action"].with_user(self.analyst).create(
