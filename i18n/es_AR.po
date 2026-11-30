@@ -453,6 +453,13 @@ msgstr ""
 
 #. module: iso_sgc
 #. odoo-python
+#: code:addons/iso_sgc/models/iso_change_request.py:0
+msgid "Areas, reviewers and deadlines can only be set by the creator, in draft."
+msgstr ""
+"Las áreas, los revisores y los plazos solo puede definirlos el creador, en borrador."
+
+#. module: iso_sgc
+#. odoo-python
 #: code:addons/iso_sgc/models/iso_calendar_wizard.py:0
 msgid "Assign a responsible to every routine activity."
 msgstr "Asigne un responsable a cada actividad rutinaria."
@@ -2823,10 +2830,13 @@ msgstr "Esta firma no puede evaluarse ahora."
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_change_request_form
 msgid ""
 "Tick the areas that must review this change and choose who reviews each. "
-"Areas left unticked are approved automatically."
+"Areas left unticked are approved automatically. Each area can have its own "
+"deadline; the general review deadline applies to the areas without one."
 msgstr ""
 "Marque las áreas que deben revisar este cambio y elija quién revisa cada "
-"una. Las áreas sin marcar se aprueban automáticamente."
+"una. Las áreas sin marcar se aprueban automáticamente. Cada área puede tener "
+"su propio plazo; el plazo general de revisión rige para las áreas que no "
+"tengan uno."
 
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process_deliverable__name

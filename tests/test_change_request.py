@@ -120,6 +120,31 @@ class TestChangeRequest(TransactionCase):
         cr.with_user(self.creator).action_send_to_review()
         self.assertEqual(cr.state, "pending_review")
 
+    def test_each_area_can_have_its_own_deadline(self):
+        """An area's deadline is set by the creator in draft; the general one covers the areas without its own."""
+        cr = self._ready()
+        eng, qua = self._rev(cr, "ingenieria_procesos"), self._rev(cr, "calidad")
+        own = self.today + timedelta(days=2)
+        eng.with_user(self.creator).date_deadline = own
+        with self.assertRaises(AccessError):
+            qua.with_user(self.other).date_deadline = own
+        cr.with_user(self.creator).action_send_to_review()
+        self.assertEqual(eng.date_deadline, own)
+        self.assertEqual(qua.date_deadline, self.today + timedelta(days=7))
+        todos = {a.user_id: a.date_deadline for a in cr.activity_ids}
+        self.assertEqual(todos, {self.eng: own, self.qua: self.today + timedelta(days=7)})
+        with self.assertRaises(AccessError):  # once sent, the deadline is fixed
+            eng.with_user(self.creator).date_deadline = self.today + timedelta(days=9)
+
+    def test_send_works_with_deadlines_only_on_the_areas(self):
+        cr = self._cr()
+        for code, user in (("ingenieria_procesos", self.eng), ("calidad", self.qua)):
+            self._rev(cr, code).with_user(self.creator).write(
+                {"applies": True, "user_id": user.id, "date_deadline": self.today + timedelta(days=3)},
+            )
+        cr.with_user(self.creator).action_send_to_review()  # no general deadline needed
+        self.assertEqual(cr.state, "pending_review")
+
     def test_sending_sets_up_the_reviews(self):
         cr = self._sent()
         eng = self._rev(cr, "ingenieria_procesos")
