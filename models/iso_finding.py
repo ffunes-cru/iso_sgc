@@ -19,7 +19,7 @@ class IsoFinding(models.Model):
 
     _name = "iso.finding"
     _description = "ISO finding"
-    _inherit = ["mail.thread", "mail.activity.mixin", "iso.workflow.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "iso.workflow.mixin", "iso.attachment.mixin"]
     _order = "id desc"
     _mail_post_access = "read"  # anyone who can read a finding may comment on it
 

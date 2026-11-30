@@ -3031,3 +3031,69 @@ msgstr "No tiene ninguna firma pendiente en esta liberación."
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_change_request_form
 msgid "e.g. New welding jig on the Fertec line"
 msgstr "Ej.: Nueva plantilla de soldado en la línea Fertec"
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_abstract_attachments.py:0
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_attachment_mixin__attachment_count
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__attachment_count
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__attachment_count
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_action_form
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_form
+msgid "Attachments"
+msgstr "Adjuntos"
+
+#. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_attachment_mixin__diagram_url
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__diagram_url
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__diagram_url
+msgid "Diagram"
+msgstr "Diagrama"
+
+#. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_attachment_mixin__sheet_url
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__sheet_url
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__sheet_url
+msgid "Google Sheet"
+msgstr "Google Sheet"
+
+#. module: iso_sgc
+#: model:ir.model,name:iso_sgc.model_iso_attachment_mixin
+msgid "ISO attachments and links"
+msgstr "Adjuntos y enlaces ISO"
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_attachment_mixin__diagram_url
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__diagram_url
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_action__diagram_url
+msgid ""
+"Link to a diagram of this record (diagrams.net, Lucidchart…). To keep a "
+"file, attach it."
+msgstr "Enlace a un diagrama de este registro (diagrams.net, Lucidchart…). Para conservar un archivo, adjuntalo."
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_attachment_mixin__sheet_url
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__sheet_url
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_action__sheet_url
+msgid ""
+"Link to the spreadsheet that supports this record (Google Sheets, Excel "
+"online…)."
+msgstr "Enlace a la planilla que respalda este registro (Google Sheets, Excel online…)."
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_action_form
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_form
+msgid "Links"
+msgstr "Enlaces"
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_abstract_attachments.py:0
+msgid "Links must start with http:// or https://."
+msgstr "Los enlaces deben empezar con http:// o https://."
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_abstract_attachments.py:0
+msgid "res_model"
+msgstr "res_model"
