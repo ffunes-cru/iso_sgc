@@ -3,6 +3,8 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 
 MAX_DESCRIPTION = 2000
 PROTECTED_FIELDS = {"state", "is_verified", "verification_date", "owner_id"}
+# The cause analysis is written only by its responsible: the owner assigns who does it, but cannot do it.
+ANALYSIS_FIELDS = {"analysis_summary", "contingency_actions"}
 
 
 class IsoFinding(models.Model):
@@ -165,6 +167,10 @@ class IsoFinding(models.Model):
     def write(self, vals):
         """State-like fields can only change through the workflow; changing the analyst moves the analysis to-do."""
         self._check_protected(vals, PROTECTED_FIELDS)
+        if ANALYSIS_FIELDS & set(vals) and not self.env.context.get("iso_transition") and not self._is_iso_admin():
+            for f in self:
+                if self.env.user != f.analysis_user_id:
+                    raise AccessError(self.env._("Only the analysis responsible can write the cause analysis."))
         res = super().write(vals)
         if "analysis_user_id" in vals or "analysis_deadline" in vals:
             for f in self.filtered(lambda r: r.state == "pending_analysis"):
@@ -198,11 +204,11 @@ class IsoFinding(models.Model):
 
     # ---------------------------------------------------------------- workflow
     def action_save_analysis(self):
-        """Analysis done -> pending_action. Allowed to admin, owner and analyst."""
+        """Analysis done -> pending_action. Allowed to the analysis responsible and to admins (not to the owner)."""
         for f in self:
             if f.state != "pending_analysis":
                 raise UserError(self.env._("The finding is not pending analysis."))
-            if not (f._is_iso_admin() or self.env.user in (f.owner_id | f.analysis_user_id)):
+            if not (f._is_iso_admin() or self.env.user == f.analysis_user_id):
                 raise AccessError(self.env._("You are not allowed to save the analysis of this finding."))
             if not (f.analysis_summary or "").strip():
                 raise ValidationError(self.env._("The analysis summary is required."))
