@@ -42,7 +42,7 @@ class TestFindingWorkflow(TransactionCase):
 
     def _to_pending_action(self, f=None):
         f = f or self._finding()
-        f.analysis_summary = "Causa raíz"
+        f.with_user(self.analyst).analysis_summary = "Causa raíz"
         f.with_user(self.analyst).action_save_analysis()
         return f
 
@@ -79,13 +79,27 @@ class TestFindingWorkflow(TransactionCase):
     # -------------------------------------------------------------- analysis
     def test_analysis_permissions_and_transition(self):
         f = self._finding()
-        f.analysis_summary = "ok"
+        f.with_user(self.analyst).analysis_summary = "ok"
         with self.assertRaises(AccessError):
             f.with_user(self.other).action_save_analysis()
         f.with_user(self.analyst).action_save_analysis()
         self.assertEqual(f.state, "pending_action")
         with self.assertRaises(UserError):  # not pending analysis any more
             f.with_user(self.analyst).action_save_analysis()
+
+    def test_owner_cannot_do_the_analysis(self):
+        """The owner assigns the analyst but neither writes the analysis nor saves it; the analyst does."""
+        f = self._finding()
+        with self.assertRaises(AccessError):
+            f.with_user(self.owner).analysis_summary = "Lo hago yo"
+        f.with_user(self.analyst).analysis_summary = "Causa raíz"
+        with self.assertRaises(AccessError):
+            f.with_user(self.owner).action_save_analysis()
+        self.assertEqual(f.state, "pending_analysis")
+        f.with_user(self.analyst).action_save_analysis()
+        self.assertEqual(f.state, "pending_action")
+        with self.assertRaises(AccessError):  # actions are the analyst's to add
+            self._add(f, self.resp1, who=self.owner)
 
     def test_analysis_requires_summary(self):
         f = self._finding()
