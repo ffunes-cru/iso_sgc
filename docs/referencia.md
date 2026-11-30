@@ -211,11 +211,13 @@ ISO finding.
 | `analysis_deadline` | date | Analysis Deadline |  |
 | `analysis_summary` | text | Analysis Summary |  |
 | `analysis_user_id` | many2one → `res.users` | Analysis responsible |  |
+| `attachment_count` | integer | Attachments | calculado |
 | `category` | selection | Category | obligatorio; valores: `corrective`, `improvement` |
 | `change_request_id` | many2one → `iso.change.request` | Change request |  |
 | `company_id` | many2one → `res.company` | Company | obligatorio |
 | `contingency_actions` | text | Contingency Actions |  |
 | `description` | text | Description | obligatorio |
+| `diagram_url` | char | Diagram |  |
 | `finding_date` | date | Finding Date | obligatorio |
 | `is_verified` | boolean | Is Verified |  |
 | `name` | char | Number |  |
@@ -224,6 +226,7 @@ ISO finding.
 | `owner_id` | many2one → `res.users` | Owner | obligatorio |
 | `pending_user_ids` | many2many → `res.users` | Pending on | calculado y guardado |
 | `process` | char | Process |  |
+| `sheet_url` | char | Google Sheet |  |
 | `special_release_id` | many2one → `iso.special.release` | Special release |  |
 | `state` | selection | State | obligatorio; valores: `pending_analysis`, `pending_action`, `pending_verification`, `completed`, `cancelled`, `rejected` |
 | `type` | char | Type |  |
@@ -234,12 +237,15 @@ ISO finding action.
 
 | Campo | Tipo | Etiqueta | Notas |
 |---|---|---|---|
+| `attachment_count` | integer | Attachments | calculado |
 | `company_id` | many2one → `res.company` | Company | calculado y guardado; related `finding_id.company_id` |
 | `date_deadline` | date | Deadline | obligatorio |
+| `diagram_url` | char | Diagram |  |
 | `execution_date` | datetime | Execution Date |  |
 | `finding_id` | many2one → `iso.finding` | Finding | obligatorio |
 | `implementation_comment` | text | Implementation Comment |  |
 | `name` | text | Description | obligatorio |
+| `sheet_url` | char | Google Sheet |  |
 | `state` | selection | State | obligatorio; valores: `pending`, `finished`, `cancelled`, `rejected` |
 | `user_id` | many2one → `res.users` | Responsible | obligatorio |
 | `verification_comment` | text | Verification Comment |  |
@@ -320,6 +326,7 @@ Métodos públicos (`action_*`, invocables por RPC o desde botones) y quién los
 | `iso.change.review.line` | `action_remove_action` | iso_change_request_views.xml | — |
 | `iso.finding` | `action_ids` | — | — |
 | `iso.finding` | `action_save_analysis` | iso_finding_views.xml | — |
+| `iso.finding` | `action_view_attachments` | iso_finding_views.xml | — |
 | `iso.finding.action` | `action_cancel_action` | iso_finding_views.xml | — |
 | `iso.finding.action` | `action_execute` | — | iso_finding_action.py |
 | `iso.finding.action` | `action_finish` | iso_finding_views.xml | — |
@@ -327,6 +334,7 @@ Métodos públicos (`action_*`, invocables por RPC o desde botones) y quién los
 | `iso.finding.action` | `action_verify` | — | iso_finding_action.py |
 | `iso.finding.action` | `action_verify_nok` | iso_finding_views.xml | — |
 | `iso.finding.action` | `action_verify_ok` | iso_finding_views.xml | — |
+| `iso.finding.action` | `action_view_attachments` | iso_finding_views.xml | — |
 | `iso.special.release` | `action_add_linked_action` | — | iso_special_release_wizard.py |
 | `iso.special.release` | `action_confirm_posventa` | iso_special_release_views.xml | — |
 | `iso.special.release` | `action_send_for_approval` | iso_special_release_views.xml | — |

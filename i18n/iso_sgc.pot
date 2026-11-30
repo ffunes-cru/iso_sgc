@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-22 18:57+0000\n"
-"PO-Revision-Date: 2026-10-22 18:57+0000\n"
+"POT-Creation-Date: 2026-11-30 14:03+0000\n"
+"PO-Revision-Date: 2026-11-30 14:03+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -450,6 +450,17 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__message_attachment_count
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__message_attachment_count
 msgid "Attachment Count"
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_abstract_attachments.py:0
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_attachment_mixin__attachment_count
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__attachment_count
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__attachment_count
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_action_form
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_form
+msgid "Attachments"
 msgstr ""
 
 #. module: iso_sgc
@@ -924,7 +935,15 @@ msgid "Deviation Description"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_attachment_mixin__diagram_url
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__diagram_url
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__diagram_url
+msgid "Diagram"
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_activity_template__display_name
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_attachment_mixin__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_line__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process_deliverable__display_name
@@ -1162,6 +1181,13 @@ msgid "Frequency"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_attachment_mixin__sheet_url
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__sheet_url
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__sheet_url
+msgid "Google Sheet"
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar__has_message
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_task__has_message
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_request__has_message
@@ -1173,6 +1199,7 @@ msgstr ""
 
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_activity_template__id
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_attachment_mixin__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_line__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process_deliverable__id
@@ -1208,6 +1235,11 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model,name:iso_sgc.model_iso_calendar
 msgid "ISO annual planning"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model,name:iso_sgc.model_iso_attachment_mixin
+msgid "ISO attachments and links"
 msgstr ""
 
 #. module: iso_sgc
@@ -1505,6 +1537,24 @@ msgid "Line"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_attachment_mixin__diagram_url
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__diagram_url
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_action__diagram_url
+msgid ""
+"Link to a diagram of this record (diagrams.net, Lucidchart…). To keep a "
+"file, attach it."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_attachment_mixin__sheet_url
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__sheet_url
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_action__sheet_url
+msgid ""
+"Link to the spreadsheet that supports this record (Google Sheets, Excel "
+"online…)."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_request__linked_finding_ids
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_change_request_form
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_special_release_form
@@ -1522,6 +1572,18 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__linked_finding_ids
 msgid "Linked findings"
+msgstr ""
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_action_form
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_form
+msgid "Links"
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_abstract_attachments.py:0
+msgid "Links must start with http:// or https://."
 msgstr ""
 
 #. module: iso_sgc
@@ -2955,4 +3017,10 @@ msgstr ""
 #. module: iso_sgc
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_change_request_form
 msgid "e.g. New welding jig on the Fertec line"
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_abstract_attachments.py:0
+msgid "res_model"
 msgstr ""
