@@ -9,7 +9,7 @@ class IsoFindingAction(models.Model):
     """An action of a finding: reported by its responsible and verified by the finding's owner."""
     _name = "iso.finding.action"
     _description = "ISO finding action"
-    _inherit = ["mail.thread", "mail.activity.mixin", "iso.workflow.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "iso.workflow.mixin", "iso.attachment.mixin"]
     _order = "date_deadline, id"
     _mail_post_access = "read"
 

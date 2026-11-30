@@ -1,6 +1,7 @@
 # Odoo builds models in import order and ruff sorts these imports alphabetically: the abstract mixin
 # is named "iso_abstract_*" on purpose so that it always comes first.
 from . import (
+    iso_abstract_attachments,
     iso_abstract_workflow,
     iso_audit_process,
     iso_calendar,
