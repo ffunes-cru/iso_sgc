@@ -15,6 +15,7 @@ class IsoFindingAction(models.Model):
 
     finding_id = fields.Many2one("iso.finding", required=True, ondelete="cascade", index=True)
     company_id = fields.Many2one(related="finding_id.company_id", store=True)
+    special_release_id = fields.Many2one(related="finding_id.special_release_id", string="Special release")
     name = fields.Text("Description", required=True)
     user_id = fields.Many2one("res.users", "Responsible", required=True, tracking=True)
     date_deadline = fields.Date("Deadline", required=True, tracking=True)
@@ -109,6 +110,11 @@ class IsoFindingAction(models.Model):
         self.sudo().activity_feedback(["mail.mail_activity_data_todo"])
         self.finding_id._after_action_executed()
         return True
+
+    def action_open_special_release(self):
+        """Go to the special release behind this action (see `iso.finding.action_open_special_release`)."""
+        self.ensure_one()
+        return self.finding_id.action_open_special_release()
 
     def action_finish(self):
         """Report the action as finished (see `action_execute`)."""

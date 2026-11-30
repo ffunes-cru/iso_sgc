@@ -3097,3 +3097,27 @@ msgstr "Los enlaces deben empezar con http:// o https://."
 #: code:addons/iso_sgc/models/iso_abstract_attachments.py:0
 msgid "res_model"
 msgstr "res_model"
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_special_release.py:0
+msgid "%s linked action(s) were cancelled because the release was rejected."
+msgstr "Se cancelaron %s acción(es) vinculada(s) porque se rechazó la liberación."
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_special_release.py:0
+msgid "Special release %s was rejected."
+msgstr "Se rechazó la liberación especial %s."
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_finding.py:0
+msgid "This finding is not linked to a special release."
+msgstr "Este hallazgo no está vinculado a una liberación especial."
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_action_form
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_form
+msgid "View special release"
+msgstr "Ver liberación especial"
