@@ -50,3 +50,7 @@ Alcanza con crearla en Configuración → Áreas de solicitudes de cambio y carg
 2. Si la regla de registro es más amplia que el permiso real de un campo, **agregar la validación en el modelo** (`write` o el método de acción).
 3. Test con `with_user` que pruebe el caso permitido y el prohibido; ver `tests/test_security.py` y `tests/test_review_findings.py`.
 4. Actualizar [seguridad](seguridad.md).
+
+## Resolver un conflicto de merge
+
+Ver [Resolver conflictos](conflictos.md): paso a paso, y qué archivos generados se regeneran en vez de editarse.

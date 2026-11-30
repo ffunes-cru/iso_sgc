@@ -33,6 +33,7 @@ Leer en este orden. Los diagramas son [Mermaid](https://mermaid.js.org/).
 | [Seguridad](docs/seguridad.md) | Quién ve y hace qué, y cómo se garantiza. |
 | [Operación](docs/operacion.md) | Instalación, tests, traducciones, capturas, documentación y problemas comunes. |
 | [Recetas](docs/recetas.md) | Paso a paso para los cambios más habituales. |
+| [Resolver conflictos](docs/conflictos.md) | Qué hacer cuando un PR queda en conflicto con `main` (casi siempre son los archivos generados). |
 | [Referencia](docs/referencia.md) | **Generada** desde Odoo: modelos, campos, permisos y puntos de entrada. |
 | Sitio Doxygen | **Generado** con `scripts/docs.sh html`: estos documentos y el código con buscador y grafos de llamadas. |
 
