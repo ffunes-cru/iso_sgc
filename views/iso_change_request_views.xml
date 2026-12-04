@@ -82,8 +82,9 @@
                             <field name="sequence" column_invisible="1"/>
                             <field name="finding_id" column_invisible="1"/>
                             <field name="name" readonly="1"/>
-                            <field name="applies" readonly="not parent.can_decide or finding_id"/>
-                            <field name="requires_action" readonly="not parent.can_decide or applies != 'yes' or finding_id"/>
+                            <field name="applies" widget="selection_badge" readonly="not parent.can_decide or finding_id"/>
+                            <field name="requires_action" widget="selection_badge"
+                                   readonly="not parent.can_decide or applies != 'yes' or finding_id"/>
                             <field name="finding_id" readonly="1"/>
                             <field name="can_link" column_invisible="1"/>
                             <button name="%(action_iso_change_line_action_wizard)d" type="action" string="Create action"

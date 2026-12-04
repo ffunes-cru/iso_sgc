@@ -72,7 +72,7 @@ stateDiagram-v2
 ```
 
 1. **Borrador:** el creador completa la propuesta, marca las áreas que aplican, elige revisor de cada una y fija la fecha límite (general, y opcionalmente una propia por área). Al menos un área tiene que aplicar.
-2. **Revisión:** cada revisor responde *Aplica* (Sí/No/N/A) y, si es Sí, *Requiere acción*. Cada acción requerida se crea desde su fila.
+2. **Revisión:** cada revisor responde *Aplica* (Sí o No; empieza sin responder, así no se aprueba sin leer) y, si es Sí, *Requiere acción*. Cada acción requerida se crea desde su fila.
    Solo el revisor asignado decide (ni siquiera un admin; un admin puede *reasignar* al revisor).
    **Aprobar** exige todo respondido y todas las acciones creadas; **rechazar** no exige nada.
 3. **Aprobación final:** el creador (o un admin) designa al aprobador y la fecha; solo ese aprobador decide.
