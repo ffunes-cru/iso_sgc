@@ -201,6 +201,7 @@ ISO change request questionnaire line.
 |---|---|---|---|
 | `applies` | selection | Applies | valores: `yes`, `no` |
 | `can_link` | boolean | Can Link | calculado |
+| `can_remove` | boolean | Can Remove | calculado |
 | `finding_id` | many2one → `iso.finding` | Action |  |
 | `name` | char | Question | obligatorio |
 | `requires_action` | selection | Requires action | valores: `yes`, `no` |

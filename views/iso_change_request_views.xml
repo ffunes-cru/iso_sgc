@@ -73,9 +73,11 @@
                     </div>
                     <group>
                         <group>
-                            <field name="user_id" widget="many2one_avatar_user" groups="iso_sgc.group_iso_admin"/>
+                            <!-- An administrator may reassign an open review; nobody else changes these here. -->
+                            <field name="user_id" widget="many2one_avatar_user" groups="iso_sgc.group_iso_admin"
+                                   readonly="state != 'pending' or request_state not in ('draft', 'pending_review')"/>
                             <field name="user_id" widget="many2one_avatar_user" groups="!iso_sgc.group_iso_admin" readonly="1"/>
-                            <field name="date_deadline"/>
+                            <field name="date_deadline" readonly="1"/>
                         </group>
                         <group invisible="state != 'pending'">
                             <field name="unanswered_count" string="Questions to answer"/>
@@ -88,8 +90,9 @@
                                 Answer every question. For each <b>Applies: Yes</b> say whether it <b>requires an action</b>; then create
                                 the action with the button on its row. You can approve once everything is answered.
                             </div>
-                            <field name="line_ids">
+                            <field name="line_ids" class="o_iso_editable_table" readonly="not can_decide">
                                 <list editable="bottom" create="0" delete="0">
+                                    <field name="can_remove" column_invisible="1"/>
                                     <field name="sequence" column_invisible="1"/>
                                     <field name="finding_id" column_invisible="1"/>
                                     <field name="name" readonly="1"/>
@@ -103,8 +106,7 @@
                                             icon="fa-plus-circle" class="btn-primary" context="{'default_line_id': id}"
                                             invisible="not parent.can_decide or applies != 'yes' or requires_action != 'yes' or finding_id"/>
                                     <button name="action_remove_action" type="object" string="Remove action" icon="fa-trash"
-                                            invisible="not finding_id" confirm="Delete the linked action?"
-                                            groups="iso_sgc.group_iso_user"/>
+                                            invisible="not can_remove" confirm="Delete the linked action?"/>
                                 </list>
                             </field>
                         </page>
@@ -189,7 +191,8 @@
                         <div class="text-muted" invisible="state != 'draft'" colspan="2">
                             Tick the areas that must review this change and choose who reviews each. Areas left unticked are approved automatically. Each area can have its own deadline; the general review deadline applies to the areas without one.
                         </div>
-                        <field name="review_ids" nolabel="1" colspan="2" readonly="state != 'draft' or not can_edit_definition">
+                        <field name="review_ids" nolabel="1" colspan="2" class="o_iso_editable_table"
+                               readonly="state != 'draft' or not can_edit_definition">
                             <list create="0" delete="0" editable="bottom" decoration-success="state == 'approved' and applies"
                                   decoration-danger="state == 'rejected'" decoration-muted="not applies">
                                 <field name="area_id" readonly="1"/>
