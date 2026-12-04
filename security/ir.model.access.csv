@@ -46,3 +46,4 @@ access_iso_audit_clause_admin,iso.audit.clause admin,model_iso_audit_clause,grou
 access_iso_finding_import_wizard,iso.finding.import.wizard admin,model_iso_finding_import_wizard,group_iso_admin,1,1,1,1
 access_iso_finding_import_line,iso.finding.import.line admin,model_iso_finding_import_line,group_iso_admin,1,1,1,1
 access_iso_guide_wizard,iso.guide.wizard user,model_iso_guide_wizard,group_iso_user,1,1,1,1
+access_iso_reminder_admin,iso.reminder admin,model_iso_reminder,group_iso_admin,1,0,0,1

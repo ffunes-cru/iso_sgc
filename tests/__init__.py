@@ -14,6 +14,7 @@ from . import (
     test_mails,
     test_progress_report,
     test_propiedades,
+    test_reminder_cron,
     test_reminders,
     test_review_findings,
     test_screens,

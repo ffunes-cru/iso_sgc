@@ -35,4 +35,5 @@
     <menuitem id="menu_iso_config_clauses" name="Audit clauses" parent="menu_iso_config" action="action_iso_audit_clause" sequence="15"/>
     <menuitem id="menu_iso_config_activities" name="Routine activities" parent="menu_iso_config" action="action_iso_activity_template" sequence="20"/>
     <menuitem id="menu_iso_config_change_areas" name="Change request areas" parent="menu_iso_config" action="action_iso_change_area" sequence="30"/>
+    <menuitem id="menu_iso_config_reminders" name="Reminders sent" parent="menu_iso_config" action="action_iso_reminder" sequence="40"/>
 </odoo>
