@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mails of the findings. Administrators may reword them (Settings > Technical > Email templates), so this file
+     is loaded only once (noupdate). Each one is written in the language of the person who receives it. -->
+<odoo noupdate="1">
+    <record id="mail_template_finding_created" model="mail.template">
+        <field name="name">ISO: finding recorded (to the owner)</field>
+        <field name="model_id" ref="model_iso_finding"/>
+        <field name="subject">Finding {{ object.name }} was recorded</field>
+        <field name="partner_to">{{ object.owner_id.partner_id.id }}</field>
+        <field name="lang">{{ object.owner_id.lang }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div>
+    <p>Hello <t t-out="object.owner_id.name"/>,</p>
+    <p>Finding <strong t-out="object.name"/> was recorded correctly.</p>
+    <p>Origin: <t t-out="object.origin_id.name"/></p>
+    <p>What is next: <t t-out="object.next_step"/></p>
+    <p><a t-att-href="object._notify_get_action_link('view')">Open the finding</a></p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_template_finding_analysis_assigned" model="mail.template">
+        <field name="name">ISO: cause analysis assigned (to the analysis responsible)</field>
+        <field name="model_id" ref="model_iso_finding"/>
+        <field name="subject">You were assigned the cause analysis of {{ object.name }}</field>
+        <field name="partner_to">{{ object.analysis_user_id.partner_id.id }}</field>
+        <field name="lang">{{ object.analysis_user_id.lang }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div>
+    <p>Hello <t t-out="object.analysis_user_id.name"/>,</p>
+    <p><t t-out="object.owner_id.name"/> assigned you the cause analysis of finding <strong t-out="object.name"/>.</p>
+    <p t-if="object.analysis_deadline">Deadline: <t t-out="format_date(object.analysis_deadline)"/></p>
+    <p><a t-att-href="object._notify_get_action_link('view')">Open the finding</a></p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_template_action_assigned" model="mail.template">
+        <field name="name">ISO: action assigned (to its responsible)</field>
+        <field name="model_id" ref="model_iso_finding_action"/>
+        <field name="subject">You were assigned an action of {{ object.finding_id.name }}</field>
+        <field name="partner_to">{{ object.user_id.partner_id.id }}</field>
+        <field name="lang">{{ object.user_id.lang }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div>
+    <p>Hello <t t-out="object.user_id.name"/>,</p>
+    <p>You are responsible for an action of finding <strong t-out="object.finding_id.name"/>:</p>
+    <p><em t-out="object.name"/></p>
+    <p>Deadline: <t t-out="format_date(object.date_deadline)"/></p>
+    <p><a t-att-href="object._notify_get_action_link('view')">Open the action</a></p>
+</div>
+        </field>
+    </record>
+</odoo>

@@ -22,6 +22,20 @@ class IsoWorkflowMixin(models.AbstractModel):
         """Write `vals` as the workflow does: trusted and with elevated rights (the caller already checked)."""
         return self.sudo().with_context(iso_transition=True).write(vals)
 
+    def _iso_mail(self, template, user):
+        """Queue the mail `template` (xmlid without the module) of each record, when it has somebody to tell.
+
+        Nobody is mailed about what they did themselves, and a person without an address is skipped. Mails are
+        only queued: sending them needs an outgoing mail server, and its absence never blocks the workflow.
+
+        @param user The person the template writes to (its `partner_to`); used only to decide whether to send.
+        """
+        template = self.env.ref(f"iso_sgc.{template}", raise_if_not_found=False)
+        if not template or not user or user == self.env.user or not user.partner_id.email:
+            return
+        for rec in self:
+            template.sudo().send_mail(rec.id, email_layout_xmlid="mail.mail_notification_light")
+
     def _check_protected(self, vals, protected):
         """Raise unless the write is trusted (workflow method) or done by an administrator."""
         if (

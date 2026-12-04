@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: T201 - a command-line script: it reports with print
 """Exporta la app original de Acciones Correctivas ISO (Firestore) para migrarla a Odoo.
 
 Tiene dos órdenes separadas:
@@ -12,7 +13,7 @@ Tiene dos órdenes separadas:
 """
 import argparse
 import base64
-import datetime
+import datetime as dt
 import json
 import os
 import re
@@ -235,7 +236,7 @@ def _plain(value):
         return {key: _plain(item) for key, item in value.items() if key not in SECRET_FIELDS}
     if isinstance(value, (list, tuple)):
         return [_plain(item) for item in value]
-    if isinstance(value, (datetime.datetime, datetime.date)):
+    if isinstance(value, (dt.datetime, dt.date)):
         return value.isoformat()
     if isinstance(value, bytes):
         return base64.b64encode(value).decode()

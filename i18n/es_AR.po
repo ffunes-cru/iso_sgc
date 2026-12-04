@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 11:37+0000\n"
+"POT-Creation-Date: 2026-12-04 12:19+0000\n"
 "PO-Revision-Date: 2026-10-22 18:33+0000\n"
 "Last-Translator: ISO SGC\n"
 "Language-Team: Spanish (Argentina)\n"
@@ -57,6 +57,67 @@ msgstr "Se cancelaron %s acción(es) vinculada(s) porque se rechazó la liberaci
 #: code:addons/iso_sgc/models/iso_calendar_wizard.py:0
 msgid "%s, you were assigned %s tasks in %s:"
 msgstr "%s, se le asignaron %s tareas en %s:"
+
+#. module: iso_sgc
+#: model:mail.template,body_html:iso_sgc.mail_template_finding_analysis_assigned
+msgid ""
+"<div>\n"
+"    <p>Hello <t t-out=\"object.analysis_user_id.name\"/>,</p>\n"
+"    <p><t t-out=\"object.owner_id.name\"/> assigned you the cause analysis of finding <strong t-out=\"object.name\"/>.</p>\n"
+"    <p t-if=\"object.analysis_deadline\">Deadline: <t t-out=\"format_date(object.analysis_deadline)\"/></p>\n"
+"    <p><a t-att-href=\"object._notify_get_action_link('view')\">Open the finding</a></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <p>Hola <t t-out=\"object.analysis_user_id.name\"/>,</p>\n"
+"    <p><t t-out=\"object.owner_id.name\"/> te asignó el análisis de causa del hallazgo <strong t-out=\"object.name\"/>.</p>\n"
+"    <p t-if=\"object.analysis_deadline\">Fecha límite: <t t-out=\"format_date(object.analysis_deadline)\"/></p>\n"
+"    <p><a t-att-href=\"object._notify_get_action_link('view')\">Abrir el hallazgo</a></p>\n"
+"</div>\n"
+"        "
+
+#. module: iso_sgc
+#: model:mail.template,body_html:iso_sgc.mail_template_finding_created
+msgid ""
+"<div>\n"
+"    <p>Hello <t t-out=\"object.owner_id.name\"/>,</p>\n"
+"    <p>Finding <strong t-out=\"object.name\"/> was recorded correctly.</p>\n"
+"    <p>Origin: <t t-out=\"object.origin_id.name\"/></p>\n"
+"    <p>What is next: <t t-out=\"object.next_step\"/></p>\n"
+"    <p><a t-att-href=\"object._notify_get_action_link('view')\">Open the finding</a></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <p>Hola <t t-out=\"object.owner_id.name\"/>,</p>\n"
+"    <p>El hallazgo <strong t-out=\"object.name\"/> se registró correctamente.</p>\n"
+"    <p>Origen: <t t-out=\"object.origin_id.name\"/></p>\n"
+"    <p>Qué sigue: <t t-out=\"object.next_step\"/></p>\n"
+"    <p><a t-att-href=\"object._notify_get_action_link('view')\">Abrir el hallazgo</a></p>\n"
+"</div>\n"
+"        "
+
+#. module: iso_sgc
+#: model:mail.template,body_html:iso_sgc.mail_template_action_assigned
+msgid ""
+"<div>\n"
+"    <p>Hello <t t-out=\"object.user_id.name\"/>,</p>\n"
+"    <p>You are responsible for an action of finding <strong t-out=\"object.finding_id.name\"/>:</p>\n"
+"    <p><em t-out=\"object.name\"/></p>\n"
+"    <p>Deadline: <t t-out=\"format_date(object.date_deadline)\"/></p>\n"
+"    <p><a t-att-href=\"object._notify_get_action_link('view')\">Open the action</a></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <p>Hola <t t-out=\"object.user_id.name\"/>,</p>\n"
+"    <p>Sos responsable de una acción del hallazgo <strong t-out=\"object.finding_id.name\"/>:</p>\n"
+"    <p><em t-out=\"object.name\"/></p>\n"
+"    <p>Fecha límite: <t t-out=\"format_date(object.date_deadline)\"/></p>\n"
+"    <p><a t-att-href=\"object._notify_get_action_link('view')\">Abrir la acción</a></p>\n"
+"</div>\n"
+"        "
 
 #. module: iso_sgc
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_change_request_form
@@ -1157,6 +1218,11 @@ msgid "Finding types"
 msgstr "Tipos de hallazgo"
 
 #. module: iso_sgc
+#: model:mail.template,subject:iso_sgc.mail_template_finding_created
+msgid "Finding {{ object.name }} was recorded"
+msgstr "Se registró el hallazgo {{ object.name }}"
+
+#. module: iso_sgc
 #: model:ir.actions.act_window,name:iso_sgc.action_iso_finding
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_catalog_mixin__finding_count
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_origin__finding_count
@@ -1400,6 +1466,21 @@ msgstr "Firma de liberación especial ISO"
 #: model:ir.model,name:iso_sgc.model_iso_workflow_mixin
 msgid "ISO workflow helpers"
 msgstr "Utilidades del flujo ISO"
+
+#. module: iso_sgc
+#: model:mail.template,name:iso_sgc.mail_template_action_assigned
+msgid "ISO: action assigned (to its responsible)"
+msgstr "ISO: acción asignada (a su responsable)"
+
+#. module: iso_sgc
+#: model:mail.template,name:iso_sgc.mail_template_finding_analysis_assigned
+msgid "ISO: cause analysis assigned (to the analysis responsible)"
+msgstr "ISO: análisis de causa asignado (al responsable del análisis)"
+
+#. module: iso_sgc
+#: model:mail.template,name:iso_sgc.mail_template_finding_created
+msgid "ISO: finding recorded (to the owner)"
+msgstr "ISO: hallazgo registrado (al dueño)"
 
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_task__activity_exception_icon
@@ -3174,6 +3255,16 @@ msgstr "No tiene ninguna revisión abierta en esta solicitud."
 #: code:addons/iso_sgc/models/iso_special_release.py:0
 msgid "You have no pending signature on this release."
 msgstr "No tiene ninguna firma pendiente en esta liberación."
+
+#. module: iso_sgc
+#: model:mail.template,subject:iso_sgc.mail_template_action_assigned
+msgid "You were assigned an action of {{ object.finding_id.name }}"
+msgstr "Te asignaron una acción de {{ object.finding_id.name }}"
+
+#. module: iso_sgc
+#: model:mail.template,subject:iso_sgc.mail_template_finding_analysis_assigned
+msgid "You were assigned the cause analysis of {{ object.name }}"
+msgstr "Te asignaron el análisis de causa de {{ object.name }}"
 
 #. module: iso_sgc
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_change_request_form
