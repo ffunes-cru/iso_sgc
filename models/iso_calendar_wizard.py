@@ -1,5 +1,4 @@
 import re
-from datetime import date
 
 from markupsafe import Markup
 
@@ -9,12 +8,15 @@ from odoo.exceptions import AccessError, ValidationError
 from .iso_calendar import FREQUENCIES
 from odoo.addons.iso_sgc.tools import calendar_rules
 
-QUARTERS = [("T1", "T1"), ("T2", "T2"), ("T3", "T3"), ("T4", "T4")]
-QUARTER_DATES = {q: (m, d) for q, m, d in calendar_rules.AUDIT_QUARTERS}
+# The four audit quarters, as (label, field suffix): `date_t1` on the wizard, `user_t1` on each process row.
+QUARTERS = [(q, q.lower()) for q, _month, _day in calendar_rules.AUDIT_QUARTERS]
 
 
 class IsoCalendarWizard(models.TransientModel):
-    """Generates a yearly planning: 12 processes x 4 audit quarters + routine activities."""
+    """Generates a yearly planning: every audit process in the 4 quarters + the routine activities.
+
+    Internal audits are planned in a grid of their own: one row per process, one column per quarter.
+    """
 
     _name = "iso.calendar.wizard"
     _description = "Create ISO annual planning"
@@ -31,6 +33,19 @@ class IsoCalendarWizard(models.TransientModel):
     description = fields.Text()
     global_auditor_id = fields.Many2one("res.users", "Apply this auditor to all audits")
     global_responsible_id = fields.Many2one("res.users", "Apply this responsible to all routine activities")
+    # One date per quarter for every process: a single audit can be rescheduled later, on its task.
+    date_t1 = fields.Date(
+        "T1 date", compute="_compute_quarter_dates", store=True, precompute=True, readonly=False, required=True,
+    )
+    date_t2 = fields.Date(
+        "T2 date", compute="_compute_quarter_dates", store=True, precompute=True, readonly=False, required=True,
+    )
+    date_t3 = fields.Date(
+        "T3 date", compute="_compute_quarter_dates", store=True, precompute=True, readonly=False, required=True,
+    )
+    date_t4 = fields.Date(
+        "T4 date", compute="_compute_quarter_dates", store=True, precompute=True, readonly=False, required=True,
+    )
     audit_line_ids = fields.One2many("iso.calendar.wizard.audit", "wizard_id", "Internal audits")
     activity_line_ids = fields.One2many("iso.calendar.wizard.activity", "wizard_id", "Routine activities")
 
@@ -41,22 +56,22 @@ class IsoCalendarWizard(models.TransientModel):
         year = res.get("year") or fields.Date.context_today(self).year + 1
         company = self.env["res.company"].browse(res.get("company_id") or self.env.company.id)
         res.setdefault("name", self.env._("ISO planning %s %s", company.name, year))
-        res["audit_line_ids"] = [
-            (0, 0, {"process_id": p.id, "quarter": q, "date": d})
-            for p in self.env["iso.audit.process"].search([])
-            for q, d in calendar_rules.audit_instances(year)
-        ]
+        res["audit_line_ids"] = [(0, 0, {"process_id": p.id}) for p in self.env["iso.audit.process"].search([])]
         res["activity_line_ids"] = [
             (0, 0, {"name": t.name, "frequency": t.frequency}) for t in self.env["iso.activity.template"].search([])
         ]
         return res
 
+    @api.depends("year")
+    def _compute_quarter_dates(self):
+        """Propose the usual date of each quarter in the chosen year."""
+        for w in self:
+            for (_quarter, suffix), (_label, planned) in zip(QUARTERS, calendar_rules.audit_instances(w.year or 1)):
+                w[f"date_{suffix}"] = planned if w.year else False
+
     @api.onchange("year")
     def _onchange_year(self):
-        """Move the quarter dates to the chosen year and refresh the proposed name."""
-        for ln in self.audit_line_ids:
-            m, d = QUARTER_DATES[ln.quarter]
-            ln.date = date(self.year, m, d)
+        """Refresh the proposed name (the quarter dates follow the year by themselves)."""
         self.name = self.env._("ISO planning %s %s", self.company_id.name, self.year)
 
     @api.onchange("company_id")
@@ -84,7 +99,7 @@ class IsoCalendarWizard(models.TransientModel):
         self.ensure_one()
         if not self.env.user.has_group("iso_sgc.group_iso_admin"):
             raise AccessError(self.env._("Only administrators can create the annual planning."))
-        if any(not ln.user_id for ln in self.audit_line_ids):
+        if any(not ln[f"user_{suffix}"] for ln in self.audit_line_ids for _quarter, suffix in QUARTERS):
             raise ValidationError(self.env._("Assign an auditor to every quarter of every internal-audit process."))
         if any(not ln.user_id for ln in self.activity_line_ids):
             raise ValidationError(self.env._("Assign a responsible to every routine activity."))
@@ -96,19 +111,20 @@ class IsoCalendarWizard(models.TransientModel):
         )
         vals_list = []
         for ln in self.audit_line_ids:
-            vals_list.append(
-                {
-                    "calendar_id": calendar.id,
-                    "name": calendar_rules.audit_task_name(ln.process_id.name, ln.quarter),
-                    "activity": "Auditoría Interna",
-                    "frequency": "quarterly",
-                    "label": ln.quarter,
-                    "user_id": ln.user_id.id,
-                    "date_deadline": ln.date,
-                    "is_audit": True,
-                    "audit_process_id": ln.process_id.id,
-                },
-            )
+            for quarter, suffix in QUARTERS:
+                vals_list.append(
+                    {
+                        "calendar_id": calendar.id,
+                        "name": calendar_rules.audit_task_name(ln.process_id.name, quarter),
+                        "activity": "Auditoría Interna",
+                        "frequency": "quarterly",
+                        "label": quarter,
+                        "user_id": ln[f"user_{suffix}"].id,
+                        "date_deadline": self[f"date_{suffix}"],
+                        "is_audit": True,
+                        "audit_process_id": ln.process_id.id,
+                    },
+                )
         for ln in self.activity_line_ids:
             for label, planned in calendar_rules.frequency_instances(ln.frequency, self.year):
                 vals_list.append(
@@ -147,16 +163,29 @@ class IsoCalendarWizard(models.TransientModel):
 
 
 class IsoCalendarWizardAudit(models.TransientModel):
-    """One audit instance (process x quarter) in the planning wizard."""
+    """The four quarterly audits of one process in the planning wizard: a row of the audits grid.
+
+    Choosing the auditor of the row fills the four quarters; each quarter can then be given to somebody else.
+    Deleting the row leaves the process out of the planning.
+    """
     _name = "iso.calendar.wizard.audit"
-    _description = "Planning wizard: audit instance"
+    _description = "Planning wizard: audits of a process"
     _order = "id"
 
     wizard_id = fields.Many2one("iso.calendar.wizard", required=True, ondelete="cascade")
     process_id = fields.Many2one("iso.audit.process", required=True)
-    quarter = fields.Selection(QUARTERS, required=True)
-    date = fields.Date(required=True)
-    user_id = fields.Many2one("res.users", "Auditor")
+    user_id = fields.Many2one("res.users", "Auditor", help="Fills the four quarters of this process.")
+    user_t1 = fields.Many2one("res.users", "T1", compute="_compute_quarter_users", store=True, readonly=False)
+    user_t2 = fields.Many2one("res.users", "T2", compute="_compute_quarter_users", store=True, readonly=False)
+    user_t3 = fields.Many2one("res.users", "T3", compute="_compute_quarter_users", store=True, readonly=False)
+    user_t4 = fields.Many2one("res.users", "T4", compute="_compute_quarter_users", store=True, readonly=False)
+
+    @api.depends("user_id")
+    def _compute_quarter_users(self):
+        """The auditor of the row is copied to its four quarters whenever it is chosen."""
+        for ln in self.filtered("user_id"):
+            for _quarter, suffix in QUARTERS:
+                ln[f"user_{suffix}"] = ln.user_id
 
 
 class IsoCalendarWizardActivity(models.TransientModel):

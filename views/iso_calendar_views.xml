@@ -313,18 +313,35 @@
                 </group>
                 <field name="description" placeholder="Description (optional)"/>
                 <notebook>
-                    <page string="Internal audits">
-                        <field name="audit_line_ids">
+                    <page string="Internal audits" name="audits">
+                        <div class="alert alert-info" role="alert">
+                            One row per process and one column per quarter. Choose the <b>auditor</b> of a row to fill its
+                            four quarters, then change a quarter if somebody else audits it. Delete a row to leave that
+                            process out of this planning.
+                        </div>
+                        <group string="Audit dates">
+                            <group>
+                                <field name="date_t1"/>
+                                <field name="date_t2"/>
+                            </group>
+                            <group>
+                                <field name="date_t3"/>
+                                <field name="date_t4"/>
+                            </group>
+                        </group>
+                        <field name="audit_line_ids" class="o_iso_editable_table">
                             <list editable="bottom" create="0">
                                 <field name="process_id" readonly="1" force_save="1"/>
-                                <field name="quarter" readonly="1" force_save="1"/>
-                                <field name="date"/>
-                                <field name="user_id"/>
+                                <field name="user_id" options="{'no_create': True}"/>
+                                <field name="user_t1" widget="many2one_avatar_user" options="{'no_create': True}"/>
+                                <field name="user_t2" widget="many2one_avatar_user" options="{'no_create': True}"/>
+                                <field name="user_t3" widget="many2one_avatar_user" options="{'no_create': True}"/>
+                                <field name="user_t4" widget="many2one_avatar_user" options="{'no_create': True}"/>
                             </list>
                         </field>
                     </page>
-                    <page string="Routine activities">
-                        <field name="activity_line_ids">
+                    <page string="Routine activities" name="activities">
+                        <field name="activity_line_ids" class="o_iso_editable_table">
                             <list editable="bottom">
                                 <field name="name"/>
                                 <field name="frequency"/>
