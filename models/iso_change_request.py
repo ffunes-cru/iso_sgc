@@ -29,11 +29,14 @@ class IsoChangeArea(models.Model):
     _description = "ISO change request area"
     _order = "sequence, id"
 
-    name = fields.Char(required=True)
-    code = fields.Char(required=True)
-    sequence = fields.Integer(default=10)
-    active = fields.Boolean(default=True)
-    question_ids = fields.One2many("iso.change.question", "area_id", "Questions")
+    name = fields.Char(required=True, help="Name of the area that reviews change requests.")
+    code = fields.Char(required=True, help="Internal code of the area; do not change it once it is in use.")
+    sequence = fields.Integer(default=10, help="Order in the lists: lower numbers come first.")
+    active = fields.Boolean(default=True, help="Archive an area to leave it out of the new change requests.")
+    question_ids = fields.One2many(
+        "iso.change.question", "area_id", "Questions",
+        help="Questions the reviewer of this area answers. Requests already created keep their own copy.",
+    )
 
 
 class IsoChangeQuestion(models.Model):
@@ -42,10 +45,13 @@ class IsoChangeQuestion(models.Model):
     _description = "ISO change request question"
     _order = "sequence, id"
 
-    area_id = fields.Many2one("iso.change.area", required=True, ondelete="cascade")
-    sequence = fields.Integer(default=10)
-    name = fields.Char("Question", required=True)
-    active = fields.Boolean(default=True)
+    area_id = fields.Many2one(
+        "iso.change.area", required=True, ondelete="cascade",
+        help="Area whose questionnaire has this question.",
+    )
+    sequence = fields.Integer(default=10, help="Order in the questionnaire: lower numbers come first.")
+    name = fields.Char("Question", required=True, help="Text of the question.")
+    active = fields.Boolean(default=True, help="Archive a question to leave it out of the new change requests.")
 
 
 class IsoChangeRequest(models.Model):
@@ -60,16 +66,28 @@ class IsoChangeRequest(models.Model):
     _order = "id desc"
     _mail_post_access = "read"
 
-    name = fields.Char("Number", readonly=True, copy=False, default="New")
-    title = fields.Char(required=True, tracking=True)
-    company_id = fields.Many2one("res.company", required=True, default=lambda s: s.env.company, index=True)
-    mission = fields.Selection(MISSIONS, required=True, default="quality")
-    description = fields.Text("Proposal", required=True)
-    objective = fields.Text(required=True)
-    current_situation = fields.Text(required=True)
-    proposed_situation = fields.Text(required=True)
-    impact_analysis = fields.Text(required=True)
-    creator_id = fields.Many2one("res.users", "Creator", required=True, default=lambda s: s.env.user, tracking=True)
+    name = fields.Char(
+        "Number", readonly=True, copy=False, default="New",
+        help="Number of the change request, assigned automatically.",
+    )
+    title = fields.Char(required=True, tracking=True, help="Short name of the change.")
+    company_id = fields.Many2one(
+        "res.company", required=True, default=lambda s: s.env.company, index=True,
+        help="Company the change is for.",
+    )
+    mission = fields.Selection(MISSIONS, required=True, default="quality", help="Main purpose of the change.")
+    description = fields.Text("Proposal", required=True, help="What is proposed to change.")
+    objective = fields.Text(required=True, help="What the change is expected to achieve.")
+    current_situation = fields.Text(required=True, help="How things are done today.")
+    proposed_situation = fields.Text(required=True, help="How things would be done after the change.")
+    impact_analysis = fields.Text(
+        required=True,
+        help="Expected impact of the change: risks, costs, people and processes affected.",
+    )
+    creator_id = fields.Many2one(
+        "res.users", "Creator", required=True, default=lambda s: s.env.user, tracking=True,
+        help="Who raised the request. Only this person edits it, and only in draft.",
+    )
     state = fields.Selection(
         [
             ("draft", "Draft"),
@@ -84,29 +102,61 @@ class IsoChangeRequest(models.Model):
         copy=False,
         index=True,
         group_expand="_expand_states",
+        help="Stage of the request. It changes with the workflow buttons.",
     )
-    review_deadline = fields.Date("Review deadline")
-    review_ids = fields.One2many("iso.change.review", "request_id", "Sector reviews")
+    review_deadline = fields.Date(
+        "Review deadline",
+        help="Deadline for the areas that have no deadline of their own.",
+    )
+    review_ids = fields.One2many(
+        "iso.change.review", "request_id", "Sector reviews",
+        help="One review per area. Tick the areas that have to review the change and choose who does it.",
+    )
     # stage 3
-    final_approver_id = fields.Many2one("res.users", "Final approver", tracking=True)
-    final_deadline = fields.Date("Final approval deadline")
+    final_approver_id = fields.Many2one(
+        "res.users", "Final approver", tracking=True,
+        help="Who takes the final decision once every area approved.",
+    )
+    final_deadline = fields.Date("Final approval deadline", help="Date by which the final decision is expected.")
     final_state = fields.Selection(
         [("pending", "Pending"), ("approved", "Approved"), ("rejected", "Rejected")], copy=False, tracking=True,
+        help="Final decision on the request.",
     )
-    final_comments = fields.Text(copy=False)
-    final_date = fields.Datetime(copy=False)
+    final_comments = fields.Text(copy=False, help="Comments of the final approver.")
+    final_date = fields.Datetime(copy=False, help="When the final decision was taken.")
     # stage 4
-    communication_sent = fields.Boolean(copy=False)
-    communication_date = fields.Datetime(copy=False)
-    communication_notes = fields.Text(copy=False)
-    linked_finding_ids = fields.One2many("iso.finding", "change_request_id", "Linked actions")
-    can_edit_definition = fields.Boolean(compute="_compute_permissions")
-    can_send_final = fields.Boolean(compute="_compute_permissions")
-    can_decide_final = fields.Boolean(compute="_compute_permissions")
-    can_review = fields.Boolean(compute="_compute_permissions")
-    pending_review_count = fields.Integer(compute="_compute_pending_review_count")
+    communication_sent = fields.Boolean(copy=False, help="The final decision was communicated to everybody involved.")
+    communication_date = fields.Datetime(copy=False, help="When the decision was communicated.")
+    communication_notes = fields.Text(copy=False, help="Who was told about the decision.")
+    linked_finding_ids = fields.One2many(
+        "iso.finding", "change_request_id", "Linked actions",
+        help="Actions raised by the reviewers for this change.",
+    )
+    can_edit_definition = fields.Boolean(
+        compute="_compute_permissions",
+        help="The current user may edit the proposal.",
+    )
+    can_send_final = fields.Boolean(
+        compute="_compute_permissions",
+        help="The current user may choose the final approver.",
+    )
+    can_decide_final = fields.Boolean(
+        compute="_compute_permissions",
+        help="The current user may take the final decision.",
+    )
+    can_review = fields.Boolean(
+        compute="_compute_permissions",
+        help="The current user has an open review on this request.",
+    )
+    pending_review_count = fields.Integer(
+        compute="_compute_pending_review_count",
+        help="Number of areas that have not decided yet.",
+    )
 
-    next_step = fields.Char("What's next", compute="_compute_next_step")
+    next_step = fields.Char(
+        "What's next", compute="_compute_next_step",
+        help="Who has to do what for the request to move on.",
+    )
 
     @api.depends("state", "final_state", "final_approver_id", "review_ids.state", "review_ids.applies", "review_ids.user_id")
     def _compute_next_step(self):
@@ -366,24 +416,46 @@ class IsoChangeReview(models.Model):
     _description = "ISO change request sector review"
     _order = "request_id, area_id"
 
-    request_id = fields.Many2one("iso.change.request", required=True, ondelete="cascade", index=True)
-    area_id = fields.Many2one("iso.change.area", required=True)
+    request_id = fields.Many2one(
+        "iso.change.request", required=True, ondelete="cascade", index=True,
+        help="Change request being reviewed.",
+    )
+    area_id = fields.Many2one("iso.change.area", required=True, help="Area that reviews the change.")
     applies = fields.Boolean("Applicable", help="Does this area have to review the change?")
-    user_id = fields.Many2one("res.users", "Reviewer")
-    date_deadline = fields.Date("Deadline")
+    user_id = fields.Many2one(
+        "res.users", "Reviewer",
+        help="Who answers the questionnaire and approves or rejects for the area.",
+    )
+    date_deadline = fields.Date("Deadline", help="Date by which the area has to decide.")
     state = fields.Selection(
         [("pending", "Pending"), ("approved", "Approved"), ("rejected", "Rejected")],
         default="pending",
         required=True,
         copy=False,
+        help="Decision of the area. It changes with the Approve and Reject buttons.",
     )
-    comments = fields.Text()
-    action_date = fields.Datetime(readonly=True, copy=False)
-    line_ids = fields.One2many("iso.change.review.line", "review_id", "Questionnaire")
-    request_state = fields.Selection(related="request_id.state", string="Request status")
-    can_decide = fields.Boolean(compute="_compute_can_decide")
-    unanswered_count = fields.Integer(compute="_compute_progress")
-    action_missing_count = fields.Integer(compute="_compute_progress")
+    comments = fields.Text(help="Comments of the reviewer for the creator of the request.")
+    action_date = fields.Datetime(readonly=True, copy=False, help="When the area decided.")
+    line_ids = fields.One2many(
+        "iso.change.review.line", "review_id", "Questionnaire",
+        help="Questions of the area. All of them must be answered to approve.",
+    )
+    request_state = fields.Selection(
+        related="request_id.state", string="Request status",
+        help="Stage of the change request.",
+    )
+    can_decide = fields.Boolean(
+        compute="_compute_can_decide",
+        help="The current user is the reviewer and the review is open.",
+    )
+    unanswered_count = fields.Integer(
+        compute="_compute_progress",
+        help="Questions still to answer before the review can be approved.",
+    )
+    action_missing_count = fields.Integer(
+        compute="_compute_progress",
+        help="Questions that require an action that has not been created yet.",
+    )
 
     _area_unique = models.Constraint("unique(request_id, area_id)", "One review per area.")
 
@@ -500,9 +572,15 @@ class IsoChangeReviewLine(models.Model):
     _description = "ISO change request questionnaire line"
     _order = "review_id, sequence, id"
 
-    review_id = fields.Many2one("iso.change.review", required=True, ondelete="cascade", index=True)
-    sequence = fields.Integer(default=10)
-    name = fields.Char("Question", required=True)
+    review_id = fields.Many2one(
+        "iso.change.review", required=True, ondelete="cascade", index=True,
+        help="Review this question belongs to.",
+    )
+    sequence = fields.Integer(default=10, help="Order in the questionnaire.")
+    name = fields.Char(
+        "Question", required=True,
+        help="Text of the question, copied from the area when the request was created.",
+    )
     # Two-way answers without a default: an unanswered row stays empty, so a review cannot be approved unread.
     applies = fields.Selection(
         [("yes", "Yes"), ("no", "No")], string="Applies",
@@ -512,8 +590,14 @@ class IsoChangeReviewLine(models.Model):
         [("yes", "Yes"), ("no", "No")], string="Requires action",
         help="For a question that applies: does it need an action? If so, create it from the row before approving.",
     )
-    finding_id = fields.Many2one("iso.finding", "Action", readonly=True, copy=False)
-    can_link = fields.Boolean(compute="_compute_can_link")
+    finding_id = fields.Many2one(
+        "iso.finding", "Action", readonly=True, copy=False,
+        help="Action created for this question.",
+    )
+    can_link = fields.Boolean(
+        compute="_compute_can_link",
+        help="The current user may create the action of this question.",
+    )
     can_remove = fields.Boolean(
         compute="_compute_can_remove", help="The current user may remove the linked action (creator or administrator).",
     )
@@ -598,10 +682,13 @@ class IsoChangeLineActionWizard(models.TransientModel):
     _name = "iso.change.line.action.wizard"
     _description = "Create the action required by a change request question"
 
-    line_id = fields.Many2one("iso.change.review.line", required=True)
-    description = fields.Text(required=True)
-    user_id = fields.Many2one("res.users", "Responsible", required=True)
-    date_deadline = fields.Date("Deadline", required=True)
+    line_id = fields.Many2one(
+        "iso.change.review.line", required=True,
+        help="Question of the questionnaire that requires the action.",
+    )
+    description = fields.Text(required=True, help="What has to be done.")
+    user_id = fields.Many2one("res.users", "Responsible", required=True, help="Who has to do it.")
+    date_deadline = fields.Date("Deadline", required=True, help="Date by which it has to be done.")
 
     def action_confirm(self):
         """Create the action (a background finding) for the questionnaire row."""

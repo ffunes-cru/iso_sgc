@@ -17,20 +17,27 @@ class IsoSpecialReleaseApproval(models.Model):
     _description = "ISO special release signature"
     _order = "release_id, id"
 
-    release_id = fields.Many2one("iso.special.release", required=True, ondelete="cascade", index=True)
-    area = fields.Selection(AREAS, required=True)
-    user_id = fields.Many2one("res.users", "Approver")
+    release_id = fields.Many2one(
+        "iso.special.release", required=True, ondelete="cascade", index=True,
+        help="Special release that is signed.",
+    )
+    area = fields.Selection(AREAS, required=True, help="Area that signs.")
+    user_id = fields.Many2one("res.users", "Approver", help="Who signs for the area.")
     excluded = fields.Boolean(help="Area not involved in this release (not allowed for Commercial).")
     state = fields.Selection(
         [("pending", "Pending"), ("approved", "Approved"), ("rejected", "Rejected")],
         default="pending",
         required=True,
         copy=False,
+        help="Signature of the area: pending, approved or rejected.",
     )
-    comments = fields.Text()
-    action_date = fields.Datetime(readonly=True, copy=False)
-    release_state = fields.Selection(related="release_id.state", string="Release status")
-    can_evaluate = fields.Boolean(compute="_compute_can_evaluate")
+    comments = fields.Text(help="Comments of who signs. Required to reject.")
+    action_date = fields.Datetime(readonly=True, copy=False, help="When the area signed.")
+    release_state = fields.Selection(
+        related="release_id.state", string="Release status",
+        help="Stage of the special release.",
+    )
+    can_evaluate = fields.Boolean(compute="_compute_can_evaluate", help="The current user may sign for this area.")
 
     _area_unique = models.Constraint("unique(release_id, area)", "Each area signs only once per release.")
 

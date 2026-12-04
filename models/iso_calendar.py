@@ -20,14 +20,26 @@ class IsoCalendar(models.Model):
     _order = "year desc, id desc"
     _mail_post_access = "read"
 
-    name = fields.Char(required=True, tracking=True)
-    year = fields.Integer(required=True, default=lambda s: fields.Date.context_today(s).year + 1)
-    company_id = fields.Many2one("res.company", required=True, default=lambda s: s.env.company, index=True)
-    description = fields.Text(tracking=True)
-    task_ids = fields.One2many("iso.calendar.task", "calendar_id", "Tasks")
-    task_count = fields.Integer(compute="_compute_stats")
-    done_count = fields.Integer(compute="_compute_stats")
-    overdue_count = fields.Integer(compute="_compute_stats")
+    name = fields.Char(required=True, tracking=True, help="Name of the planning, e.g. the company and the year.")
+    year = fields.Integer(
+        required=True, default=lambda s: fields.Date.context_today(s).year + 1,
+        help="Year the planning covers.",
+    )
+    company_id = fields.Many2one(
+        "res.company", required=True, default=lambda s: s.env.company, index=True,
+        help="Company the planning belongs to.",
+    )
+    description = fields.Text(tracking=True, help="Notes about this planning (optional).")
+    task_ids = fields.One2many(
+        "iso.calendar.task", "calendar_id", "Tasks",
+        help="Internal audits and routine activities of the year.",
+    )
+    task_count = fields.Integer(compute="_compute_stats", help="Number of tasks of the planning.")
+    done_count = fields.Integer(compute="_compute_stats", help="Number of finished tasks.")
+    overdue_count = fields.Integer(
+        compute="_compute_stats",
+        help="Number of tasks past their deadline that are not finished.",
+    )
 
     @api.depends("task_ids.state", "task_ids.date_deadline")
     def _compute_stats(self):
@@ -152,31 +164,70 @@ class IsoCalendarTask(models.Model):
     _order = "date_deadline, id"
     _mail_post_access = "read"
 
-    calendar_id = fields.Many2one("iso.calendar", required=True, ondelete="cascade", index=True)
-    company_id = fields.Many2one(related="calendar_id.company_id", store=True, index=True)
-    name = fields.Char(required=True)
+    calendar_id = fields.Many2one(
+        "iso.calendar", required=True, ondelete="cascade", index=True,
+        help="Annual planning this task belongs to.",
+    )
+    company_id = fields.Many2one(
+        related="calendar_id.company_id", store=True, index=True,
+        help="Company of the planning.",
+    )
+    name = fields.Char(required=True, help="Name of the task, with its instance (e.g. the quarter).")
     activity = fields.Char("Activity", help="Original activity name (without the instance label).")
-    frequency = fields.Selection(FREQUENCIES, required=True, default="annual")
+    frequency = fields.Selection(
+        FREQUENCIES, required=True, default="annual",
+        help="How often the activity is done in the year.",
+    )
     label = fields.Char("Instance", help="T1…T4, Semestre 1, Enero, Ad-hoc…")
-    user_id = fields.Many2one("res.users", "Responsible", required=True, tracking=True)
-    date_deadline = fields.Date("Deadline", required=True, tracking=True)
-    state = fields.Selection(TASK_STATES, default="not_started", required=True, tracking=True, copy=False, index=True)
-    comments = fields.Text()
-    date_completed = fields.Date("Execution date", copy=False)
+    user_id = fields.Many2one(
+        "res.users", "Responsible", required=True, tracking=True,
+        help="Who carries out the task: the auditor or the responsible of the activity.",
+    )
+    date_deadline = fields.Date(
+        "Deadline", required=True, tracking=True,
+        help="Date by which the task has to be finished.",
+    )
+    state = fields.Selection(
+        TASK_STATES, default="not_started", required=True, tracking=True, copy=False, index=True,
+        help="Progress of the task. It changes with the Start, Finish and Reopen buttons.",
+    )
+    comments = fields.Text(help="Comment on the task; for an audit, its conclusion. Required to finish.")
+    date_completed = fields.Date("Execution date", copy=False, help="Day the task was carried out.")
     # audits
-    is_audit = fields.Boolean("Internal audit", index=True)
-    audit_process_id = fields.Many2one("iso.audit.process", "Audited process")
-    process_objective = fields.Text(related="audit_process_id.objective", string="Objective")
+    is_audit = fields.Boolean(
+        "Internal audit", index=True,
+        help="The task is an internal audit: it has a report and only the people involved see it.",
+    )
+    audit_process_id = fields.Many2one(
+        "iso.audit.process", "Audited process",
+        help="Process that this audit reviews.",
+    )
+    process_objective = fields.Text(
+        related="audit_process_id.objective", string="Objective",
+        help="Objective of the audited process.",
+    )
     process_clause_ids = fields.Many2many(related="audit_process_id.clause_ids", string="Clauses")
-    process_deliverable_ids = fields.One2many(related="audit_process_id.deliverable_ids", string="Deliverables")
-    audited_personnel = fields.Char()
-    scope = fields.Text()
-    criteria = fields.Text()
-    strengths = fields.Text()
-    line_ids = fields.One2many("iso.audit.line", "task_id", "Audit findings")
-    shared_user_ids = fields.Many2many("res.users", "iso_calendar_task_shared_rel", "task_id", "user_id", "Shared with")
-    can_edit = fields.Boolean(compute="_compute_can_edit")
-    is_overdue = fields.Boolean(compute="_compute_is_overdue")
+    process_deliverable_ids = fields.One2many(
+        related="audit_process_id.deliverable_ids", string="Deliverables",
+        help="What to check in the audited process and with which evidence.",
+    )
+    audited_personnel = fields.Char(help="People who were audited. Required to finish an audit.")
+    scope = fields.Text(help="Scope of the audit. It starts with the text set for the company.")
+    criteria = fields.Text(help="Criteria the audit is checked against (the standard, the documents of the SGC…).")
+    strengths = fields.Text(help="Strengths found during the audit.")
+    line_ids = fields.One2many(
+        "iso.audit.line", "task_id", "Audit findings",
+        help="Improvement opportunities and nonconformities noted in the audit; each can raise a finding.",
+    )
+    shared_user_ids = fields.Many2many(
+        "res.users", "iso_calendar_task_shared_rel", "task_id", "user_id", "Shared with",
+        help="Users the audit report was shared with: they can see it.",
+    )
+    can_edit = fields.Boolean(compute="_compute_can_edit", help="The current user may fill in this task.")
+    is_overdue = fields.Boolean(
+        compute="_compute_is_overdue",
+        help="The deadline passed and the task is not finished.",
+    )
 
     # ---------------------------------------------------------------- helpers
     def _is_locked(self):
@@ -338,19 +389,32 @@ class IsoAuditLine(models.Model):
     _description = "ISO audit finding line"
     _order = "kind, id"
 
-    task_id = fields.Many2one("iso.calendar.task", required=True, ondelete="cascade", index=True)
+    task_id = fields.Many2one(
+        "iso.calendar.task", required=True, ondelete="cascade", index=True,
+        help="Internal audit in which this was noted.",
+    )
     kind = fields.Selection(
         [("opportunity", "Improvement opportunity"), ("minor", "Minor nonconformity"), ("major", "Major nonconformity")],
         required=True,
+        help="What was found: an improvement opportunity or a minor or major nonconformity.",
     )
-    text = fields.Text(required=True)
+    text = fields.Text(required=True, help="Description of what was found.")
     process_id = fields.Many2one(
         "iso.finding.process", "Originating process", ondelete="restrict", help="Required for nonconformities.",
     )
-    user_id = fields.Many2one("res.users", "Responsible")
-    date_deadline = fields.Date("Deadline")
-    finding_id = fields.Many2one("iso.finding", "Finding", readonly=True, copy=False)
-    can_confirm = fields.Boolean(compute="_compute_can_confirm")
+    user_id = fields.Many2one(
+        "res.users", "Responsible",
+        help="Who takes it: the responsible of the action (opportunity) or of the cause analysis (nonconformity).",
+    )
+    date_deadline = fields.Date("Deadline", help="Deadline of the action or of the cause analysis.")
+    finding_id = fields.Many2one(
+        "iso.finding", "Finding", readonly=True, copy=False,
+        help="Finding raised from this item. Once it exists, the item can no longer be changed.",
+    )
+    can_confirm = fields.Boolean(
+        compute="_compute_can_confirm",
+        help="The current user may raise the finding of this item.",
+    )
 
     @api.depends_context("uid")
     @api.depends("finding_id", "task_id.state", "task_id.user_id", "task_id.is_audit")

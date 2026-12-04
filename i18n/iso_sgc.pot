@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 13:48+0000\n"
-"PO-Revision-Date: 2026-12-04 13:48+0000\n"
+"POT-Creation-Date: 2026-12-04 13:57+0000\n"
+"PO-Revision-Date: 2026-12-04 13:57+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -245,6 +245,11 @@ msgid "Action assigned to %s: %s"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_review_line__finding_id
+msgid "Action created for this question."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.actions.act_window,name:iso_sgc.action_iso_actions_calendar
 #: model:ir.ui.menu,name:iso_sgc.menu_iso_actions_calendar
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_action_calendar
@@ -287,6 +292,25 @@ msgstr ""
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_finding.py:0
 msgid "Actions can only be added while the finding is pending action."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__action_ids
+msgid ""
+"Actions planned for this finding. The finding is not closed until all of "
+"them are reported."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__linked_finding_ids
+msgid "Actions raised by the reviewers for this change."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release__linked_finding_ids
+msgid ""
+"Actions raised for this release. They are cancelled if the release is "
+"rejected."
 msgstr ""
 
 #. module: iso_sgc
@@ -447,6 +471,11 @@ msgid "Annual planning %s published with %s tasks."
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_task__calendar_id
+msgid "Annual planning this task belongs to."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.actions.act_window,name:iso_sgc.action_iso_calendar
 #: model:ir.ui.menu,name:iso_sgc.menu_iso_calendars
 msgid "Annual plannings"
@@ -542,6 +571,26 @@ msgid "Archive a clause to stop offering it to the processes."
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_audit_process__active
+msgid "Archive a process to leave it out of the next plannings."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_question__active
+msgid "Archive a question to leave it out of the new change requests."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_activity_template__active
+msgid "Archive an activity to stop offering it when a planning is created."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_area__active
+msgid "Archive an area to leave it out of the new change requests."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,help:iso_sgc.field_iso_catalog_mixin__active
 #: model:ir.model.fields,help:iso_sgc.field_iso_finding_origin__active
 #: model:ir.model.fields,help:iso_sgc.field_iso_finding_process__active
@@ -568,6 +617,21 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields,help:iso_sgc.field_iso_special_release_approval__excluded
 msgid "Area not involved in this release (not allowed for Commercial)."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_review__area_id
+msgid "Area that reviews the change."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release_approval__area
+msgid "Area that signs."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_question__area_id
+msgid "Area whose questionnaire has this question."
 msgstr ""
 
 #. module: iso_sgc
@@ -633,6 +697,11 @@ msgid "Audit findings"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_audit_process_deliverable__process_id
+msgid "Audit process this deliverable belongs to."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.actions.act_window,name:iso_sgc.action_iso_audit_process
 #: model:ir.ui.menu,name:iso_sgc.menu_iso_config_processes
 msgid "Audit processes"
@@ -641,6 +710,11 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields,help:iso_sgc.field_iso_audit_clause__process_ids
 msgid "Audit processes that have to meet this clause."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_share_wizard__task_id
+msgid "Audit whose report is shared."
 msgstr ""
 
 #. module: iso_sgc
@@ -656,6 +730,26 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard_audit__user_id
 msgid "Auditor"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_wizard_audit__user_t1
+msgid "Auditor of this process in the first quarter."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_wizard_audit__user_t4
+msgid "Auditor of this process in the fourth quarter."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_wizard_audit__user_t2
+msgid "Auditor of this process in the second quarter."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_wizard_audit__user_t3
+msgid "Auditor of this process in the third quarter."
 msgstr ""
 
 #. module: iso_sgc
@@ -773,6 +867,16 @@ msgid "Change request areas"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_review__request_id
+msgid "Change request being reviewed."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__change_request_id
+msgid "Change request that raised this finding."
+msgstr ""
+
+#. module: iso_sgc
 #: model:mail.template,subject:iso_sgc.mail_template_change_review_assigned
 msgid ""
 "Change request {{ object.request_id.name }}: review of {{ "
@@ -793,6 +897,18 @@ msgstr ""
 #. module: iso_sgc
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_wizard_form
 msgid "Choose a user to fill every audit…"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_wizard__global_auditor_id
+msgid ""
+"Choosing a user here sets them as auditor of every process and quarter."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_wizard__global_responsible_id
+msgid ""
+"Choosing a user here sets them as responsible of every routine activity."
 msgstr ""
 
 #. module: iso_sgc
@@ -872,10 +988,25 @@ msgid "Code"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release__code
+msgid "Code of the raw material."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,help:iso_sgc.field_iso_calendar_share_wizard__extra_emails
 msgid ""
 "Comma-separated addresses of people without a user: they get the "
 "notification only, no access."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_action__verification_comment
+msgid "Comment of the owner on the effectiveness."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_task__comments
+msgid "Comment on the task; for an audit, its conclusion. Required to finish."
 msgstr ""
 
 #. module: iso_sgc
@@ -899,6 +1030,21 @@ msgstr ""
 #. module: iso_sgc
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_change_review_form
 msgid "Comments for the creator of the request…"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__final_comments
+msgid "Comments of the final approver."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_review__comments
+msgid "Comments of the reviewer for the creator of the request."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release_approval__comments
+msgid "Comments of who signs. Required to reject."
 msgstr ""
 
 #. module: iso_sgc
@@ -945,6 +1091,41 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__company_id
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_search
 msgid "Company"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_action__company_id
+msgid "Company of the finding."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_task__company_id
+msgid "Company of the planning."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release__company_id
+msgid "Company that releases the material or product."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__company_id
+msgid "Company the change is for."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar__company_id
+msgid "Company the planning belongs to."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_wizard__company_id
+msgid "Company the planning is for."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__company_id
+msgid "Company where the finding was detected."
 msgstr ""
 
 #. module: iso_sgc
@@ -1000,6 +1181,13 @@ msgstr ""
 #: model:ir.model.fields.selection,name:iso_sgc.selection__iso_finding__category__corrective
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_search
 msgid "Corrective"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__category
+msgid ""
+"Corrective: a deviation that needs a cause analysis. Improvement: an "
+"opportunity, without analysis."
 msgstr ""
 
 #. module: iso_sgc
@@ -1106,13 +1294,71 @@ msgid "Criteria"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_task__criteria
+msgid ""
+"Criteria the audit is checked against (the standard, the documents of the "
+"SGC…)."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_request__current_situation
 msgid "Current Situation"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release__client_dealer
+msgid "Customer or dealer the product is for."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__date
 msgid "Date"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_line_action_wizard__date_deadline
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release_action_wizard__date_deadline
+msgid "Date by which it has to be done."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_action__date_deadline
+msgid "Date by which the action has to be done."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_review__date_deadline
+msgid "Date by which the area has to decide."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__analysis_deadline
+msgid "Date by which the cause analysis has to be done."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__final_deadline
+msgid "Date by which the final decision is expected."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_task__date_deadline
+msgid "Date by which the task has to be finished."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release__date
+msgid "Date of the release."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__finding_date
+msgid "Day the finding was detected."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_task__date_completed
+msgid "Day the task was carried out."
 msgstr ""
 
 #. module: iso_sgc
@@ -1133,6 +1379,36 @@ msgid "Deadline calendar"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__review_deadline
+msgid "Deadline for the areas that have no deadline of their own."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_audit_line__date_deadline
+msgid "Deadline of the action or of the cause analysis."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_wizard__date_t1
+msgid "Deadline of the first-quarter audits of every process."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_wizard__date_t4
+msgid "Deadline of the fourth-quarter audits of every process."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_wizard__date_t2
+msgid "Deadline of the second-quarter audits of every process."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_wizard__date_t3
+msgid "Deadline of the third-quarter audits of every process."
+msgstr ""
+
+#. module: iso_sgc
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_finding.py:0
 msgid "Decide how %s continues"
@@ -1141,6 +1417,11 @@ msgstr ""
 #. module: iso_sgc
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_change_review_form
 msgid "Decision"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_review__state
+msgid "Decision of the area. It changes with the Approve and Reject buttons."
 msgstr ""
 
 #. module: iso_sgc
@@ -1179,6 +1460,16 @@ msgstr ""
 #. module: iso_sgc
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_wizard_form
 msgid "Description (optional)"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release__material_description
+msgid "Description of the raw material."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_audit_line__text
+msgid "Description of what was found."
 msgstr ""
 
 #. module: iso_sgc
@@ -1289,6 +1580,11 @@ msgid ""
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__is_verified
+msgid "Every finished action was verified as effective."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process_deliverable__evidence
 msgid "Evidence"
 msgstr ""
@@ -1311,6 +1607,12 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_task__date_completed
 msgid "Execution date"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__impact_analysis
+msgid ""
+"Expected impact of the change: risks, costs, people and processes affected."
 msgstr ""
 
 #. module: iso_sgc
@@ -1373,6 +1675,11 @@ msgid "Final decision on %s (%s): %s. Final approver: %s.<br/>Comments: %s"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__final_state
+msgid "Final decision on the request."
+msgstr ""
+
+#. module: iso_sgc
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_special_release.py:0
 msgid ""
@@ -1401,6 +1708,18 @@ msgstr ""
 #: model:ir.actions.act_window,name:iso_sgc.action_iso_finding_process
 #: model:ir.ui.menu,name:iso_sgc.menu_iso_config_finding_processes
 msgid "Finding processes"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_audit_line__finding_id
+msgid ""
+"Finding raised from this item. Once it exists, the item can no longer be "
+"changed."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_action__finding_id
+msgid "Finding this action belongs to."
 msgstr ""
 
 #. module: iso_sgc
@@ -1540,6 +1859,38 @@ msgstr ""
 msgid ""
 "How many times the finding went through analysis and actions. It grows when "
 "no action was effective and the finding starts again."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_activity_template__frequency
+msgid ""
+"How often it is done in the year: it decides how many tasks the planning "
+"gets."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_wizard_activity__frequency
+msgid "How often it is done: it decides how many tasks are created."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_task__frequency
+msgid "How often the activity is done in the year."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release__client_impact
+msgid "How the deviation affects the customer."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__current_situation
+msgid "How things are done today."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__proposed_situation
+msgid "How things would be done after the change."
 msgstr ""
 
 #. module: iso_sgc
@@ -1794,6 +2145,13 @@ msgid "Improvement"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_task__line_ids
+msgid ""
+"Improvement opportunities and nonconformities noted in the audit; each can "
+"raise a finding."
+msgstr ""
+
+#. module: iso_sgc
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_calendar.py:0
 msgid "Improvement opportunities detected during the internal audit (%s)"
@@ -1826,6 +2184,11 @@ msgid "Internal audit"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_audit_line__task_id
+msgid "Internal audit in which this was noted."
+msgstr ""
+
+#. module: iso_sgc
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_calendar_wizard.py:0
 msgid "Internal audit report shared: %s."
@@ -1837,6 +2200,16 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_task_search
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_wizard_form
 msgid "Internal audits"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar__task_ids
+msgid "Internal audits and routine activities of the year."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_area__code
+msgid "Internal code of the area; do not change it once it is in use."
 msgstr ""
 
 #. module: iso_sgc
@@ -2020,6 +2393,11 @@ msgid "Machine Model"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__mission
+msgid "Main purpose of the change."
+msgstr ""
+
+#. module: iso_sgc
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_calendar.py:0
 msgid "Major nonconformities"
@@ -2028,6 +2406,11 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields.selection,name:iso_sgc.selection__iso_audit_line__kind__major
 msgid "Major nonconformity"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release__of_number
+msgid "Manufacturing order of the finished product."
 msgstr ""
 
 #. module: iso_sgc
@@ -2086,6 +2469,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_request__mission
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_change_request_search
 msgid "Mission"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release__machine_model
+msgid "Model of the machine."
 msgstr ""
 
 #. module: iso_sgc
@@ -2148,8 +2536,45 @@ msgid "Name"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_area__name
+msgid "Name of the area that reviews change requests."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar__name
+msgid "Name of the planning, e.g. the company and the year."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_wizard__name
+msgid "Name of the planning; it is proposed from the company and the year."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_audit_process__name
+msgid "Name of the process that is audited every quarter."
+msgstr ""
+
+#. module: iso_sgc
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_audit_process_form
 msgid "Name of the process…"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_activity_template__name
+msgid ""
+"Name of the routine activity, as it will appear in the tasks of the "
+"planning."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_wizard_activity__name
+msgid "Name of the routine activity."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_task__name
+msgid "Name of the task, with its instance (e.g. the quarter)."
 msgstr ""
 
 #. module: iso_sgc
@@ -2225,6 +2650,12 @@ msgid "Not verified"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar__description
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_wizard__description
+msgid "Notes about this planning (optional)."
+msgstr ""
+
+#. module: iso_sgc
 #: model_terms:ir.actions.act_window,help:iso_sgc.action_iso_my_agenda
 msgid "Nothing is waiting for you"
 msgstr ""
@@ -2264,6 +2695,11 @@ msgid "Number of Actions"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__pending_review_count
+msgid "Number of areas that have not decided yet."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar__message_has_error_counter
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_task__message_has_error_counter
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_request__message_has_error_counter
@@ -2274,11 +2710,23 @@ msgid "Number of errors"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_attachment_mixin__attachment_count
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__attachment_count
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_action__attachment_count
+msgid "Number of files attached to this record."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,help:iso_sgc.field_iso_catalog_mixin__finding_count
 #: model:ir.model.fields,help:iso_sgc.field_iso_finding_origin__finding_count
 #: model:ir.model.fields,help:iso_sgc.field_iso_finding_process__finding_count
 #: model:ir.model.fields,help:iso_sgc.field_iso_finding_type__finding_count
 msgid "Number of findings that use this option."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar__done_count
+msgid "Number of finished tasks."
 msgstr ""
 
 #. module: iso_sgc
@@ -2302,6 +2750,33 @@ msgid "Number of messages with delivery error"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar__task_count
+msgid "Number of tasks of the planning."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar__overdue_count
+msgid "Number of tasks past their deadline that are not finished."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__name
+msgid "Number of the change request, assigned automatically."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__name
+msgid ""
+"Number of the finding, assigned automatically (H- corrective, M- "
+"improvement)."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release__name
+msgid "Number of the special release, assigned automatically."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__of_number
 msgid "OF number"
 msgstr ""
@@ -2311,6 +2786,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_task__process_objective
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_request__objective
 msgid "Objective"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_task__process_objective
+msgid "Objective of the audited process."
 msgstr ""
 
 #. module: iso_sgc
@@ -2324,11 +2804,23 @@ msgid "One review per area."
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__review_ids
+msgid ""
+"One review per area. Tick the areas that have to review the change and "
+"choose who does it."
+msgstr ""
+
+#. module: iso_sgc
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_wizard_form
 msgid ""
 "One row per process and one column per quarter. Choose the <b>auditor</b> of a row to fill its\n"
 "                            four quarters, then change a quarter if somebody else audits it. Delete a row to leave that\n"
 "                            process out of this planning."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_wizard__audit_line_ids
+msgid "One row per process, with the auditor of each quarter."
 msgstr ""
 
 #. module: iso_sgc
@@ -2542,8 +3034,26 @@ msgid "Order in the dropdown: lower numbers come first."
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_activity_template__sequence
+#: model:ir.model.fields,help:iso_sgc.field_iso_audit_process_deliverable__sequence
+msgid "Order in the list: lower numbers come first."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,help:iso_sgc.field_iso_audit_clause__sequence
+#: model:ir.model.fields,help:iso_sgc.field_iso_audit_process__sequence
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_area__sequence
 msgid "Order in the lists: lower numbers come first."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_review_line__sequence
+msgid "Order in the questionnaire."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_question__sequence
+msgid "Order in the questionnaire: lower numbers come first."
 msgstr ""
 
 #. module: iso_sgc
@@ -2565,6 +3075,11 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields.selection,name:iso_sgc.selection__iso_change_request__mission__other
 msgid "Other"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_action__state
+msgid "Outcome reported by the responsible: finished, cancelled or rejected."
 msgstr ""
 
 #. module: iso_sgc
@@ -2644,6 +3159,21 @@ msgid "Pending verification"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__pending_user_ids
+msgid "People the finding is waiting for right now."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_task__audited_personnel
+msgid "People who were audited. Required to finish an audit."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release__posventa_user_id
+msgid "Person of Posventa who has to confirm they were informed."
+msgstr ""
+
+#. module: iso_sgc
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_special_release.py:0
 msgid ""
@@ -2656,6 +3186,12 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_task_calendar
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_task_form
 msgid "Planning"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_wizard_activity__wizard_id
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_wizard_audit__wizard_id
+msgid "Planning being created."
 msgstr ""
 
 #. module: iso_sgc
@@ -2700,6 +3236,11 @@ msgid "Posventa confirmation (%s)"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release__posventa_confirmed
+msgid "Posventa confirmed they were informed of the release."
+msgstr ""
+
+#. module: iso_sgc
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_finding.py:0
 msgid "Previous cause analysis: %s"
@@ -2720,6 +3261,11 @@ msgid "Process"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_wizard_audit__process_id
+msgid "Process audited in the four quarters."
+msgstr ""
+
+#. module: iso_sgc
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_task_form
 msgid "Process checklist"
 msgstr ""
@@ -2728,6 +3274,11 @@ msgstr ""
 #: model:ir.model.fields,help:iso_sgc.field_iso_finding__process_id
 msgid ""
 "Process that generates the deviation. Required for corrective findings."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_task__audit_process_id
+msgid "Process that this audit reviews."
 msgstr ""
 
 #. module: iso_sgc
@@ -2743,6 +3294,12 @@ msgstr ""
 #. module: iso_sgc
 #: model_terms:ir.ui.view,arch_db:iso_sgc.report_iso_calendar_progress
 msgid "Progress"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_task__state
+msgid ""
+"Progress of the task. It changes with the Start, Finish and Reopen buttons."
 msgstr ""
 
 #. module: iso_sgc
@@ -2767,6 +3324,11 @@ msgid "Purchase Order Number"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release__purchase_order_number
+msgid "Purchase order of the raw material."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields.selection,name:iso_sgc.selection__iso_change_request__mission__quality
 #: model:ir.model.fields.selection,name:iso_sgc.selection__iso_special_release_approval__area__calidad
 msgid "Quality"
@@ -2786,6 +3348,11 @@ msgid "Question"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_line_action_wizard__line_id
+msgid "Question of the questionnaire that requires the action."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_review__line_ids
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_change_review_form
 msgid "Questionnaire"
@@ -2794,6 +3361,28 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_area__question_ids
 msgid "Questions"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_review__line_ids
+msgid "Questions of the area. All of them must be answered to approve."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_review__unanswered_count
+msgid "Questions still to answer before the review can be approved."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_review__action_missing_count
+msgid "Questions that require an action that has not been created yet."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_area__question_ids
+msgid ""
+"Questions the reviewer of this area answers. Requests already created keep "
+"their own copy."
 msgstr ""
 
 #. module: iso_sgc
@@ -2889,6 +3478,11 @@ msgid "Reopen"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_action__implementation_comment
+msgid "Report of what was done. Required to finish, cancel or reject."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.ui.menu,name:iso_sgc.menu_iso_reports
 msgid "Reports"
 msgstr ""
@@ -2961,8 +3555,18 @@ msgid "Review my area"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_review_line__review_id
+msgid "Review this question belongs to."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_review__user_id
 msgid "Reviewer"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__analysis_summary
+msgid "Root cause of the deviation. Required to save the analysis."
 msgstr ""
 
 #. module: iso_sgc
@@ -2988,6 +3592,11 @@ msgid "Routine activities"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_wizard__activity_line_ids
+msgid "Routine activities of the year, with their frequency and responsible."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields.selection,name:iso_sgc.selection__iso_change_request__mission__safety
 msgid "Safety and environment"
 msgstr ""
@@ -2995,6 +3604,11 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__sales_note_number
 msgid "Sales Note Number"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release__sales_note_number
+msgid "Sales note of the product."
 msgstr ""
 
 #. module: iso_sgc
@@ -3010,6 +3624,11 @@ msgstr ""
 #. module: iso_sgc
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_task_form
 msgid "Scope and criteria"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_task__scope
+msgid "Scope of the audit. It starts with the text set for the company."
 msgstr ""
 
 #. module: iso_sgc
@@ -3161,6 +3780,27 @@ msgid "Shared with"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__title
+msgid "Short name of the change."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_audit_process_deliverable__name
+msgid "Short name of what is checked."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release__approval_ids
+msgid ""
+"Signature of each area: Quality, Engineering, Commercial and Operations."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release_approval__state
+msgid "Signature of the area: pending, approved or rejected."
+msgstr ""
+
+#. module: iso_sgc
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_special_release.py:0
 msgid "Signature required (%s): %s"
@@ -3200,9 +3840,58 @@ msgid "Special release %s was rejected."
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_action__special_release_id
+msgid "Special release behind the finding of this action."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release_approval__release_id
+msgid "Special release that is signed."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__special_release_id
+msgid "Special release that raised this finding."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release_action_wizard__release_id
+msgid "Special release the action is for."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.actions.act_window,name:iso_sgc.action_iso_special_release
 #: model:ir.ui.menu,name:iso_sgc.menu_iso_special_releases
 msgid "Special releases"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_review__request_state
+msgid "Stage of the change request."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__state
+msgid ""
+"Stage of the finding. It changes by itself as the analysis, the actions and "
+"the verification are done."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release__state
+msgid ""
+"Stage of the release. It changes with the workflow buttons and the "
+"signatures."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__state
+msgid "Stage of the request. It changes with the workflow buttons."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release_approval__release_state
+msgid "Stage of the special release."
 msgstr ""
 
 #. module: iso_sgc
@@ -3246,6 +3935,16 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_task__strengths
 msgid "Strengths"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_task__strengths
+msgid "Strengths found during the audit."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release__vendor
+msgid "Supplier of the raw material."
 msgstr ""
 
 #. module: iso_sgc
@@ -3324,6 +4023,22 @@ msgid "Text"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_share_wizard__message
+msgid "Text added to the notification (optional)."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_review_line__name
+msgid ""
+"Text of the question, copied from the area when the request was created."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_question__name
+msgid "Text of the question."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,help:iso_sgc.field_iso_catalog_mixin__name
 #: model:ir.model.fields,help:iso_sgc.field_iso_finding_origin__name
 #: model:ir.model.fields,help:iso_sgc.field_iso_finding_process__name
@@ -3357,15 +4072,75 @@ msgid "The audited personnel is required to finish an internal audit."
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release__can_sign
+msgid "The current user has a pending signature on this release."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__can_review
+msgid "The current user has an open review on this request."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_review__can_decide
+msgid "The current user is the reviewer and the review is open."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__can_send_final
+msgid "The current user may choose the final approver."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release__can_confirm_posventa
+msgid "The current user may confirm for Posventa."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_review_line__can_link
+msgid "The current user may create the action of this question."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__can_edit_definition
+msgid "The current user may edit the proposal."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_task__can_edit
+msgid "The current user may fill in this task."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_audit_line__can_confirm
+msgid "The current user may raise the finding of this item."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,help:iso_sgc.field_iso_change_review_line__can_remove
 msgid ""
 "The current user may remove the linked action (creator or administrator)."
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release_approval__can_evaluate
+msgid "The current user may sign for this area."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__can_decide_final
+msgid "The current user may take the final decision."
+msgstr ""
+
+#. module: iso_sgc
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_finding_action.py:0
 msgid "The deadline of an action cannot be in the past."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_task__is_overdue
+msgid "The deadline passed and the task is not finished."
 msgstr ""
 
 #. module: iso_sgc
@@ -3391,6 +4166,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_change_request.py:0
 msgid "The final approver can only be set at the final approval stage."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__communication_sent
+msgid "The final decision was communicated to everybody involved."
 msgstr ""
 
 #. module: iso_sgc
@@ -3461,6 +4241,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_calendar.py:0
 msgid "The task is already finished."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_task__is_audit
+msgid ""
+"The task is an internal audit: it has a report and only the people involved "
+"see it."
 msgstr ""
 
 #. module: iso_sgc
@@ -3579,6 +4366,16 @@ msgid "Users"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_task__shared_user_ids
+msgid "Users the audit report was shared with: they can see it."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_share_wizard__user_ids
+msgid "Users who get access to the audit and are notified."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__vendor
 msgid "Vendor"
 msgstr ""
@@ -3661,6 +4458,71 @@ msgid "Waiting for: %s."
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release__deviation_description
+msgid "What deviates from the specification."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_line_action_wizard__description
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_action__name
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release_action_wizard__description
+msgid "What has to be done."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__description
+msgid "What is proposed to change."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release__release_type
+msgid "What is released with a deviation: raw material or a finished product."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_audit_process__deliverable_ids
+msgid ""
+"What the auditor checks in this process and the evidence that supports it."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_audit_process_deliverable__description
+msgid "What the auditor has to verify."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__objective
+msgid "What the change is expected to achieve."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_audit_process__objective
+msgid "What the process is for; the auditor sees it on the audit."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_task__process_deliverable_ids
+msgid "What to check in the audited process and with which evidence."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__contingency_actions
+msgid "What was done right away to contain the problem."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__description
+msgid "What was found (up to 2000 characters)."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_audit_line__kind
+msgid ""
+"What was found: an improvement opportunity or a minor or major "
+"nonconformity."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_request__next_step
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__next_step
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__next_step
@@ -3668,8 +4530,141 @@ msgid "What's next"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release__posventa_confirmed_date
+msgid "When Posventa confirmed."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_review__action_date
+msgid "When the area decided."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release_approval__action_date
+msgid "When the area signed."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__communication_date
+msgid "When the decision was communicated."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__verification_date
+msgid "When the effectiveness of the actions was verified."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__final_date
+msgid "When the final decision was taken."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_action__verification_date
+msgid "When the owner verified the action."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_action__execution_date
+msgid "When the responsible reported the outcome."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,help:iso_sgc.field_iso_finding__origin_id
 msgid "Where the finding comes from: an audit, a complaint, a supplier…"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_action__verification_state
+msgid "Whether the owner of the finding found the action effective."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_review__user_id
+msgid "Who answers the questionnaire and approves or rejects for the area."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_task__user_id
+msgid ""
+"Who carries out the task: the auditor or the responsible of the activity."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_wizard_activity__user_id
+msgid "Who carries out this activity during the year."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__owner_id
+msgid ""
+"Who follows the finding: assigns the cause analysis and verifies that the "
+"actions were effective."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_action__user_id
+msgid "Who has to do it and report the outcome."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_line_action_wizard__user_id
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release_action_wizard__user_id
+msgid "Who has to do it."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__next_step
+msgid "Who has to do what for the finding to move on."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release__next_step
+msgid "Who has to do what for the release to move on."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__next_step
+msgid "Who has to do what for the request to move on."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release__creator_id
+msgid "Who raised the release. Only this person edits it, and only in draft."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__creator_id
+msgid "Who raised the request. Only this person edits it, and only in draft."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_special_release_approval__user_id
+msgid "Who signs for the area."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_audit_line__user_id
+msgid ""
+"Who takes it: the responsible of the action (opportunity) or of the cause "
+"analysis (nonconformity)."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__final_approver_id
+msgid "Who takes the final decision once every area approved."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_request__communication_notes
+msgid "Who was told about the decision."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__analysis_user_id
+msgid ""
+"Who writes the cause analysis and plans the actions. The owner assigns this "
+"person but cannot do the analysis."
 msgstr ""
 
 #. module: iso_sgc
@@ -3695,6 +4690,16 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard__year
 #: model_terms:ir.ui.view,arch_db:iso_sgc.report_iso_calendar_progress
 msgid "Year"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar__year
+msgid "Year the planning covers."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_wizard__year
+msgid "Year to plan."
 msgstr ""
 
 #. module: iso_sgc

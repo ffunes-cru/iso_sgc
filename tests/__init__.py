@@ -6,6 +6,7 @@ from . import (
     test_change_request,
     test_documentacion,
     test_effectiveness,
+    test_field_help,
     test_finding_catalog,
     test_finding_workflow,
     test_mails,

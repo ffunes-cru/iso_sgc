@@ -20,7 +20,8 @@ Cambios habituales, paso a paso. Al terminar cualquiera: correr los tests, regen
 
 ## Agregar un campo a un hallazgo (o a otro modelo)
 
-1. Declararlo en el modelo (`models/iso_finding.py`) con `string="..."` en inglés.
+1. Declararlo en el modelo (`models/iso_finding.py`) con `string="..."` en inglés y `help="..."`: todo campo lleva su ayuda
+   (`tests/test_field_help.py` falla si falta) y su traducción.
 2. Mostrarlo en la vista (`views/iso_finding_views.xml`); si debe ser de solo lectura en ciertos estados, usar `readonly="state != '...'"`.
 3. Si es un campo de **estado** (no se debe editar a mano), agregarlo al conjunto `PROTECTED_FIELDS` del modelo.
 4. Actualizar el módulo, traducir el texto nuevo, regenerar la referencia.

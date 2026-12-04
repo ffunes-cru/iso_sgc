@@ -22,7 +22,10 @@ class IsoAttachmentMixin(models.AbstractModel):
     diagram_url = fields.Char(
         "Diagram", help="Link to a diagram of this record (diagrams.net, Lucidchart…). To keep a file, attach it.",
     )
-    attachment_count = fields.Integer("Attachments", compute="_compute_attachment_count")
+    attachment_count = fields.Integer(
+        "Attachments", compute="_compute_attachment_count",
+        help="Number of files attached to this record.",
+    )
 
     def _compute_attachment_count(self):
         data = self.env["ir.attachment"]._read_group(

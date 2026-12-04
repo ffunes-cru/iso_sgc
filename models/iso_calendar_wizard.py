@@ -21,33 +21,55 @@ class IsoCalendarWizard(models.TransientModel):
     _name = "iso.calendar.wizard"
     _description = "Create ISO annual planning"
 
-    year = fields.Integer(required=True, default=lambda s: fields.Date.context_today(s).year + 1)
-    company_id = fields.Many2one("res.company", required=True, default=lambda s: s.env.company)
-    name = fields.Char(required=True)
+    year = fields.Integer(
+        required=True, default=lambda s: fields.Date.context_today(s).year + 1,
+        help="Year to plan.",
+    )
+    company_id = fields.Many2one(
+        "res.company", required=True, default=lambda s: s.env.company,
+        help="Company the planning is for.",
+    )
+    name = fields.Char(required=True, help="Name of the planning; it is proposed from the company and the year.")
 
     @api.depends("year")
     def _compute_display_name(self):
         for w in self:
             w.display_name = self.env._("Annual planning %s", w.year)
 
-    description = fields.Text()
-    global_auditor_id = fields.Many2one("res.users", "Apply this auditor to all audits")
-    global_responsible_id = fields.Many2one("res.users", "Apply this responsible to all routine activities")
+    description = fields.Text(help="Notes about this planning (optional).")
+    global_auditor_id = fields.Many2one(
+        "res.users", "Apply this auditor to all audits",
+        help="Choosing a user here sets them as auditor of every process and quarter.",
+    )
+    global_responsible_id = fields.Many2one(
+        "res.users", "Apply this responsible to all routine activities",
+        help="Choosing a user here sets them as responsible of every routine activity.",
+    )
     # One date per quarter for every process: a single audit can be rescheduled later, on its task.
     date_t1 = fields.Date(
         "T1 date", compute="_compute_quarter_dates", store=True, precompute=True, readonly=False, required=True,
+        help="Deadline of the first-quarter audits of every process.",
     )
     date_t2 = fields.Date(
         "T2 date", compute="_compute_quarter_dates", store=True, precompute=True, readonly=False, required=True,
+        help="Deadline of the second-quarter audits of every process.",
     )
     date_t3 = fields.Date(
         "T3 date", compute="_compute_quarter_dates", store=True, precompute=True, readonly=False, required=True,
+        help="Deadline of the third-quarter audits of every process.",
     )
     date_t4 = fields.Date(
         "T4 date", compute="_compute_quarter_dates", store=True, precompute=True, readonly=False, required=True,
+        help="Deadline of the fourth-quarter audits of every process.",
     )
-    audit_line_ids = fields.One2many("iso.calendar.wizard.audit", "wizard_id", "Internal audits")
-    activity_line_ids = fields.One2many("iso.calendar.wizard.activity", "wizard_id", "Routine activities")
+    audit_line_ids = fields.One2many(
+        "iso.calendar.wizard.audit", "wizard_id", "Internal audits",
+        help="One row per process, with the auditor of each quarter.",
+    )
+    activity_line_ids = fields.One2many(
+        "iso.calendar.wizard.activity", "wizard_id", "Routine activities",
+        help="Routine activities of the year, with their frequency and responsible.",
+    )
 
     @api.model
     def default_get(self, fields_list):
@@ -172,13 +194,28 @@ class IsoCalendarWizardAudit(models.TransientModel):
     _description = "Planning wizard: audits of a process"
     _order = "id"
 
-    wizard_id = fields.Many2one("iso.calendar.wizard", required=True, ondelete="cascade")
-    process_id = fields.Many2one("iso.audit.process", required=True)
+    wizard_id = fields.Many2one(
+        "iso.calendar.wizard", required=True, ondelete="cascade",
+        help="Planning being created.",
+    )
+    process_id = fields.Many2one("iso.audit.process", required=True, help="Process audited in the four quarters.")
     user_id = fields.Many2one("res.users", "Auditor", help="Fills the four quarters of this process.")
-    user_t1 = fields.Many2one("res.users", "T1", compute="_compute_quarter_users", store=True, readonly=False)
-    user_t2 = fields.Many2one("res.users", "T2", compute="_compute_quarter_users", store=True, readonly=False)
-    user_t3 = fields.Many2one("res.users", "T3", compute="_compute_quarter_users", store=True, readonly=False)
-    user_t4 = fields.Many2one("res.users", "T4", compute="_compute_quarter_users", store=True, readonly=False)
+    user_t1 = fields.Many2one(
+        "res.users", "T1", compute="_compute_quarter_users", store=True, readonly=False,
+        help="Auditor of this process in the first quarter.",
+    )
+    user_t2 = fields.Many2one(
+        "res.users", "T2", compute="_compute_quarter_users", store=True, readonly=False,
+        help="Auditor of this process in the second quarter.",
+    )
+    user_t3 = fields.Many2one(
+        "res.users", "T3", compute="_compute_quarter_users", store=True, readonly=False,
+        help="Auditor of this process in the third quarter.",
+    )
+    user_t4 = fields.Many2one(
+        "res.users", "T4", compute="_compute_quarter_users", store=True, readonly=False,
+        help="Auditor of this process in the fourth quarter.",
+    )
 
     @api.depends("user_id")
     def _compute_quarter_users(self):
@@ -194,10 +231,16 @@ class IsoCalendarWizardActivity(models.TransientModel):
     _description = "Planning wizard: routine activity"
     _order = "id"
 
-    wizard_id = fields.Many2one("iso.calendar.wizard", required=True, ondelete="cascade")
-    name = fields.Char(required=True)
-    frequency = fields.Selection(FREQUENCIES, required=True, default="annual")
-    user_id = fields.Many2one("res.users", "Responsible")
+    wizard_id = fields.Many2one(
+        "iso.calendar.wizard", required=True, ondelete="cascade",
+        help="Planning being created.",
+    )
+    name = fields.Char(required=True, help="Name of the routine activity.")
+    frequency = fields.Selection(
+        FREQUENCIES, required=True, default="annual",
+        help="How often it is done: it decides how many tasks are created.",
+    )
+    user_id = fields.Many2one("res.users", "Responsible", help="Who carries out this activity during the year.")
 
 
 class IsoCalendarShareWizard(models.TransientModel):
@@ -206,10 +249,13 @@ class IsoCalendarShareWizard(models.TransientModel):
     _name = "iso.calendar.share.wizard"
     _description = "Share an ISO audit"
 
-    task_id = fields.Many2one("iso.calendar.task", required=True)
-    user_ids = fields.Many2many("res.users", string="Users")
+    task_id = fields.Many2one("iso.calendar.task", required=True, help="Audit whose report is shared.")
+    user_ids = fields.Many2many(
+        "res.users", string="Users",
+        help="Users who get access to the audit and are notified.",
+    )
     extra_emails = fields.Char(help="Comma-separated addresses of people without a user: they get the notification only, no access.")
-    message = fields.Text()
+    message = fields.Text(help="Text added to the notification (optional).")
 
     def action_send(self):
         """Share an audit: grant access to the chosen users and notify them.

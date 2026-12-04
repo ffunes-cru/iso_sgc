@@ -26,15 +26,28 @@ class IsoSpecialRelease(models.Model):
     _order = "id desc"
     _mail_post_access = "read"
 
-    name = fields.Char("Number", readonly=True, copy=False, default="New")
-    company_id = fields.Many2one("res.company", required=True, default=lambda s: s.env.company, index=True)
+    name = fields.Char(
+        "Number", readonly=True, copy=False, default="New",
+        help="Number of the special release, assigned automatically.",
+    )
+    company_id = fields.Many2one(
+        "res.company", required=True, default=lambda s: s.env.company, index=True,
+        help="Company that releases the material or product.",
+    )
     release_type = fields.Selection(
         [("raw_material", "Raw material"), ("finished_product", "Finished product")], required=True,
+        help="What is released with a deviation: raw material or a finished product.",
     )
-    date = fields.Date(required=True, default=fields.Date.context_today)
-    deviation_description = fields.Text(required=True)
-    client_impact = fields.Text("Client impact / risks", required=True)
-    creator_id = fields.Many2one("res.users", "Creator", required=True, default=lambda s: s.env.user, tracking=True)
+    date = fields.Date(required=True, default=fields.Date.context_today, help="Date of the release.")
+    deviation_description = fields.Text(required=True, help="What deviates from the specification.")
+    client_impact = fields.Text(
+        "Client impact / risks", required=True,
+        help="How the deviation affects the customer.",
+    )
+    creator_id = fields.Many2one(
+        "res.users", "Creator", required=True, default=lambda s: s.env.user, tracking=True,
+        help="Who raised the release. Only this person edits it, and only in draft.",
+    )
     state = fields.Selection(
         [("draft", "Draft"), ("pending_approval", "Pending approval"), ("approved", "Approved"), ("rejected", "Rejected")],
         default="draft",
@@ -43,25 +56,44 @@ class IsoSpecialRelease(models.Model):
         copy=False,
         index=True,
         group_expand="_expand_states",
+        help="Stage of the release. It changes with the workflow buttons and the signatures.",
     )
     # raw material
-    purchase_order_number = fields.Char()
-    code = fields.Char()
-    material_description = fields.Char()
-    vendor = fields.Char()
+    purchase_order_number = fields.Char(help="Purchase order of the raw material.")
+    code = fields.Char(help="Code of the raw material.")
+    material_description = fields.Char(help="Description of the raw material.")
+    vendor = fields.Char(help="Supplier of the raw material.")
     # finished product
-    of_number = fields.Char("OF number")
-    machine_model = fields.Char()
-    client_dealer = fields.Char("Client / dealer")
-    sales_note_number = fields.Char()
+    of_number = fields.Char("OF number", help="Manufacturing order of the finished product.")
+    machine_model = fields.Char(help="Model of the machine.")
+    client_dealer = fields.Char("Client / dealer", help="Customer or dealer the product is for.")
+    sales_note_number = fields.Char(help="Sales note of the product.")
 
-    approval_ids = fields.One2many("iso.special.release.approval", "release_id", "Approvals")
-    posventa_user_id = fields.Many2one("res.users", "Posventa (notified)", tracking=True)
-    posventa_confirmed = fields.Boolean(readonly=True, copy=False, tracking=True)
-    posventa_confirmed_date = fields.Datetime(readonly=True, copy=False)
-    linked_finding_ids = fields.One2many("iso.finding", "special_release_id", "Linked findings")
-    can_confirm_posventa = fields.Boolean(compute="_compute_can_confirm_posventa")
-    can_sign = fields.Boolean(compute="_compute_can_sign")
+    approval_ids = fields.One2many(
+        "iso.special.release.approval", "release_id", "Approvals",
+        help="Signature of each area: Quality, Engineering, Commercial and Operations.",
+    )
+    posventa_user_id = fields.Many2one(
+        "res.users", "Posventa (notified)", tracking=True,
+        help="Person of Posventa who has to confirm they were informed.",
+    )
+    posventa_confirmed = fields.Boolean(
+        readonly=True, copy=False, tracking=True,
+        help="Posventa confirmed they were informed of the release.",
+    )
+    posventa_confirmed_date = fields.Datetime(readonly=True, copy=False, help="When Posventa confirmed.")
+    linked_finding_ids = fields.One2many(
+        "iso.finding", "special_release_id", "Linked findings",
+        help="Actions raised for this release. They are cancelled if the release is rejected.",
+    )
+    can_confirm_posventa = fields.Boolean(
+        compute="_compute_can_confirm_posventa",
+        help="The current user may confirm for Posventa.",
+    )
+    can_sign = fields.Boolean(
+        compute="_compute_can_sign",
+        help="The current user has a pending signature on this release.",
+    )
 
     @api.model
     def _expand_states(self, states, domain=None, order=None):
@@ -100,7 +132,10 @@ class IsoSpecialRelease(models.Model):
             "view_mode": "form", "target": "new",
         }
 
-    next_step = fields.Char("What's next", compute="_compute_next_step")
+    next_step = fields.Char(
+        "What's next", compute="_compute_next_step",
+        help="Who has to do what for the release to move on.",
+    )
 
     @api.depends("state", "posventa_confirmed", "posventa_user_id", "approval_ids.state", "approval_ids.excluded", "approval_ids.user_id")
     def _compute_next_step(self):
