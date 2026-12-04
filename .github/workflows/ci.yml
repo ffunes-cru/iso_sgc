@@ -39,8 +39,10 @@ jobs:
       # La etiqueta `iso_sgc` deja afuera las capturas de pantalla (`iso_screens`), que necesitan un navegador
       - name: Instalar el módulo y correr sus tests
         run: |
-          docker run --rm --network host --user root -e MODULO -e DB_PORT -e HTTP_PORT \
+          docker run --rm --network host --user root -e MODULO -e DB_PORT -e HTTP_PORT -e ISO_REQUIRE_HYPOTHESIS=1 \
             -v "$GITHUB_WORKSPACE/addons:/src:ro" --entrypoint bash odoo:19.0 -ec '
+              # Hypothesis: lo usan los tests de propiedades (tests/test_propiedades.py); la imagen no lo trae
+              apt-get update -qq && apt-get install -y -qq python3-hypothesis > /dev/null
               mkdir -p /ws && cp -r /src /ws/addons && chown -R odoo /ws
               runuser -u odoo -- odoo --addons-path=/ws/addons \
                 --db_host=localhost --db_port="$DB_PORT" --db_user=odoo --db_password=odoo \
