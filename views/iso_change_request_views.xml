@@ -67,37 +67,54 @@
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
-                    <h2><field name="area_id" readonly="1"/></h2>
-                    <group>
-                        <field name="user_id" widget="many2one_avatar_user" groups="iso_sgc.group_iso_admin"/>
-                        <field name="user_id" widget="many2one_avatar_user" groups="!iso_sgc.group_iso_admin" readonly="1"/>
-                        <field name="date_deadline"/>
-                    </group>
-                    <div class="alert alert-info" role="alert" invisible="not can_decide">
-                        Answer every question. For each <b>Applies: Yes</b> say whether it <b>requires an action</b>; then create
-                        the action with the button on its row. You can approve once everything is answered.
+                    <div class="oe_title">
+                        <h2><field name="area_id" readonly="1"/></h2>
+                        <field name="request_id" readonly="1"/>
                     </div>
-                    <field name="line_ids">
-                        <list editable="bottom" create="0" delete="0">
-                            <field name="sequence" column_invisible="1"/>
-                            <field name="finding_id" column_invisible="1"/>
-                            <field name="name" readonly="1"/>
-                            <field name="applies" widget="selection_badge" readonly="not parent.can_decide or finding_id"/>
-                            <field name="requires_action" widget="selection_badge"
-                                   readonly="not parent.can_decide or applies != 'yes' or finding_id"/>
-                            <field name="finding_id" readonly="1"/>
-                            <field name="can_link" column_invisible="1"/>
-                            <button name="%(action_iso_change_line_action_wizard)d" type="action" string="Create action"
-                                    icon="fa-plus-circle" invisible="not can_link" context="{'default_line_id': id}"/>
-                            <button name="action_remove_action" type="object" string="Remove action" icon="fa-trash"
-                                    invisible="not finding_id" confirm="Delete the linked action?"
-                                    groups="iso_sgc.group_iso_user"/>
-                        </list>
-                    </field>
                     <group>
-                        <field name="comments" readonly="not can_decide"/>
-                        <field name="action_date"/>
+                        <group>
+                            <field name="user_id" widget="many2one_avatar_user" groups="iso_sgc.group_iso_admin"/>
+                            <field name="user_id" widget="many2one_avatar_user" groups="!iso_sgc.group_iso_admin" readonly="1"/>
+                            <field name="date_deadline"/>
+                        </group>
+                        <group invisible="state != 'pending'">
+                            <field name="unanswered_count" string="Questions to answer"/>
+                            <field name="action_missing_count" string="Actions to create"/>
+                        </group>
                     </group>
+                    <notebook>
+                        <page string="Questionnaire" name="questionnaire">
+                            <div class="alert alert-info" role="alert" invisible="not can_decide">
+                                Answer every question. For each <b>Applies: Yes</b> say whether it <b>requires an action</b>; then create
+                                the action with the button on its row. You can approve once everything is answered.
+                            </div>
+                            <field name="line_ids">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="sequence" column_invisible="1"/>
+                                    <field name="finding_id" column_invisible="1"/>
+                                    <field name="name" readonly="1"/>
+                                    <field name="applies" widget="selection_badge" readonly="not parent.can_decide or finding_id"/>
+                                    <field name="requires_action" widget="selection_badge"
+                                           readonly="not parent.can_decide or applies != 'yes' or finding_id"/>
+                                    <field name="finding_id" readonly="1"/>
+                                    <!-- Shown from what is on screen, not from a stored value: the button appears as soon as
+                                         the row says "requires action", and clicking it saves the review first. -->
+                                    <button name="%(action_iso_change_line_action_wizard)d" type="action" string="Create action"
+                                            icon="fa-plus-circle" class="btn-primary" context="{'default_line_id': id}"
+                                            invisible="not parent.can_decide or applies != 'yes' or requires_action != 'yes' or finding_id"/>
+                                    <button name="action_remove_action" type="object" string="Remove action" icon="fa-trash"
+                                            invisible="not finding_id" confirm="Delete the linked action?"
+                                            groups="iso_sgc.group_iso_user"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Decision" name="decision">
+                            <group>
+                                <field name="comments" readonly="not can_decide" placeholder="Comments for the creator of the request…"/>
+                                <field name="action_date" invisible="not action_date"/>
+                            </group>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>
