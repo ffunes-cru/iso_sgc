@@ -250,12 +250,12 @@ class IsoChangeRequest(models.Model):
             partners = active.user_id.partner_id
             r.sudo().message_subscribe(partner_ids=partners.ids)
             for v in active:
-                r.sudo().activity_schedule(
-                    "mail.mail_activity_data_todo",
+                r._schedule_todo_quietly(
                     date_deadline=v.date_deadline,
                     user_id=v.user_id.id,
                     summary=self.env._("Review %s for %s", v.area_id.name, r.name),
                 )
+                v._iso_mail("mail_template_change_review_assigned", v.user_id)
         return True
 
     # ---------------------------------------------------------------- stage 2 -> 3
@@ -424,12 +424,13 @@ class IsoChangeReview(models.Model):
             for v in self.filtered(lambda r: r.request_id.state == "pending_review" and r.state == "pending"):
                 if old[v.id] != v.user_id:
                     v.request_id.sudo().activity_unlink(["mail.mail_activity_data_todo"], user_id=old[v.id].id)
-                    v.request_id.sudo().activity_schedule(
-                        "mail.mail_activity_data_todo",
+                    v.request_id._schedule_todo_quietly(
                         date_deadline=v.date_deadline,
                         user_id=v.user_id.id,
                         summary=self.env._("Review %s for %s", v.area_id.name, v.request_id.name),
                     )
+                    # Only the new reviewer is told.
+                    v._iso_mail("mail_template_change_review_assigned", v.user_id)
         return res
 
     def _check_edit_rights(self, keys):

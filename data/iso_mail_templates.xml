@@ -57,4 +57,22 @@
 </div>
         </field>
     </record>
+
+    <record id="mail_template_change_review_assigned" model="mail.template">
+        <field name="name">ISO: sector review assigned (to the reviewer of the area)</field>
+        <field name="model_id" ref="model_iso_change_review"/>
+        <field name="subject">Change request {{ object.request_id.name }}: review of {{ object.area_id.name }}</field>
+        <field name="partner_to">{{ object.user_id.partner_id.id }}</field>
+        <field name="lang">{{ object.user_id.lang }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div>
+    <p>Hello <t t-out="object.user_id.name"/>,</p>
+    <p>Change request <strong t-out="object.request_id.name"/> (<t t-out="object.request_id.title"/>) is waiting for the review of <strong t-out="object.area_id.name"/>, and you are its reviewer.</p>
+    <p t-if="object.date_deadline">Deadline: <t t-out="format_date(object.date_deadline)"/></p>
+    <p><a t-att-href="object.request_id._notify_get_action_link('view')">Open the change request</a></p>
+</div>
+        </field>
+    </record>
 </odoo>

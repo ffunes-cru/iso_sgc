@@ -116,6 +116,53 @@ class TestMails(TransactionCase):
         self.assertEqual(self._mails(f), [])
         self.assertEqual(self._mails(f.action_ids), [(self.resp.name, f"You were assigned an action of {f.name}")])
 
+    # ------------------------------------------------------------ change requests
+    def _change_request(self, reviewers):
+        """A draft change request by the owner with one applicable area per given reviewer."""
+        cr = self.env["iso.change.request"].with_user(self.owner).create(
+            {"title": "Cambio", "description": "d", "objective": "o", "current_situation": "a",
+             "proposed_situation": "b", "impact_analysis": "i", "review_deadline": self.tomorrow},
+        )
+        for review, user in zip(cr.review_ids, reviewers):
+            review.with_user(self.owner).write({"applies": True, "user_id": user.id})
+        return cr
+
+    def _review_mails(self, cr):
+        mails = self.env["mail.mail"].sudo().search(
+            [("model", "=", "iso.change.review"), ("res_id", "in", cr.review_ids.ids)],
+        )
+        return sorted((m.recipient_ids.name, m.subject) for m in mails)
+
+    def test_each_area_reviewer_gets_one_mail_when_sent_to_review(self):
+        cr = self._change_request([self.analyst, self.resp, self.owner])
+        self.assertEqual(self._review_mails(cr), [], "nothing is sent while it is a draft")
+        cr.with_user(self.owner).action_send_to_review()
+        areas = cr.review_ids[:3].mapped("area_id.name")
+        self.assertEqual(
+            self._review_mails(cr),
+            sorted(
+                (user.name, f"Change request {cr.name}: review of {area}")
+                for user, area in zip((self.analyst, self.resp), areas)
+            ),
+            "one mail per reviewer; the creator is not told about the area they review themselves",
+        )
+        mail = self.env["mail.mail"].sudo().search([("model", "=", "iso.change.review")], limit=1)
+        self.assertIn("/mail/view", mail.body_html)
+        self.assertEqual(len(cr.activity_ids), 3, "every reviewer still gets the to-do")
+        generic = self.env["mail.mail"].sudo().search([("model", "=", "iso.change.request"), ("res_id", "=", cr.id)])
+        self.assertFalse(generic.filtered(lambda m: "assigned" in (m.subject or "")), "no generic Odoo mail besides ours")
+
+    def test_a_reassigned_review_tells_only_the_new_reviewer(self):
+        cr = self._change_request([self.analyst])
+        cr.with_user(self.owner).action_send_to_review()
+        admin = self.env.ref("base.user_admin")
+        review = cr.review_ids.filtered("applies")
+        review.with_user(admin).user_id = self.analyst  # same person: nothing new
+        self.assertEqual(len(self._review_mails(cr)), 1)
+        review.with_user(admin).user_id = self.other
+        subject = f"Change request {cr.name}: review of {review.area_id.name}"
+        self.assertEqual(self._review_mails(cr), [(self.analyst.name, subject), (self.other.name, subject)])
+
     def test_mails_are_written_in_the_language_of_the_recipient(self):
         self.env["res.lang"]._activate_lang("es_AR")
         self.env["ir.module.module"]._load_module_terms(["iso_sgc"], ["es_AR"], overwrite=True)
