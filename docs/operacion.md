@@ -20,7 +20,9 @@ Las cinco empresas del grupo deben existir como `res.company` en la misma base; 
 | Correr todos los tests (base descartable, puerto libre, ~2 min) | `./scripts/test-odoo.sh` |
 | Capturas de pantalla (Chrome headless; `ISO_LANG=es_AR` para español) | `./scripts/screens.sh ./capturas` |
 | Actualizar traducciones | `./scripts/i18n.sh pot` y `./scripts/i18n.sh update` |
-| Regenerar la referencia y el sitio Doxygen | `./scripts/docs.sh html` |
+| Regenerar la referencia generada | `./scripts/docs.sh` |
+| Armar el sitio de documentación (en `site/`) | `./scripts/docs.sh sitio` |
+| Ver el sitio mientras se escribe | `./scripts/docs.sh servir` |
 | Lint con la configuración de Odoo | `ruff check --config ~/odoo_sv/odoo/ruff.toml addons/iso_sgc` |
 
 `ODOO_DIR` apunta al checkout de Odoo (por defecto `~/odoo_sv/odoo`). Los scripts usan bases descartables
@@ -85,8 +87,21 @@ Configuración (la columna *Hallazgos* dice cuántos usan cada una).
 ## Documentación generada
 
 `docs/referencia.md` se genera desde Odoo (`scripts/docs.sh`) y `test_documentacion` falla si quedó desactualizado.
-El sitio HTML (`scripts/docs.sh html`, requiere `doxygen` y `graphviz`) queda en `docs/_doxygen/html/index.html`
-(no se versiona).
+## Sitio de documentación (MkDocs)
+
+Toda la documentación está en `docs/` y se publica como un sitio con MkDocs y el tema Material (`mkdocs.yml`):
+la guía de uso por rol, los flujos con sus diagramas, la operación y la referencia generada.
+
+- `./scripts/docs.sh sitio` lo arma en `site/` (no se versiona). Se puede abrir `site/index.html` directo del disco.
+- `./scripts/docs.sh servir` lo muestra en `http://127.0.0.1:8000` y se actualiza al guardar.
+- El **CI** lo arma en cada push con `--strict` (un enlace roto entre páginas hace fallar el job `docs`) y lo deja
+  como artefacto `documentacion`, descargable desde la corrida.
+- **Publicación:** el módulo se instala en el servidor interno de la empresa, y ahí se publica el sitio: es una
+  carpeta de archivos estáticos (`site/`) que sirve el mismo proxy que Odoo, en una ruta como `/docs/iso-sgc/`.
+  No depende de internet ni de GitHub Pages (el repositorio es privado).
+- Al agregar una página, sumarla al `nav` de `mkdocs.yml`: una página fuera de la navegación hace fallar el build.
+
+Doxygen se retiró: la referencia de modelos, campos y permisos es `referencia.md`, generada desde el propio Odoo.
 
 ## Problemas comunes
 
