@@ -9,7 +9,8 @@ HERE="$(cd "$(dirname "$0")/.." && pwd)"
 LINK="$(mktemp -d)"
 ln -s "$HERE" "$LINK/iso_sgc"
 ODOO_DIR="${ODOO_DIR:-$HOME/odoo_sv/odoo}"
-DB="iso_sgc_test_$$"
+# The name must not contain "iso_sgc": the warning filter below would match every log line.
+DB="test_isosgc_$$"
 DATA="$(mktemp -d)"
 LOG="$(mktemp)"
 cleanup() { dropdb --force --if-exists "$DB" 2>/dev/null || true; rm -rf "$DATA" "$LINK" "$LOG"; }
