@@ -14,7 +14,8 @@ Reemplaza a la aplicación anterior (React + Firebase).
 
 ## Documentación
 
-Toda la documentación está en [`docs/`](docs/index.md) y se publica como un sitio con MkDocs.
+Toda la documentación está en [`docs/`](docs/index.md) y se publica como un sitio en
+<https://ffunes-cru.github.io/iso_sgc/>.
 
 | Para | Empezar por |
 |---|---|
@@ -23,7 +24,7 @@ Toda la documentación está en [`docs/`](docs/index.md) y se publica como un si
 | Instalarlo y mantenerlo | [Operación](docs/operacion.md) y [recetas](docs/recetas.md) |
 | Cambiar el código | [Arquitectura](docs/arquitectura.md) y la [referencia generada](docs/referencia.md) |
 
-Para ver el sitio: `./scripts/docs.sh servir`.
+Para ver el sitio en la máquina mientras se escribe: `./scripts/docs.sh servir`.
 
 ## Instalación
 
