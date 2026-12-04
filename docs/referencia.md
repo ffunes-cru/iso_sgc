@@ -406,6 +406,7 @@ Métodos públicos (`action_*`, invocables por RPC o desde botones) y quién los
 | `iso.finding.import.wizard` | `action_download_template` | iso_finding_import_views.xml | — |
 | `iso.finding.import.wizard` | `action_import` | iso_finding_import_views.xml | — |
 | `iso.finding.import.wizard` | `action_view_findings` | iso_finding_import_views.xml | — |
+| `iso.guide.wizard` | `action_print` | — | — |
 | `iso.special.release` | `action_add_linked_action` | — | iso_special_release_wizard.py |
 | `iso.special.release` | `action_confirm_posventa` | iso_special_release_views.xml | — |
 | `iso.special.release` | `action_send_for_approval` | iso_special_release_views.xml | — |
@@ -472,6 +473,7 @@ L = leer, E = escribir, C = crear, B = borrar. Sin fila: el grupo no accede al m
 | `iso.finding.import.line` | ISO SGC / Administrator | x | x | x | x |
 | `iso.calendar.wizard.audit` | ISO SGC / Administrator | x | x | x | x |
 | `iso.calendar.wizard.activity` | ISO SGC / Administrator | x | x | x | x |
+| `iso.guide.wizard` | ISO SGC / User | x | x | x | x |
 | `iso.calendar.share.wizard` | ISO SGC / User | x | x | x | x |
 
 ## Reglas de registro

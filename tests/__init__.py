@@ -10,6 +10,7 @@ from . import (
     test_finding_catalog,
     test_finding_import,
     test_finding_workflow,
+    test_guide,
     test_mails,
     test_progress_report,
     test_propiedades,

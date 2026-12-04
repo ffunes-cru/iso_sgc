@@ -11,6 +11,7 @@ from . import (
     iso_finding_action,
     iso_finding_catalog,
     iso_finding_import,
+    iso_guide_wizard,
     iso_special_release,
     iso_special_release_approval,
     iso_special_release_wizard,
