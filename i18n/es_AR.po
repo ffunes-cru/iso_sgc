@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 15:58+0000\n"
+"POT-Creation-Date: 2026-12-04 16:02+0000\n"
 "PO-Revision-Date: 2026-10-22 18:33+0000\n"
 "Last-Translator: ISO SGC\n"
 "Language-Team: Spanish (Argentina)\n"
@@ -87,6 +87,11 @@ msgstr "%s: \"%s\" no está en la lista."
 #: code:addons/iso_sgc/models/iso_finding_import.py:0
 msgid "%s: no user with the mail %s."
 msgstr "%s: no hay un usuario con el mail %s."
+
+#. module: iso_sgc
+#: model:ir.actions.report,print_report_name:iso_sgc.action_report_iso_guide
+msgid "'Guia ISO SGC - %s' % dict(object._fields['role']._description_selection(object.env))[object.role]"
+msgstr "'Guia ISO SGC - %s' % dict(object._fields['role']._description_selection(object.env))[object.role]"
 
 #. module: iso_sgc
 #: model:ir.actions.report,print_report_name:iso_sgc.action_report_iso_calendar_progress
@@ -532,6 +537,7 @@ msgstr "Resumen del análisis"
 
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__analysis_user_id
+#: model:ir.model.fields.selection,name:iso_sgc.selection__iso_guide_wizard__role__analyst
 msgid "Analysis responsible"
 msgstr "Responsable del análisis"
 
@@ -1018,6 +1024,11 @@ msgid "Choose a user to fill every audit…"
 msgstr "Elija un usuario para completar todas las auditorías…"
 
 #. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_guide_wizard_form
+msgid "Choose your role to print its guide. If you have several roles, print each one."
+msgstr "Elegí tu rol para imprimir su guía. Si tenés varios roles, imprimí cada una."
+
+#. module: iso_sgc
 #: model:ir.model.fields,help:iso_sgc.field_iso_calendar_wizard__global_auditor_id
 msgid "Choosing a user here sets them as auditor of every process and quarter."
 msgstr "Elegir un usuario acá lo pone como auditor de todos los procesos y trimestres."
@@ -1062,6 +1073,7 @@ msgstr "Impacto en el cliente / riesgos"
 
 #. module: iso_sgc
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_import_wizard_form
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_guide_wizard_form
 msgid "Close"
 msgstr "Cerrar"
 
@@ -1367,6 +1379,7 @@ msgstr "Crear la acción que requiere una pregunta de la solicitud de cambio"
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_origin__create_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__create_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__create_uid
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_guide_wizard__create_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__create_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_action_wizard__create_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_approval__create_uid
@@ -1403,6 +1416,7 @@ msgstr "Hallazgos creados"
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_origin__create_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__create_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__create_date
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_guide_wizard__create_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__create_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_action_wizard__create_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_approval__create_date
@@ -1642,6 +1656,7 @@ msgstr "Diagrama"
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_origin__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__display_name
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_guide_wizard__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_action_wizard__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_approval__display_name
@@ -2088,6 +2103,7 @@ msgstr "Cómo se harían las cosas después del cambio."
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_origin__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__id
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_guide_wizard__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_action_wizard__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_approval__id
@@ -2102,6 +2118,11 @@ msgstr "ID"
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_company_form_iso
 msgid "ISO SGC"
 msgstr "ISO SGC"
+
+#. module: iso_sgc
+#: model:ir.model.fields.selection,name:iso_sgc.selection__iso_guide_wizard__role__admin
+msgid "ISO administrator"
+msgstr "Administrador ISO"
 
 #. module: iso_sgc
 #: model:ir.model,name:iso_sgc.model_iso_calendar
@@ -2507,6 +2528,7 @@ msgstr "Clase de hallazgo. Obligatorio en los hallazgos correctivos."
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_origin__write_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__write_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__write_uid
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_guide_wizard__write_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__write_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_action_wizard__write_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_approval__write_uid
@@ -2538,6 +2560,7 @@ msgstr "Última actualización por"
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_origin__write_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__write_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__write_date
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_guide_wizard__write_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__write_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_action_wizard__write_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_approval__write_date
@@ -3321,6 +3344,11 @@ msgid "Owner"
 msgstr "Dueño"
 
 #. module: iso_sgc
+#: model:ir.model.fields.selection,name:iso_sgc.selection__iso_guide_wizard__role__owner
+msgid "Owner of a finding"
+msgstr "Dueño de un hallazgo"
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_clause__parent_id
 msgid "Part of"
 msgstr "Parte de"
@@ -3468,6 +3496,16 @@ msgstr "Análisis de causa anterior: %s"
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_form
 msgid "Print progress"
 msgstr "Imprimir avance"
+
+#. module: iso_sgc
+#: model:ir.model,name:iso_sgc.model_iso_guide_wizard
+msgid "Print the ISO SGC user guide"
+msgstr "Imprimir la guía de uso de ISO SGC"
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_guide_wizard_form
+msgid "Print the guide"
+msgstr "Imprimir la guía"
 
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process_deliverable__process_id
@@ -3769,6 +3807,11 @@ msgid "Responsible User"
 msgstr "Usuario responsable"
 
 #. module: iso_sgc
+#: model:ir.model.fields.selection,name:iso_sgc.selection__iso_guide_wizard__role__action
+msgid "Responsible of an action"
+msgstr "Responsable de una acción"
+
+#. module: iso_sgc
 #: model:ir.model.fields,help:iso_sgc.field_iso_finding_import_line__status
 msgid "Result of the check for this row."
 msgstr "Resultado de la verificación de esta fila."
@@ -3808,6 +3851,16 @@ msgstr "Revisión a la que pertenece esta pregunta."
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_review__user_id
 msgid "Reviewer"
 msgstr "Revisor"
+
+#. module: iso_sgc
+#: model:ir.model.fields.selection,name:iso_sgc.selection__iso_guide_wizard__role__reviewer
+msgid "Reviewer and approver"
+msgstr "Revisor y aprobador"
+
+#. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_guide_wizard__role
+msgid "Role"
+msgstr "Rol"
 
 #. module: iso_sgc
 #: model:ir.model.fields,help:iso_sgc.field_iso_finding__analysis_summary
@@ -4491,6 +4544,11 @@ msgid "The findings were created. No mails were sent; each responsible has their
 msgstr "Los hallazgos se crearon. No se enviaron mails; cada responsable tiene su actividad."
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_guide_wizard__role
+msgid "The guide explains what the person in this role does. One person may have several roles."
+msgstr "La guía explica qué hace la persona con este rol. Una misma persona puede tener varios roles."
+
+#. module: iso_sgc
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_finding_action.py:0
 msgid "The implementation report is required."
@@ -4667,6 +4725,13 @@ msgstr "Use los botones del flujo para cambiar el estado."
 #: model:res.groups,name:iso_sgc.group_iso_user
 msgid "User"
 msgstr "Usuario"
+
+#. module: iso_sgc
+#: model:ir.actions.act_window,name:iso_sgc.action_iso_guide_wizard
+#: model:ir.actions.report,name:iso_sgc.action_report_iso_guide
+#: model:ir.ui.menu,name:iso_sgc.menu_iso_guide
+msgid "User guide"
+msgstr "Guía de uso"
 
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_share_wizard__user_ids
