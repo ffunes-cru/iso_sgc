@@ -362,6 +362,8 @@ Métodos públicos (`action_*`, invocables por RPC o desde botones) y quién los
 |---|---|---|---|
 | `iso.audit.line` | `action_confirm` | iso_calendar_views.xml | — |
 | `iso.calendar` | `action_add_task` | iso_calendar_views.xml | — |
+| `iso.calendar` | `action_print_progress` | iso_calendar_views.xml | — |
+| `iso.calendar` | `action_send_progress` | iso_calendar_views.xml | — |
 | `iso.calendar` | `action_view_task_calendar` | iso_calendar_views.xml | — |
 | `iso.calendar.share.wizard` | `action_send` | iso_calendar_views.xml | — |
 | `iso.calendar.task` | `action_finish` | iso_calendar_views.xml | — |

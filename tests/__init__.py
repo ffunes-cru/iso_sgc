@@ -9,6 +9,7 @@ from . import (
     test_finding_catalog,
     test_finding_workflow,
     test_mails,
+    test_progress_report,
     test_reminders,
     test_review_findings,
     test_screens,

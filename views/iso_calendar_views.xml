@@ -144,6 +144,10 @@
                 <header>
                     <button name="action_view_task_calendar" type="object" string="View calendar" class="btn-primary"/>
                     <button name="action_add_task" type="object" string="Add a task" groups="iso_sgc.group_iso_admin"/>
+                    <button name="action_print_progress" type="object" string="Print progress" icon="fa-print"
+                            groups="iso_sgc.group_iso_admin"/>
+                    <button name="action_send_progress" type="object" string="Send progress by mail" icon="fa-envelope-o"
+                            groups="iso_sgc.group_iso_admin"/>
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
