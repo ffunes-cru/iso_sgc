@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 12:39+0000\n"
-"PO-Revision-Date: 2026-12-04 12:39+0000\n"
+"POT-Creation-Date: 2026-12-04 12:42+0000\n"
+"PO-Revision-Date: 2026-12-04 12:42+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -269,6 +269,11 @@ msgid "Actions can only be added while the finding is pending action."
 msgstr ""
 
 #. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_change_review_form
+msgid "Actions to create"
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_activity_template__active
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process__active
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_catalog_mixin__active
@@ -425,7 +430,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_change_review_form
 msgid ""
 "Answer every question. For each <b>Applies: Yes</b> say whether it <b>requires an action</b>; then create\n"
-"                        the action with the button on its row. You can approve once everything is answered."
+"                                the action with the button on its row. You can approve once everything is answered."
 msgstr ""
 
 #. module: iso_sgc
@@ -814,6 +819,11 @@ msgid "Comments are required when rejecting."
 msgstr ""
 
 #. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_change_review_form
+msgid "Comments for the creator of the request…"
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields.selection,name:iso_sgc.selection__iso_special_release_approval__area__comercial
 msgid "Commercial"
 msgstr ""
@@ -1045,6 +1055,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_finding.py:0
 msgid "Decide how %s continues"
+msgstr ""
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_change_review_form
+msgid "Decision"
 msgstr ""
 
 #. module: iso_sgc
@@ -2600,12 +2615,18 @@ msgstr ""
 
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_review__line_ids
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_change_review_form
 msgid "Questionnaire"
 msgstr ""
 
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_area__question_ids
 msgid "Questions"
+msgstr ""
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_change_review_form
+msgid "Questions to answer"
 msgstr ""
 
 #. module: iso_sgc

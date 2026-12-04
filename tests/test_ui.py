@@ -196,6 +196,18 @@ class TestUI(TransactionCase):
         act = cr.with_user(self.analyst).action_open_my_review()
         self.assertEqual((act["res_model"], act["res_id"]), ("iso.change.review", review.id))
 
+    def test_create_action_button_follows_what_is_on_screen(self):
+        """The button must not depend on a stored value: it shows as soon as the row says "requires action"."""
+        from lxml import etree  # noqa: PLC0415
+
+        arch = etree.fromstring(self.env["iso.change.review"].get_view(view_type="form")["arch"])
+        button = arch.xpath("//field[@name='line_ids']//button[@type='action']")[0]
+        self.assertEqual(
+            button.get("invisible"),
+            "not parent.can_decide or applies != 'yes' or requires_action != 'yes' or finding_id",
+        )
+        self.assertEqual(arch.xpath("//notebook/page/@name"), ["questionnaire", "decision"])
+
     def test_agenda_defaults_to_the_next_30_days(self):
         action = self.env.ref("iso_sgc.action_iso_my_agenda")
         self.assertIn("search_default_iso_next_30", action.context)
