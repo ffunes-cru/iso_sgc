@@ -29,6 +29,19 @@ Las cinco empresas del grupo deben existir como `res.company` en la misma base; 
 El script de tests **falla también por advertencias** del propio módulo (APIs obsoletas, errores de lint de vistas,
 etiquetas duplicadas).
 
+## Tests de propiedades (Hypothesis)
+
+`tests/test_propiedades.py` arma secuencias al azar de operaciones sobre hallazgos, liberaciones, solicitudes de
+cambio y tareas, con usuarios que a veces no son los que corresponden, y después de cada paso verifica los
+invariantes del módulo (por ejemplo: un hallazgo cerrado no tiene acciones ni actividades pendientes; una operación
+rechazada no cambia nada). Si una secuencia rompe un invariante, muestra la más corta que lo rompe.
+
+- Hypothesis no es dependencia del módulo: sin él, el test se saltea. El CI lo instala y lo exige.
+- Local: `pip install hypothesis` en el entorno de Odoo, o en una carpeta aparte y `PYTHONPATH=<carpeta>`.
+- `ISO_HYPOTHESIS_EXAMPLES` (por defecto 60, cerca de un minuto y medio) cambia la cantidad de secuencias; `ISO_HYPOTHESIS_RANDOM=1` las hace
+  distintas en cada corrida (por defecto son siempre las mismas, para que el CI no falle un día sí y otro no).
+- Al agregar un estado o una acción a un flujo: sumar la transición y la regla en ese archivo.
+
 ## Traducciones
 
 Los textos se escriben en inglés y el español vive en `i18n/es_AR.po`. Al agregar o cambiar un texto:
