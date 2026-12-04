@@ -48,7 +48,8 @@ Se puede volver a subir el archivo corregido: lo que ya se importó (misma *Refe
 2. Agregar el botón en la vista con `invisible=` para que solo lo vea quien corresponde. La validación real es la del método.
 3. Si el cambio avisa a alguien, programar una actividad (`activity_schedule`) o publicar un mensaje (`message_post`); recordar `Markup` si lleva HTML y escapar siempre el texto del usuario.
 4. Test con `with_user` para al menos: quien puede, quien no puede, y estado equivocado.
-5. Documentar la regla en `docs/BEHAVIOR.md` y el diagrama en [flujos](flujos.md) si cambia un estado.
+5. Actualizar el diagrama y la tabla de [flujos](flujos.md) y, si lo ve el usuario, la [guía de uso](guia/index.md).
+6. Sumar la transición y la regla a los tests de propiedades (`tests/test_propiedades.py`).
 
 ## Agregar un estado a un proceso
 

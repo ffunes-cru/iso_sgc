@@ -29,7 +29,8 @@ orden viene de un botón, de una llamada RPC armada a mano o de otro método: la
 Los tests de `tests/test_review_findings.py` y de cada flujo prueban justamente eso, actuando como usuarios
 distintos (`with_user`).
 
-**No hay JavaScript propio.** Todo es vista estándar de Odoo; ver `docs/UI.md` en la raíz del repositorio.
+**No hay JavaScript propio.** Todo es vista estándar de Odoo; el único recurso web es una hoja de estilos
+(`static/src/scss/iso_sgc.scss`) que marca las celdas editables de las tablas.
 
 ## Qué hay en cada carpeta
 
