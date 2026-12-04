@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 13:14+0000\n"
+"POT-Creation-Date: 2026-12-04 13:23+0000\n"
 "PO-Revision-Date: 2026-10-22 18:33+0000\n"
 "Last-Translator: ISO SGC\n"
 "Language-Team: Spanish (Argentina)\n"
@@ -618,6 +618,11 @@ msgid "Audit clauses"
 msgstr "Cláusulas de auditoría"
 
 #. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_wizard_form
+msgid "Audit dates"
+msgstr "Fechas de las auditorías"
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_task__line_ids
 msgid "Audit findings"
 msgstr "Hallazgos de la auditoría"
@@ -1097,7 +1102,6 @@ msgid "Current Situation"
 msgstr "Situación actual"
 
 #. module: iso_sgc
-#: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard_audit__date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__date
 msgid "Date"
 msgstr "Fecha"
@@ -1300,6 +1304,11 @@ msgstr "Correos adicionales"
 #: code:addons/iso_sgc/models/iso_calendar.py:0
 msgid "Fill in the process that generates the deviation."
 msgstr "Complete el proceso que genera el desvío."
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_wizard_audit__user_id
+msgid "Fills the four quarters of this process."
+msgstr "Completa los cuatro trimestres de este proceso."
 
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_request__final_comments
@@ -2267,6 +2276,14 @@ msgid "One review per area."
 msgstr "Una revisión por área."
 
 #. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_wizard_form
+msgid ""
+"One row per process and one column per quarter. Choose the <b>auditor</b> of a row to fill its\n"
+"                            four quarters, then change a quarter if somebody else audits it. Delete a row to leave that\n"
+"                            process out of this planning."
+msgstr "Una fila por proceso y una columna por trimestre. Elegí el <b>auditor</b> de una fila para completar sus cuatro trimestres y después cambiá un trimestre si lo audita otra persona. Borrá una fila para dejar ese proceso fuera de esta planificación."
+
+#. module: iso_sgc
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_special_release.py:0
 msgid "Only a draft can be sent for approval."
@@ -2579,8 +2596,8 @@ msgstr "Planificación"
 
 #. module: iso_sgc
 #: model:ir.model,name:iso_sgc.model_iso_calendar_wizard_audit
-msgid "Planning wizard: audit instance"
-msgstr "Asistente de planificación: instancia de auditoría"
+msgid "Planning wizard: audits of a process"
+msgstr "Asistente de planificación: auditorías de un proceso"
 
 #. module: iso_sgc
 #: model:ir.model,name:iso_sgc.model_iso_calendar_wizard_activity
@@ -2663,11 +2680,6 @@ msgstr "Número de orden de compra"
 #: model:ir.model.fields.selection,name:iso_sgc.selection__iso_special_release_approval__area__calidad
 msgid "Quality"
 msgstr "Calidad"
-
-#. module: iso_sgc
-#: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard_audit__quarter
-msgid "Quarter"
-msgstr "Trimestre"
 
 #. module: iso_sgc
 #: model:ir.model.fields.selection,name:iso_sgc.selection__iso_activity_template__frequency__quarterly
@@ -3125,9 +3137,14 @@ msgid "Strengths"
 msgstr "Fortalezas"
 
 #. module: iso_sgc
-#: model:ir.model.fields.selection,name:iso_sgc.selection__iso_calendar_wizard_audit__quarter__t1
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard_audit__user_t1
 msgid "T1"
 msgstr "T1"
+
+#. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard__date_t1
+msgid "T1 date"
+msgstr "Fecha T1"
 
 #. module: iso_sgc
 #: model:ir.model.fields,help:iso_sgc.field_iso_calendar_task__label
@@ -3135,19 +3152,34 @@ msgid "T1…T4, Semestre 1, Enero, Ad-hoc…"
 msgstr "T1…T4, Semestre 1, Enero, Ad-hoc…"
 
 #. module: iso_sgc
-#: model:ir.model.fields.selection,name:iso_sgc.selection__iso_calendar_wizard_audit__quarter__t2
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard_audit__user_t2
 msgid "T2"
 msgstr "T2"
 
 #. module: iso_sgc
-#: model:ir.model.fields.selection,name:iso_sgc.selection__iso_calendar_wizard_audit__quarter__t3
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard__date_t2
+msgid "T2 date"
+msgstr "Fecha T2"
+
+#. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard_audit__user_t3
 msgid "T3"
 msgstr "T3"
 
 #. module: iso_sgc
-#: model:ir.model.fields.selection,name:iso_sgc.selection__iso_calendar_wizard_audit__quarter__t4
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard__date_t3
+msgid "T3 date"
+msgstr "Fecha T3"
+
+#. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard_audit__user_t4
 msgid "T4"
 msgstr "T4"
+
+#. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard__date_t4
+msgid "T4 date"
+msgstr "Fecha T4"
 
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_line__task_id

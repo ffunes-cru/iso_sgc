@@ -43,17 +43,17 @@ class TestCalendar(TransactionCase):
     # ------------------------------------------------------------ wizard
     def test_wizard_defaults(self):
         wiz = self.env["iso.calendar.wizard"].with_user(self.admin).create({})
-        self.assertEqual(len(wiz.audit_line_ids), 48)  # 12 processes x 4 quarters
+        self.assertEqual(len(wiz.audit_line_ids), 12, "one row per process, grouped apart from the other tasks")
         self.assertEqual(len(wiz.activity_line_ids), 10)
-        q1 = wiz.audit_line_ids.filtered(lambda ln: ln.quarter == "T1")[0]
-        self.assertEqual((q1.date.month, q1.date.day), (3, 15))
+        self.assertEqual((wiz.date_t1.month, wiz.date_t1.day), (3, 15))
+        self.assertEqual([d.year for d in (wiz.date_t1, wiz.date_t2, wiz.date_t3, wiz.date_t4)], [wiz.year] * 4)
         self.assertEqual(wiz.year, self.today.year + 1)
 
     def test_wizard_year_change_moves_dates(self):
         with Form(self.env["iso.calendar.wizard"].with_user(self.admin)) as f:
             f.year = 2031
         wiz = f.record
-        self.assertTrue(all(ln.date.year == 2031 for ln in wiz.audit_line_ids))
+        self.assertEqual([d.year for d in (wiz.date_t1, wiz.date_t2, wiz.date_t3, wiz.date_t4)], [2031] * 4)
         self.assertIn("2031", wiz.name)
 
     def test_wizard_requires_responsibles(self):
@@ -61,6 +61,12 @@ class TestCalendar(TransactionCase):
         with self.assertRaises(ValidationError):
             wiz.action_create()
         wiz.audit_line_ids.user_id = self.auditor
+        self.assertEqual(wiz.audit_line_ids.user_t4, self.auditor, "the auditor of the row fills its four quarters")
+        with self.assertRaises(ValidationError):
+            wiz.action_create()
+        # One empty quarter is enough to refuse.
+        wiz.activity_line_ids.user_id = self.resp
+        wiz.audit_line_ids[3].user_t2 = False
         with self.assertRaises(ValidationError):
             wiz.action_create()
 
@@ -71,12 +77,21 @@ class TestCalendar(TransactionCase):
         # frequency drives the number of instances; make two activities non-annual
         wiz.activity_line_ids[0].frequency = "monthly"
         wiz.activity_line_ids[1].frequency = "semester"
-        # an audit quarter can be dropped
+        # a process can be left out, a quarter can go to somebody else and a quarter date can be moved
         wiz.audit_line_ids[0].unlink()
+        wiz.audit_line_ids[0].user_t3 = self.other
+        wiz.date_t2 = date(2031, 7, 1)
         act = wiz.action_create()
         cal = self.env["iso.calendar"].browse(act["res_id"])
         self.assertEqual(cal.year, 2031)
-        self.assertEqual(len(cal.task_ids.filtered("is_audit")), 47)
+        audits = cal.task_ids.filtered("is_audit")
+        self.assertEqual(len(audits), 44)
+        first = audits.filtered(lambda t: t.audit_process_id == wiz.audit_line_ids[0].process_id)
+        self.assertEqual(
+            {t.label: t.user_id for t in first},
+            {"T1": self.auditor, "T2": self.auditor, "T3": self.other, "T4": self.auditor},
+        )
+        self.assertEqual(set(audits.filtered(lambda t: t.label == "T2").mapped("date_deadline")), {date(2031, 7, 1)})
         self.assertEqual(len(cal.task_ids.filtered(lambda t: not t.is_audit)), 12 + 2 + 8)
         audit = cal.task_ids.filtered("is_audit")[0]
         self.assertTrue(audit.name.startswith("Auditoría Interna: "))
