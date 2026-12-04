@@ -12,7 +12,7 @@ multiempresa por `company_id`, actividades (to-dos) para responsables, liberaci�
 |---|---|---|---|
 | 1 | Origen, tipo y proceso como desplegables (modelos); multiempresa | **Hecho** (#1): `origin_id`, `type_id` y `process_id` son desplegables | #1 |
 | 2 | Mails: confirmar carga exitosa y avisar al asignado | **Hecho** (#2); falta configurar el mail saliente del servidor | #2 |
-| 3 | Adjuntos, Google Sheet, diagramas, hojas de cálculo de Odoo | Falta | ver issue |
+| 3 | Adjuntos, Google Sheet, diagramas, hojas de cálculo de Odoo | **Hecho** (#3): adjuntos y enlaces; hojas de cálculo de Odoo postergadas | #3 |
 | 4 | Análisis de causa: el responsable lo define y asigna quién hace las acciones; el dueño solo asigna | Parcial: el dueño hoy también puede guardar el análisis | ver issue |
 | 5 | Eficacia: avisar al dueño; si no es eficaz, reiniciar; si hay mezcla, decidir si abrir hallazgo nuevo | **Hecho** (#5): reinicio sin límite y decisión del dueño en el caso mixto | #5 |
 | 6 | Acción de mejora: el responsable confirma o rechaza la ejecución | A definir | ver issue |
@@ -56,6 +56,14 @@ Configuración, con la cantidad de hallazgos que usa cada una, para revisarlas c
 ## 3. Adjuntos, Google Sheet, diagramas y hojas de cálculo de Odoo
 
 **Pedido:** añadir adjuntos, Google Sheet, diagramas; evaluar las hojas de cálculo de Odoo.
+
+**Hecho (PR #27):** panel de adjuntos en el hallazgo y en la acción, enlace a Google Sheet y enlace a un diagrama.
+
+**Hojas de cálculo de Odoo: evaluadas y postergadas** (decisión del 30/11/2026). En Community no hay una hoja de
+cálculo editable oficial: `spreadsheet` / `documents_spreadsheet` es de Enterprise. La alternativa es
+`spreadsheet_oca` (OCA), que ya se usa en el cotizador. Sumarla acá agrega una dependencia OCA al módulo, y hoy el
+enlace a la planilla cubre el uso. Queda sin implementar; se retoma si aparece una necesidad concreta de editar la
+planilla dentro de Odoo.
 
 **Plan**
 1. **Adjuntos:** ya hay `mail.thread`, así que el chatter acepta archivos. Falta un panel de adjuntos visible en la ficha del hallazgo y de la acción, y probar que los permisos siguen a la regla del registro.
