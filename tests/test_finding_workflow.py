@@ -204,11 +204,12 @@ class TestFindingWorkflow(TransactionCase):
         self.assertTrue(f.verification_date)
         self.assertFalse(f.pending_user_ids)
 
-    def test_any_failed_verification_cancels(self):
+    def test_a_failed_verification_no_longer_cancels(self):
+        """What happens next is in tests/test_effectiveness.py."""
         f, (a1, a2) = self._finished()
         a1.with_user(self.owner).action_verify(True)
         a2.with_user(self.owner).action_verify(False, "no fue efectiva")
-        self.assertEqual(f.state, "cancelled")
+        self.assertEqual(f.state, "pending_decision")
         self.assertFalse(f.is_verified)
 
     def test_cannot_verify_twice_or_unfinished(self):

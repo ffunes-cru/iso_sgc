@@ -27,6 +27,12 @@
                 <header>
                     <button name="action_save_analysis" type="object" string="Save analysis" class="btn-primary"
                             invisible="state != 'pending_analysis'"/>
+                    <button name="action_open_linked_finding" type="object" string="Open linked finding" class="btn-primary"
+                            invisible="state != 'pending_decision'"
+                            confirm="A new finding will be opened for what was not effective, and this one will be completed. Continue?"/>
+                    <button name="action_close_not_effective" type="object" string="Close without a new finding"
+                            invisible="state != 'pending_decision'"
+                            confirm="The finding will be closed as not fully effective, without opening a new one. Continue?"/>
                     <button name="action_open_special_release" type="object" string="View special release"
                             invisible="not special_release_id"/>
                     <field name="state" widget="statusbar"
@@ -58,6 +64,9 @@
                             <field name="analysis_user_id" widget="many2one_avatar_user"
                                    invisible="category == 'improvement'"/>
                             <field name="analysis_deadline" invisible="category == 'improvement'"/>
+                            <field name="cycle" invisible="cycle == 1"/>
+                            <field name="parent_finding_id" invisible="not parent_finding_id"/>
+                            <field name="child_finding_ids" widget="many2many_tags" invisible="not child_finding_ids"/>
                             <field name="is_verified" invisible="not is_verified"/>
                             <field name="verification_date" invisible="not verification_date"/>
                         </group>
@@ -73,7 +82,9 @@
                     </group>
                     <group string="Actions" invisible="state == 'pending_analysis'">
                         <field name="action_ids" nolabel="1" readonly="state != 'pending_action' and not action_ids">
-                            <list editable="bottom" create="state == 'pending_action'">
+                            <list editable="bottom" create="state == 'pending_action'" decoration-muted="is_history">
+                                <field name="is_history" column_invisible="1"/>
+                                <field name="cycle" column_invisible="parent.cycle == 1"/>
                                 <field name="name" readonly="id"/>
                                 <field name="user_id" widget="many2one_avatar_user" readonly="id"/>
                                 <field name="date_deadline" readonly="id"/>
@@ -101,7 +112,7 @@
                 <field name="type_id"/>
                 <field name="process_id"/>
                 <filter name="mine_pending" string="Pending on me" domain="[('pending_user_ids', 'in', uid)]"/>
-                <filter name="open" string="Open" domain="[('state', 'in', ('pending_analysis', 'pending_action', 'pending_verification'))]"/>
+                <filter name="open" string="Open" domain="[('state', 'in', ('pending_analysis', 'pending_action', 'pending_verification', 'pending_decision'))]"/>
                 <separator/>
                 <filter name="corrective" string="Corrective" domain="[('category', '=', 'corrective')]"/>
                 <filter name="improvement" string="Improvement" domain="[('category', '=', 'improvement')]"/>

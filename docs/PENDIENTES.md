@@ -14,7 +14,7 @@ multiempresa por `company_id`, actividades (to-dos) para responsables, liberaci�
 | 2 | Mails: confirmar carga exitosa y avisar al asignado | **Hecho** (#2); falta configurar el mail saliente del servidor | #2 |
 | 3 | Adjuntos, Google Sheet, diagramas, hojas de cálculo de Odoo | Falta | ver issue |
 | 4 | Análisis de causa: el responsable lo define y asigna quién hace las acciones; el dueño solo asigna | Parcial: el dueño hoy también puede guardar el análisis | ver issue |
-| 5 | Eficacia: avisar al dueño; si no es eficaz, reiniciar; si hay mezcla, decidir si abrir hallazgo nuevo | Parcial: hoy un no eficaz cancela el hallazgo | ver issue |
+| 5 | Eficacia: avisar al dueño; si no es eficaz, reiniciar; si hay mezcla, decidir si abrir hallazgo nuevo | **Hecho** (#5): reinicio sin límite y decisión del dueño en el caso mixto | #5 |
 | 6 | Acción de mejora: el responsable confirma o rechaza la ejecución | A definir | ver issue |
 | 7 | Liberación especial: desde la agenda, llevar a la liberación; un rechazo termina el flujo y cancela las acciones | Parcial | ver issue |
 

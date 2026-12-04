@@ -13,7 +13,10 @@ stateDiagram-v2
     pendiente_accion --> rechazado: alguna acción rechazada (todas terminadas)
     pendiente_accion --> cancelado: todas canceladas
     pendiente_verificacion --> completado: todas verificadas eficaces
-    pendiente_verificacion --> cancelado: alguna verificada no eficaz
+    pendiente_verificacion --> pendiente_analisis: ninguna eficaz<br/>(ronda nueva; una mejora vuelve a pendiente de acción)
+    pendiente_verificacion --> pendiente_decision: algunas eficaces y otras no
+    pendiente_decision --> completado: Abrir hallazgo vinculado<br/>(dueño, admin)
+    pendiente_decision --> cancelado: Cerrar sin hallazgo nuevo<br/>(dueño, admin)
 ```
 
 | Quién | Qué | Condición |
@@ -22,6 +25,19 @@ stateDiagram-v2
 | Responsable del análisis (correctivo) o dueño (mejora) | Agregar acciones | Hallazgo *pendiente de acción*; fecha límite no pasada |
 | Responsable de la acción | **Finalizar / Cancelar / Rechazar** con informe | Acción pendiente; el comentario es obligatorio |
 | Dueño | **Eficaz / No eficaz** por acción finalizada | Una vez por acción |
+| Dueño | **Abrir hallazgo vinculado / Cerrar sin hallazgo nuevo** | Hallazgo *pendiente de decisión* |
+
+Al verificar la última acción finalizada:
+
+- **Todas eficaces:** el hallazgo queda *completado*.
+- **Ninguna eficaz:** arranca de nuevo, sin límite de veces. Sube la **ronda**, el análisis se escribe otra vez (el
+  anterior queda en el historial de mensajes) y las acciones de la ronda anterior quedan como historial: se ven
+  en gris y ya no cuentan para cerrar.
+- **Algunas eficaces y otras no:** queda *pendiente de decisión* y el dueño elige. Si abre un **hallazgo vinculado**,
+  el nuevo hereda empresa, categoría, origen, tipo, proceso y descripción, este queda *completado* (las eficaces
+  se dan por cumplidas) y cada uno enlaza al otro. Si **cierra sin hallazgo nuevo**, queda *cancelado*.
+
+En los tres casos el resultado queda en el historial y, si lo cargó otra persona, se le avisa al dueño por mail.
 
 Una acción *cancelada* no necesita verificación y no impide cerrar. Si **todas** se cancelan, el hallazgo queda *cancelado*.
 

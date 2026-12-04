@@ -1,8 +1,10 @@
+from markupsafe import Markup
+
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
 MAX_DESCRIPTION = 2000
-PROTECTED_FIELDS = {"state", "is_verified", "verification_date", "owner_id"}
+PROTECTED_FIELDS = {"state", "is_verified", "verification_date", "owner_id", "cycle", "parent_finding_id"}
 # The cause analysis is written only by its responsible: the owner assigns who does it, but cannot do it.
 ANALYSIS_FIELDS = {"analysis_summary", "contingency_actions"}
 
@@ -11,10 +13,15 @@ class IsoFinding(models.Model):
     """Finding (non-conformity) or improvement opportunity.
 
     Workflow (ported from the legacy FindingDetails.tsx):
-      pending_analysis -> pending_action -> pending_verification -> completed
-                                                  \\-> cancelled (a verification failed)
+      pending_analysis -> pending_action -> pending_verification -> completed (every action was effective)
       any pending action rejected -> rejected
     Improvements skip the analysis step.
+
+    When the owner verifies the last finished action:
+      - no action was effective -> the finding starts again (a new round: back to the analysis, without limit);
+        the actions of the previous round stay as history;
+      - some were effective and some not -> pending_decision: the owner opens a linked finding for what was not
+        effective (this one is completed) or closes it (cancelled).
     """
 
     _name = "iso.finding"
@@ -58,6 +65,7 @@ class IsoFinding(models.Model):
             ("pending_analysis", "Pending analysis"),
             ("pending_action", "Pending action"),
             ("pending_verification", "Pending verification"),
+            ("pending_decision", "Pending decision"),
             ("completed", "Completed"),
             ("cancelled", "Cancelled"),
             ("rejected", "Rejected"),
@@ -74,6 +82,19 @@ class IsoFinding(models.Model):
     action_ids = fields.One2many("iso.finding.action", "finding_id", "Actions")
     special_release_id = fields.Many2one("iso.special.release", "Special release", ondelete="cascade", copy=False)
     change_request_id = fields.Many2one("iso.change.request", "Change request", ondelete="cascade", copy=False)
+    cycle = fields.Integer(
+        "Round", default=1, readonly=True, copy=False,
+        help="How many times the finding went through analysis and actions. It grows when no action was effective "
+        "and the finding starts again.",
+    )
+    parent_finding_id = fields.Many2one(
+        "iso.finding", "Continues finding", readonly=True, copy=False, index=True, ondelete="restrict",
+        help="Finding whose actions were only partly effective and that this one continues.",
+    )
+    child_finding_ids = fields.One2many(
+        "iso.finding", "parent_finding_id", "Continued in",
+        help="Findings opened for the part of this one that was not effective.",
+    )
     is_verified = fields.Boolean(readonly=True, copy=False)
     verification_date = fields.Datetime(readonly=True, copy=False)
     # Derived (the legacy app stored these as arrays and kept them in sync by hand).
@@ -106,6 +127,17 @@ class IsoFinding(models.Model):
         if self.state != "pending_action":
             raise UserError(self.env._("Actions can only be added while the finding is pending action."))
 
+    def _current_actions(self):
+        """Actions of the current round; those of earlier rounds are history and no longer count."""
+        self.ensure_one()
+        return self.action_ids.filtered(lambda a: a.cycle == self.cycle)
+
+    def _check_owner(self):
+        """Raise unless the user is the owner or an administrator."""
+        self.ensure_one()
+        if not (self._is_iso_admin() or self.env.user == self.owner_id):
+            raise AccessError(self.env._("Only the finding owner can decide how the finding continues."))
+
     # ---------------------------------------------------------------- computes
     @api.depends("state", "owner_id", "analysis_user_id", "category", "action_ids.state", "action_ids.user_id")
     def _compute_pending_user_ids(self):
@@ -115,13 +147,16 @@ class IsoFinding(models.Model):
                 users = f.analysis_user_id
             elif f.state == "pending_action":
                 users = f.action_ids.filtered(lambda a: a.state == "pending").user_id | f._planner()
-            elif f.state == "pending_verification":
+            elif f.state in ("pending_verification", "pending_decision"):
                 users = f.owner_id
             f.pending_user_ids = users
 
     next_step = fields.Char("What's next", compute="_compute_next_step")
 
-    @api.depends("state", "category", "owner_id", "analysis_user_id", "action_ids.state", "action_ids.user_id")
+    @api.depends(
+        "state", "category", "owner_id", "analysis_user_id", "action_ids.state", "action_ids.user_id",
+        "child_finding_ids",
+    )
     def _compute_next_step(self):
         for f in self:
             if f.state == "pending_analysis":
@@ -134,6 +169,15 @@ class IsoFinding(models.Model):
                     f.next_step = self.env._("%s has to add the actions.", f._planner().name or self.env._("The planner"))
             elif f.state == "pending_verification":
                 f.next_step = self.env._("%s has to verify that each finished action was effective.", f.owner_id.name)
+            elif f.state == "pending_decision":
+                f.next_step = self.env._(
+                    "Some actions were not effective. %s has to decide: open a linked finding for them, or close.",
+                    f.owner_id.name,
+                )
+            elif f.state == "completed" and f.child_finding_ids:
+                f.next_step = self.env._(
+                    "Closed: what was not effective continues in %s.", ", ".join(f.child_finding_ids.mapped("name")),
+                )
             elif f.state == "completed":
                 f.next_step = self.env._("Closed: all actions were effective.")
             elif f.state == "cancelled":
@@ -267,7 +311,7 @@ class IsoFinding(models.Model):
     def _after_action_executed(self):
         """Re-evaluate the finding after an action left `pending`."""
         self.ensure_one()
-        actions = self.action_ids
+        actions = self._current_actions()
         if any(a.state == "pending" for a in actions):
             return
         if any(a.state == "rejected" for a in actions):
@@ -286,19 +330,108 @@ class IsoFinding(models.Model):
             )
 
     def _after_action_verified(self):
-        """When every finished action is verified, close the finding: completed if all were effective, else cancelled."""
+        """When every finished action of the round is verified, decide how the finding goes on.
+
+        All effective: completed. None effective: it starts again. Mixed: the owner decides (`pending_decision`).
+        The owner is told the outcome when somebody else recorded it.
+        """
         self.ensure_one()
         if self.state != "pending_verification":
             return
-        finished = self.action_ids.filtered(lambda a: a.state == "finished")
+        finished = self._current_actions().filtered(lambda a: a.state == "finished")
         if any(a.verification_state == "unverified" for a in finished):
             return
-        ok = all(a.verification_state == "ok" for a in finished)
+        effective = finished.filtered(lambda a: a.verification_state == "ok")
         self.sudo().activity_feedback(["mail.mail_activity_data_todo"])
+        if effective == finished:
+            self._transition({"state": "completed", "is_verified": True, "verification_date": fields.Datetime.now()})
+            self.sudo().message_post(body=self.env._("Every action was effective: the finding is completed."))
+        elif not effective:
+            self._restart()
+        else:
+            self._transition({"state": "pending_decision", "verification_date": fields.Datetime.now()})
+            self.sudo().message_post(
+                body=self.env._(
+                    "%s of %s actions were not effective. The owner has to decide how the finding continues.",
+                    len(finished - effective), len(finished),
+                ),
+            )
+            self._schedule_todo_quietly(
+                date_deadline=fields.Date.context_today(self),
+                user_id=self.owner_id.id,
+                summary=self.env._("Decide how %s continues", self.name),
+            )
+        self._iso_mail("mail_template_finding_effectiveness", self.owner_id)
+
+    def _restart(self):
+        """No action was effective: a new round. The old actions stay as history and the analysis is done again.
+
+        There is no limit of rounds. The previous analysis is kept in the chatter.
+        """
+        self.ensure_one()
+        previous = self.analysis_summary
+        corrective = self.category == "corrective"
         self._transition(
             {
-                "state": "completed" if ok else "cancelled",
-                "is_verified": ok,
-                "verification_date": fields.Datetime.now(),
+                "state": "pending_analysis" if corrective else "pending_action",
+                "cycle": self.cycle + 1,
+                "is_verified": False,
+                "verification_date": False,
+                "analysis_summary": False,
+                "contingency_actions": False,
+                "analysis_deadline": False,
             },
         )
+        note = self.env._("No action was effective: the finding starts again (round %s).", self.cycle)
+        if previous:
+            note = Markup("%s<br/>%s") % (note, self.env._("Previous cause analysis: %s", previous))
+        self.sudo().message_post(body=note)
+        # The analyst's to-do is scheduled by `write` (the analysis deadline was reset); the mail is sent here
+        # because the analyst did not change.
+        if corrective:
+            self._iso_mail("mail_template_finding_analysis_assigned", self.analysis_user_id)
+
+    # ---------------------------------------------------------------- decision (mixed effectiveness)
+    def _check_pending_decision(self):
+        self.ensure_one()
+        self._check_owner()
+        if self.state != "pending_decision":
+            raise UserError(self.env._("The finding is not waiting for a decision."))
+
+    def action_open_linked_finding(self):
+        """The owner opens a new finding for what was not effective; this one is completed.
+
+        The new finding inherits company, category, origin, type, process and description, and links back here.
+        """
+        self._check_pending_decision()
+        new = self.create(
+            {
+                "company_id": self.company_id.id,
+                "category": self.category,
+                "origin_id": self.origin_id.id,
+                "type_id": self.type_id.id,
+                "process_id": self.process_id.id,
+                "description": self.description,
+                "owner_id": self.owner_id.id,
+                "analysis_user_id": self.analysis_user_id.id,
+                "parent_finding_id": self.id,
+            },
+        )
+        self.sudo().activity_feedback(["mail.mail_activity_data_todo"])
+        self._transition({"state": "completed"})
+        self.sudo().message_post(
+            body=self.env._("The effective actions are fulfilled. What was not effective continues in %s.", new.name),
+        )
+        new.sudo().message_post(body=self.env._("Opened to continue %s, whose actions were only partly effective.", self.name))
+        return {
+            "type": "ir.actions.act_window", "res_model": "iso.finding", "res_id": new.id,
+            "view_mode": "form", "target": "current",
+        }
+
+    def action_close_not_effective(self):
+        """The owner closes the finding without opening a new one: it ends cancelled (not fully effective)."""
+        self._check_pending_decision()
+        self.sudo().activity_feedback(["mail.mail_activity_data_todo"])
+        self._transition({"state": "cancelled"})
+        self.sudo().message_post(body=self.env._("Closed by the owner without opening a new finding."))
+        return True

@@ -2,7 +2,7 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
 PLANNING_FIELDS = {"name", "user_id", "date_deadline"}
-PROTECTED_FIELDS = {"state", "execution_date", "verification_state", "verification_date", "finding_id"}
+PROTECTED_FIELDS = {"state", "execution_date", "verification_state", "verification_date", "finding_id", "cycle"}
 
 
 class IsoFindingAction(models.Model):
@@ -16,6 +16,14 @@ class IsoFindingAction(models.Model):
     finding_id = fields.Many2one("iso.finding", required=True, ondelete="cascade", index=True)
     company_id = fields.Many2one(related="finding_id.company_id", store=True)
     special_release_id = fields.Many2one(related="finding_id.special_release_id", string="Special release")
+    cycle = fields.Integer(
+        "Round", default=1, readonly=True, copy=False,
+        help="Round of the finding in which the action was planned. Actions of earlier rounds are history.",
+    )
+    is_history = fields.Boolean(
+        "From an earlier round", compute="_compute_is_history",
+        help="The finding started again after this action; it no longer counts for closing it.",
+    )
     name = fields.Text("Description", required=True)
     user_id = fields.Many2one("res.users", "Responsible", required=True, tracking=True)
     date_deadline = fields.Date("Deadline", required=True, tracking=True)
@@ -43,6 +51,11 @@ class IsoFindingAction(models.Model):
     verification_comment = fields.Text()
     verification_date = fields.Datetime(readonly=True, copy=False)
 
+    @api.depends("cycle", "finding_id.cycle")
+    def _compute_is_history(self):
+        for a in self:
+            a.is_history = a.cycle < a.finding_id.cycle
+
     # ---------------------------------------------------------------- ORM
     @api.model_create_multi
     def create(self, vals_list):
@@ -53,6 +66,7 @@ class IsoFindingAction(models.Model):
             if not finding.exists():
                 raise ValidationError(self.env._("An action must belong to a finding."))
             finding._check_can_add_action()
+            vals["cycle"] = finding.cycle
             deadline = fields.Date.to_date(vals.get("date_deadline"))
             if deadline and deadline < today:
                 raise ValidationError(self.env._("The deadline of an action cannot be in the past."))
