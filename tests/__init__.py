@@ -12,6 +12,7 @@ from . import (
     test_finding_workflow,
     test_guide,
     test_mails,
+    test_migracion,
     test_progress_report,
     test_propiedades,
     test_reminder_cron,
