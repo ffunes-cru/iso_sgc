@@ -64,6 +64,7 @@
                             <field name="analysis_user_id" widget="many2one_avatar_user"
                                    invisible="category == 'improvement'"/>
                             <field name="analysis_deadline" invisible="category == 'improvement'"/>
+                            <field name="import_ref" invisible="not import_ref"/>
                             <field name="cycle" invisible="cycle == 1"/>
                             <field name="parent_finding_id" invisible="not parent_finding_id"/>
                             <field name="child_finding_ids" widget="many2many_tags" invisible="not child_finding_ids"/>

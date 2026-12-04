@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 13:57+0000\n"
-"PO-Revision-Date: 2026-12-04 13:57+0000\n"
+"POT-Creation-Date: 2026-12-04 15:58+0000\n"
+"PO-Revision-Date: 2026-12-04 15:58+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -47,6 +47,18 @@ msgstr ""
 
 #. module: iso_sgc
 #. odoo-python
+#: code:addons/iso_sgc/models/iso_finding_import.py:0
+msgid "%s is not a date (use 31/12/2026)."
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_finding_import.py:0
+msgid "%s is required."
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
 #: code:addons/iso_sgc/models/iso_special_release.py:0
 msgid "%s linked action(s) were cancelled because the release was rejected."
 msgstr ""
@@ -63,6 +75,18 @@ msgstr ""
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_calendar_wizard.py:0
 msgid "%s, you were assigned %s tasks in %s:"
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_finding_import.py:0
+msgid "%s: \"%s\" is not in the list."
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_finding_import.py:0
+msgid "%s: no user with the mail %s."
 msgstr ""
 
 #. module: iso_sgc
@@ -182,6 +206,12 @@ msgstr ""
 
 #. module: iso_sgc
 #. odoo-python
+#: code:addons/iso_sgc/models/iso_finding_import.py:0
+msgid "A corrective finding needs its Análisis de causa to have actions."
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
 #: code:addons/iso_sgc/models/iso_calendar.py:0
 msgid "A finished internal audit can only be modified by administrators."
 msgstr ""
@@ -210,6 +240,12 @@ msgstr ""
 #: code:addons/iso_sgc/models/iso_change_request.py:0
 #: code:addons/iso_sgc/models/iso_special_release.py:0
 msgid "APPROVED"
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_finding_import.py:0
+msgid "Acción is required."
 msgstr ""
 
 #. module: iso_sgc
@@ -295,6 +331,11 @@ msgid "Actions can only be added while the finding is pending action."
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_import_wizard__action_count
+msgid "Actions of the findings without errors."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,help:iso_sgc.field_iso_finding__action_ids
 msgid ""
 "Actions planned for this finding. The finding is not closed until all of "
@@ -314,6 +355,7 @@ msgid ""
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_wizard__action_count
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_change_review_form
 msgid "Actions to create"
 msgstr ""
@@ -417,6 +459,18 @@ msgid "All sector reviews are approved. Assign the final approver for %s."
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_wizard__skipped_count
+#: model:ir.model.fields.selection,name:iso_sgc.selection__iso_finding_import_line__status__skipped
+msgid "Already imported"
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_finding_import.py:0
+msgid "Already imported."
+msgstr ""
+
+#. module: iso_sgc
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_finding_action.py:0
 msgid "An action must belong to a finding."
@@ -479,6 +533,12 @@ msgstr ""
 #: model:ir.actions.act_window,name:iso_sgc.action_iso_calendar
 #: model:ir.ui.menu,name:iso_sgc.menu_iso_calendars
 msgid "Annual plannings"
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_finding_import.py:0
+msgid "Another row of this finding has an error."
 msgstr ""
 
 #. module: iso_sgc
@@ -839,6 +899,12 @@ msgid "Category"
 msgstr ""
 
 #. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_finding_import.py:0
+msgid "Categoría must be Correctivo or Mejora."
+msgstr ""
+
+#. module: iso_sgc
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_form
 msgid "Cause analysis"
 msgstr ""
@@ -887,6 +953,33 @@ msgstr ""
 #: model:ir.actions.act_window,name:iso_sgc.action_iso_change_request
 #: model:ir.ui.menu,name:iso_sgc.menu_iso_change_requests
 msgid "Change requests"
+msgstr ""
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_import_wizard_form
+msgid "Check"
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_finding_import.py:0
+msgid "Check the file before importing."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields.selection,name:iso_sgc.selection__iso_finding_import_wizard__state__checked
+msgid "Checked"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_import_wizard__payload
+msgid "Checked findings, kept between the check and the import."
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_finding_import.py:0
+msgid "Choose a file first."
 msgstr ""
 
 #. module: iso_sgc
@@ -944,6 +1037,11 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__client_impact
 msgid "Client impact / risks"
+msgstr ""
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_import_wizard_form
+msgid "Close"
 msgstr ""
 
 #. module: iso_sgc
@@ -1178,6 +1276,11 @@ msgid "Continues finding"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields.selection,name:iso_sgc.selection__iso_finding_import_line__status__ok
+msgid "Correct"
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields.selection,name:iso_sgc.selection__iso_finding__category__corrective
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_search
 msgid "Corrective"
@@ -1244,6 +1347,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_review_line__create_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__create_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__create_uid
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_line__create_uid
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_wizard__create_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_origin__create_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__create_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__create_uid
@@ -1251,6 +1356,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_action_wizard__create_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_approval__create_uid
 msgid "Created by"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_wizard__created_finding_ids
+msgid "Created findings"
 msgstr ""
 
 #. module: iso_sgc
@@ -1273,6 +1383,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_review_line__create_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__create_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__create_date
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_line__create_date
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_wizard__create_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_origin__create_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__create_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__create_date
@@ -1447,6 +1559,12 @@ msgid "Describe the finding…"
 msgstr ""
 
 #. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_finding_import.py:0
+msgid "Descripción is required."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process_deliverable__description
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar__description
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard__description
@@ -1506,6 +1624,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_review_line__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__display_name
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_line__display_name
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_wizard__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_origin__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__display_name
@@ -1545,6 +1665,18 @@ msgid "Done on"
 msgstr ""
 
 #. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_import_wizard_form
+msgid "Download template"
+msgstr ""
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_import_wizard_form
+msgid ""
+"Download the template, fill one row per action and upload it. <b>Check</b> shows what would be created\n"
+"                    and what is wrong, without creating anything."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields.selection,name:iso_sgc.selection__iso_change_request__state__draft
 #: model:ir.model.fields.selection,name:iso_sgc.selection__iso_special_release__state__draft
 msgid "Draft"
@@ -1564,6 +1696,11 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields.selection,name:iso_sgc.selection__iso_special_release_approval__area__ingenieria
 msgid "Engineering"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields.selection,name:iso_sgc.selection__iso_finding_import_line__status__error
+msgid "Error"
 msgstr ""
 
 #. module: iso_sgc
@@ -1618,6 +1755,16 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_share_wizard__extra_emails
 msgid "Extra Emails"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_import_wizard__file
+msgid "File .xlsx or .csv with the columns of the template."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_wizard__filename
+msgid "Filename"
 msgstr ""
 
 #. module: iso_sgc
@@ -1736,6 +1883,12 @@ msgid ""
 msgstr ""
 
 #. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_finding_import.py:0
+msgid "Finding with %s action(s)."
+msgstr ""
+
+#. module: iso_sgc
 #: model:mail.template,subject:iso_sgc.mail_template_finding_created
 msgid "Finding {{ object.name }} was recorded"
 msgstr ""
@@ -1766,8 +1919,28 @@ msgid "Findings analysis"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_import_wizard__created_finding_ids
+msgid "Findings created by this import."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,help:iso_sgc.field_iso_finding__child_finding_ids
 msgid "Findings opened for the part of this one that was not effective."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_import_wizard__skipped_count
+msgid "Findings that were imported before."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_wizard__finding_count
+msgid "Findings to create"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_import_wizard__finding_count
+msgid "Findings without errors, ready to import."
 msgstr ""
 
 #. module: iso_sgc
@@ -1915,6 +2088,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_review_line__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__id
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_line__id
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_wizard__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_origin__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__id
@@ -2138,6 +2313,54 @@ msgid "Implementation report"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_import_line__wizard_id
+msgid "Import being checked."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.actions.act_window,name:iso_sgc.action_iso_finding_import_wizard
+#: model:ir.ui.menu,name:iso_sgc.menu_iso_config_import_findings
+msgid "Import findings"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model,name:iso_sgc.model_iso_finding_import_wizard
+msgid "Import findings from a spreadsheet"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model,name:iso_sgc.model_iso_finding_import_line
+msgid "Import findings: checked row"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__import_ref
+msgid "Import reference"
+msgstr ""
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_import_wizard_form
+msgid "Import the correct ones"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields.selection,name:iso_sgc.selection__iso_finding_import_wizard__state__done
+msgid "Imported"
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_finding_import.py:0
+msgid "Imported findings"
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_finding_import.py:0
+msgid "Imported from a spreadsheet (reference %s)."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields.selection,name:iso_sgc.selection__iso_finding__category__improvement
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_kanban
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_search
@@ -2286,6 +2509,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_review_line__write_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__write_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__write_uid
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_line__write_uid
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_wizard__write_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_origin__write_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__write_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__write_uid
@@ -2315,6 +2540,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_review_line__write_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__write_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__write_date
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_line__write_date
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_wizard__write_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_origin__write_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__write_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__write_date
@@ -2426,6 +2653,7 @@ msgstr ""
 
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_share_wizard__message
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_line__message
 msgid "Message"
 msgstr ""
 
@@ -2580,6 +2808,11 @@ msgstr ""
 #. module: iso_sgc
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_task_form
 msgid "Name of the task…"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_import_wizard__filename
+msgid "Name of the uploaded file; its extension tells the format."
 msgstr ""
 
 #. module: iso_sgc
@@ -2867,6 +3100,12 @@ msgstr ""
 
 #. module: iso_sgc
 #. odoo-python
+#: code:addons/iso_sgc/models/iso_finding_import.py:0
+msgid "Only administrators can import findings."
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
 #: code:addons/iso_sgc/models/iso_calendar.py:0
 msgid "Only administrators can print or send the progress of a planning."
 msgstr ""
@@ -3108,6 +3347,11 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_clause__parent_id
 msgid "Part of"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_wizard__payload
+msgid "Payload"
 msgstr ""
 
 #. module: iso_sgc
@@ -3415,6 +3659,29 @@ msgid "Raw material"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_line__ref
+msgid "Reference"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__import_ref
+msgid ""
+"Reference the finding had in the spreadsheet it was imported from. It "
+"prevents importing it twice."
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_finding_import.py:0
+msgid "Referencia is required."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_import_line__ref
+msgid "Referencia of the finding in the sheet."
+msgstr ""
+
+#. module: iso_sgc
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_change_request_form
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_change_review_form
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_action_form
@@ -3534,6 +3801,16 @@ msgid "Responsible User"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_import_line__status
+msgid "Result of the check for this row."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_import_wizard__line_ids
+msgid "Result of the check, one line per row of the sheet."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_review_line__review_id
 msgid "Review"
 msgstr ""
@@ -3594,6 +3871,31 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields,help:iso_sgc.field_iso_calendar_wizard__activity_line_ids
 msgid "Routine activities of the year, with their frequency and responsible."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_line__row
+msgid "Row"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_import_line__row
+msgid "Row number in the sheet."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_wizard__line_ids
+msgid "Rows"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_import_wizard__error_count
+msgid "Rows that cannot be imported as they are."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_wizard__error_count
+msgid "Rows with errors"
 msgstr ""
 
 #. module: iso_sgc
@@ -3866,6 +4168,11 @@ msgid "Special releases"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_wizard__file
+msgid "Spreadsheet"
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,help:iso_sgc.field_iso_change_review__request_state
 msgid "Stage of the change request."
 msgstr ""
@@ -3905,12 +4212,14 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_review__state
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__state
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__state
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_wizard__state
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__state
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_approval__state
 msgid "State"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_line__status
 #: model_terms:ir.ui.view,arch_db:iso_sgc.report_iso_calendar_progress
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_task_search
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_change_request_search
@@ -3930,6 +4239,11 @@ msgid ""
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_import_wizard__state
+msgid "Step of the import: upload the file, review the check, imported."
 msgstr ""
 
 #. module: iso_sgc
@@ -4164,6 +4478,24 @@ msgstr ""
 
 #. module: iso_sgc
 #. odoo-python
+#: code:addons/iso_sgc/models/iso_finding_import.py:0
+msgid "The file could not be read. Use the template (.xlsx) or a .csv file."
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_finding_import.py:0
+msgid "The file has no column: %s. Download the template."
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_finding_import.py:0
+msgid "The file has no rows."
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
 #: code:addons/iso_sgc/models/iso_change_request.py:0
 msgid "The final approver can only be set at the final approval stage."
 msgstr ""
@@ -4197,6 +4529,13 @@ msgstr ""
 msgid ""
 "The finding will be closed as not fully effective, without opening a new "
 "one. Continue?"
+msgstr ""
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_import_wizard_form
+msgid ""
+"The findings were created. No mails were sent; each responsible has their "
+"to-do."
 msgstr ""
 
 #. module: iso_sgc
@@ -4235,6 +4574,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_change_request.py:0
 msgid "The request is not waiting for a final approver."
+msgstr ""
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_import_wizard_form
+msgid ""
+"The rows with errors will not be imported. Correct the file and check it again, or import the correct\n"
+"                    ones now: what is already imported is skipped the next time."
 msgstr ""
 
 #. module: iso_sgc
@@ -4298,6 +4644,12 @@ msgstr ""
 
 #. module: iso_sgc
 #. odoo-python
+#: code:addons/iso_sgc/models/iso_finding_import.py:0
+msgid "This row has the same Referencia as row %s but another finding."
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
 #: code:addons/iso_sgc/models/iso_special_release_approval.py:0
 msgid "This signature cannot be evaluated now."
 msgstr ""
@@ -4341,6 +4693,17 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_review__unanswered_count
 msgid "Unanswered Count"
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_finding_import.py:0
+msgid "Unknown company: %s."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields.selection,name:iso_sgc.selection__iso_finding_import_wizard__state__upload
+msgid "Upload"
 msgstr ""
 
 #. module: iso_sgc
@@ -4416,6 +4779,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_action_form
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_form
 msgid "View special release"
+msgstr ""
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_import_wizard_form
+msgid "View the findings"
 msgstr ""
 
 #. module: iso_sgc
@@ -4520,6 +4888,11 @@ msgstr ""
 msgid ""
 "What was found: an improvement opportunity or a minor or major "
 "nonconformity."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_import_line__message
+msgid "What will be created, or what has to be corrected."
 msgstr ""
 
 #. module: iso_sgc
@@ -4670,6 +5043,7 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard_activity__wizard_id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard_audit__wizard_id
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_line__wizard_id
 msgid "Wizard"
 msgstr ""
 

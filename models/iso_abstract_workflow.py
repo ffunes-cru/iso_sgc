@@ -33,6 +33,8 @@ class IsoWorkflowMixin(models.AbstractModel):
         template = self.env.ref(f"iso_sgc.{template}", raise_if_not_found=False)
         if not template or not user or user == self.env.user or not user.partner_id.email:
             return
+        if self.env.context.get("iso_import"):  # a spreadsheet import would send hundreds of mails
+            return
         for rec in self:
             template.sudo().send_mail(rec.id, email_layout_xmlid="mail.mail_notification_light")
 

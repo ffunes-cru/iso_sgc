@@ -82,7 +82,8 @@ class IsoFindingAction(models.Model):
             finding._check_can_add_action()
             vals["cycle"] = finding.cycle
             deadline = fields.Date.to_date(vals.get("date_deadline"))
-            if deadline and deadline < today:
+            # Imported actions keep their real deadline, even if it already passed.
+            if deadline and deadline < today and not self.env.context.get("iso_import"):
                 raise ValidationError(self.env._("The deadline of an action cannot be in the past."))
         # Odoo's generic "You have been assigned to…" mail is skipped: the responsible gets ours, once.
         quiet = self.with_context(mail_auto_subscribe_no_notify=True)
