@@ -9,6 +9,8 @@ from odoo.exceptions import AccessError
 from odoo.tests import TransactionCase, tagged
 from odoo.tools import mute_logger
 
+from .common import finding_options
+
 
 @tagged("post_install", "-at_install", "iso_sgc")
 class TestReviewFindings(TransactionCase):
@@ -28,7 +30,7 @@ class TestReviewFindings(TransactionCase):
 
     def _finding_with_action(self):
         f = self.env["iso.finding"].with_user(self.owner).create(
-            {"origin": "x", "type": "t", "process": "p", "description": "original",
+            {**finding_options(self.env), "description": "original",
              "analysis_user_id": self.analyst.id, "analysis_summary": "ok"},
         )
         f.with_user(self.analyst).action_save_analysis()

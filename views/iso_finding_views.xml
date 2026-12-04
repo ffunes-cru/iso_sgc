@@ -9,7 +9,9 @@
                 <field name="company_id" groups="base.group_multi_company"/>
                 <field name="category"/>
                 <field name="finding_date"/>
-                <field name="origin"/>
+                <field name="origin_id"/>
+                <field name="type_id" optional="show"/>
+                <field name="process_id" optional="show"/>
                 <field name="owner_id" widget="many2one_avatar_user"/>
                 <field name="analysis_user_id" widget="many2one_avatar_user" optional="show"/>
                 <field name="state" widget="badge"/>
@@ -47,9 +49,9 @@
                             <field name="category" readonly="state != 'pending_analysis' and id"/>
                             <field name="company_id" groups="base.group_multi_company"/>
                             <field name="finding_date"/>
-                            <field name="origin"/>
-                            <field name="type" required="category == 'corrective'"/>
-                            <field name="process" required="category == 'corrective'"/>
+                            <field name="origin_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="type_id" required="category == 'corrective'" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="process_id" required="category == 'corrective'" options="{'no_create': True, 'no_open': True}"/>
                         </group>
                         <group>
                             <field name="owner_id" widget="many2one_avatar_user"/>
@@ -95,7 +97,9 @@
             <search>
                 <field name="name"/>
                 <field name="description"/>
-                <field name="origin"/>
+                <field name="origin_id"/>
+                <field name="type_id"/>
+                <field name="process_id"/>
                 <filter name="mine_pending" string="Pending on me" domain="[('pending_user_ids', 'in', uid)]"/>
                 <filter name="open" string="Open" domain="[('state', 'in', ('pending_analysis', 'pending_action', 'pending_verification'))]"/>
                 <separator/>
@@ -103,6 +107,9 @@
                 <filter name="improvement" string="Improvement" domain="[('category', '=', 'improvement')]"/>
                 <group>
                     <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_origin" string="Origin" context="{'group_by': 'origin_id'}"/>
+                    <filter name="group_type" string="Type" context="{'group_by': 'type_id'}"/>
+                    <filter name="group_process" string="Process" context="{'group_by': 'process_id'}"/>
                     <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"/>
                 </group>
             </search>

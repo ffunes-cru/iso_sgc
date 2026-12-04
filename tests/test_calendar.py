@@ -246,7 +246,7 @@ class TestCalendar(TransactionCase):
     # ------------------------------------------------------------ audit lines -> findings
     def _line(self, task, kind, **kw):
         vals = {"task_id": task.id, "kind": kind, "text": "Detalle", "user_id": self.resp.id,
-                "date_deadline": self.today + timedelta(days=15), "process": "Compras"}
+                "date_deadline": self.today + timedelta(days=15), "process_id": self.env.ref("iso_sgc.finding_process_purchasing").id}
         vals.update(kw)
         return self.env["iso.audit.line"].with_user(self.auditor).create(vals)
 
@@ -261,13 +261,15 @@ class TestCalendar(TransactionCase):
 
     def test_opportunity_raises_an_improvement_finding(self):
         t = self._audit()
-        ln = self._line(t, "opportunity", process=False)
+        ln = self._line(t, "opportunity", process_id=False)
         ln.with_user(self.auditor).action_confirm()
         f = ln.finding_id
         self.assertEqual(f.category, "improvement")
         self.assertEqual(f.state, "pending_action")
         self.assertRegex(f.name, r"^M-\d+")
-        self.assertEqual((f.origin, f.type, f.process), ("Auditoría Interna", "Mejora", "Mejora"))
+        self.assertEqual(
+            (f.origin_id.name, f.type_id.name, f.process_id.name), ("Auditoría Interna", "Mejora", "Mejora"),
+        )
         self.assertEqual(f.owner_id, self.auditor)
         self.assertEqual(f.company_id, t.company_id)
         self.assertEqual(f.action_ids.user_id, self.resp)
@@ -282,8 +284,8 @@ class TestCalendar(TransactionCase):
             f = ln.finding_id
             self.assertEqual(f.category, "corrective")
             self.assertEqual(f.state, "pending_analysis")
-            self.assertEqual(f.type, label)
-            self.assertEqual(f.process, "Compras")
+            self.assertEqual(f.type_id.name, label)
+            self.assertEqual(f.process_id.name, "Compras")
             self.assertEqual(f.analysis_user_id, self.resp)
             self.assertEqual(f.analysis_deadline, ln.date_deadline)
             self.assertEqual(f.owner_id, self.auditor)
@@ -292,7 +294,7 @@ class TestCalendar(TransactionCase):
     def test_confirm_validations(self):
         t = self._audit()
         with self.assertRaises(ValidationError):
-            self._line(t, "minor", process=False).with_user(self.auditor).action_confirm()
+            self._line(t, "minor", process_id=False).with_user(self.auditor).action_confirm()
         with self.assertRaises(ValidationError):
             self._line(t, "minor", user_id=False).with_user(self.auditor).action_confirm()
         with self.assertRaises(ValidationError):

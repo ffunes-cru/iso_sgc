@@ -16,6 +16,8 @@ from odoo.exceptions import ValidationError
 from odoo.tests import TransactionCase, tagged
 from odoo.tools.translate import trans_export
 
+from .common import finding_options
+
 I18N = Path(__file__).resolve().parent.parent / "i18n"
 # %s, %d, %(name)s and any HTML tag must survive translation untouched
 KEEP = re.compile(r"%\(\w+\)[sd]|%[sd]|</?\w+[^>]*>")
@@ -58,7 +60,7 @@ class TestTranslation(TransactionCase):
         self.assertEqual(labels["pending_analysis"], "Pendiente de análisis")
         self.assertEqual(labels["rejected"], "Rechazado")
         # computed guidance and error messages follow the user's language
-        f = F.create({"origin": "x", "type": "t", "process": "p", "description": "d", "analysis_user_id": owner.id})
+        f = F.create({**finding_options(self.env), "description": "d", "analysis_user_id": owner.id})
         self.assertIn("análisis de causa", f.next_step)
         with self.assertRaises(ValidationError) as cm:
             f.action_save_analysis()

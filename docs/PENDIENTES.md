@@ -10,7 +10,7 @@ multiempresa por `company_id`, actividades (to-dos) para responsables, liberaci�
 
 | # | Punto | Estado | Issue |
 |---|---|---|---|
-| 1 | Origen, tipo y proceso como desplegables (modelos); multiempresa | Falta: hoy `origin`, `type`, `process` son `Char` libre | ver issue |
+| 1 | Origen, tipo y proceso como desplegables (modelos); multiempresa | **Hecho** (#1): `origin_id`, `type_id` y `process_id` son desplegables | #1 |
 | 2 | Mails: confirmar carga exitosa y avisar al asignado | Falta: hoy solo chatter y actividades; el servidor no tiene mail saliente (Q3 del PLAN) | ver issue |
 | 3 | Adjuntos, Google Sheet, diagramas, hojas de cálculo de Odoo | Falta | ver issue |
 | 4 | Análisis de causa: el responsable lo define y asigna quién hace las acciones; el dueño solo asigna | Parcial: el dueño hoy también puede guardar el análisis | ver issue |
@@ -22,7 +22,13 @@ multiempresa por `company_id`, actividades (to-dos) para responsables, liberaci�
 
 **Pedido:** modelos para origen, procesos y tipo de hallazgo, todos como desplegables; multiempresa.
 
-**Hoy:** `iso.finding` guarda `origin`, `type` y `process` como `Char` libre (Q4 del PLAN lo dejó así "por ahora").
+**Hecho en la versión 19.0.1.1.0.** Tres listas independientes (`iso.finding.origin`, `iso.finding.type`,
+`iso.finding.process`), cargadas con las opciones de la app original. El proceso del hallazgo es una lista propia:
+son los sectores que generan el desvío, no los procesos de auditoría de la planificación. Al actualizar, cada texto
+libre que ya existía pasa a ser una opción **tal cual estaba escrito** (no se unifican variantes): quedan en
+Configuración, con la cantidad de hallazgos que usa cada una, para revisarlas caso por caso.
+
+**Antes:** `iso.finding` guardaba `origin`, `type` y `process` como `Char` libre (Q4 del PLAN lo dejó así "por ahora").
 
 **Plan**
 1. Tres modelos simples: `iso.finding.origin`, `iso.finding.type`, `iso.process` (el de proceso ya existe como `iso_audit_process.py`: ver si se reutiliza). Campos: `name`, `active`, `company_id` (vacío = todas las empresas), `sequence`.
@@ -32,7 +38,7 @@ multiempresa por `company_id`, actividades (to-dos) para responsables, liberaci�
 5. Seguir exigiendo tipo y proceso en los correctivos (`_check_corrective_fields`).
 6. Tests: la lista depende de la empresa; un usuario no ve registros de otra empresa; la migración conserva los valores.
 
-**Pregunta abierta:** el tipo, ¿depende del origen o son listas independientes?
+**Decidido:** el tipo no depende del origen; son listas independientes.
 
 ## 2. Mails
 

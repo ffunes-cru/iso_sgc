@@ -42,6 +42,7 @@ distintos (`with_user`).
 | `models/iso_change_request.py` | Solicitud de cambio, áreas/preguntas (datos), revisiones sectoriales, líneas del cuestionario y asistente de acciones. |
 | `models/iso_calendar.py` | Calendario, tareas, líneas de auditoría (oportunidades y no conformidades) y la regla de bloqueo de auditorías. |
 | `models/iso_calendar_wizard.py` | Asistente de planificación anual y de compartir una auditoría. |
+| `models/iso_finding_catalog.py` | Desplegables del hallazgo: origen, tipo y proceso (listas independientes, por empresa o para todas). |
 | `models/iso_audit_process.py` | Procesos de auditoría, plantillas de actividades rutinarias y el alcance de auditoría por empresa. |
 | `tools/approvals.py`, `calendar_rules.py`, `reminders.py` | **Reglas puras** (sin ORM): estado de una LE/SC, fechas por frecuencia, hitos de recordatorio. Se testean sin base. |
 | `tools/documentacion.py` | Genera `docs/referencia.md` desde el ORM. |

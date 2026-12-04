@@ -17,16 +17,16 @@ class IsoAttachmentMixin(models.AbstractModel):
     _description = "ISO attachments and links"
 
     sheet_url = fields.Char(
-        "Google Sheet", help="Link to the spreadsheet that supports this record (Google Sheets, Excel online…)."
+        "Google Sheet", help="Link to the spreadsheet that supports this record (Google Sheets, Excel online…).",
     )
     diagram_url = fields.Char(
-        "Diagram", help="Link to a diagram of this record (diagrams.net, Lucidchart…). To keep a file, attach it."
+        "Diagram", help="Link to a diagram of this record (diagrams.net, Lucidchart…). To keep a file, attach it.",
     )
     attachment_count = fields.Integer("Attachments", compute="_compute_attachment_count")
 
     def _compute_attachment_count(self):
         data = self.env["ir.attachment"]._read_group(
-            [("res_model", "=", self._name), ("res_id", "in", self.ids)], ["res_id"], ["__count"]
+            [("res_model", "=", self._name), ("res_id", "in", self.ids)], ["res_id"], ["__count"],
         )
         counts = dict(data)
         for rec in self:

@@ -197,4 +197,24 @@
         <field name="groups" eval="[(4, ref('group_iso_admin'))]"/>
         <field name="domain_force">[(1, '=', 1)]</field>
     </record>
+
+    <!-- Dropdown options of the finding -->
+    <record id="rule_iso_finding_origin_company" model="ir.rule">
+        <field name="name">ISO finding origin: multi-company (no company = every company)</field>
+        <field name="model_id" ref="model_iso_finding_origin"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_iso_finding_type_company" model="ir.rule">
+        <field name="name">ISO finding type: multi-company (no company = every company)</field>
+        <field name="model_id" ref="model_iso_finding_type"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_iso_finding_process_company" model="ir.rule">
+        <field name="name">ISO finding process: multi-company (no company = every company)</field>
+        <field name="model_id" ref="model_iso_finding_process"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>

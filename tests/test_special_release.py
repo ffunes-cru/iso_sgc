@@ -4,6 +4,7 @@ from odoo import fields
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
 
+from .common import finding_options
 from odoo.addons.iso_sgc.tools.approvals import special_release_status
 
 
@@ -222,7 +223,7 @@ class TestSpecialRelease(TransactionCase):
         self.assertEqual(f.state, "pending_action")
         self.assertEqual(f.special_release_id, r)
         self.assertEqual(f.owner_id, self.creator)
-        self.assertEqual(f.origin, "Muro/ Control de Calidad")
+        self.assertEqual(f.origin_id, self.env.ref("iso_sgc.finding_origin_quality_wall"))
         self.assertEqual(f.action_ids.user_id, self.o)
         self.assertIn(r.name, f.description)
 
@@ -259,7 +260,7 @@ class TestSpecialRelease(TransactionCase):
             act = rec.with_user(self.o).action_open_special_release()
             self.assertEqual((act["res_model"], act["res_id"]), ("iso.special.release", r.id))
         plain = self.env["iso.finding"].with_user(self.creator).create(
-            {"origin": "x", "type": "t", "process": "p", "description": "d", "analysis_user_id": self.o.id},
+            {**finding_options(self.env), "description": "d", "analysis_user_id": self.o.id},
         )
         with self.assertRaises(UserError):
             plain.action_open_special_release()

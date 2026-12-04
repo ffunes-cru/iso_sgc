@@ -546,9 +546,9 @@ class IsoChangeReviewLine(models.Model):
             {
                 "company_id": req.company_id.id,
                 "finding_date": fields.Date.context_today(self),
-                "origin": "Gestión de Cambios",
-                "type": "Procedimiento / Documentación",
-                "process": "Otros",
+                "origin_id": self.env["iso.finding"]._option("finding_origin_change_management"),
+                "type_id": self.env["iso.finding"]._option("finding_type_procedure"),
+                "process_id": self.env["iso.finding"]._option("finding_process_other"),
                 "description": self.env._(
                     "Action linked to change request %s. Area: %s. Question: %s",
                     req.name, review.area_id.name, self.name,

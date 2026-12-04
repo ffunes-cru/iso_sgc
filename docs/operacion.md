@@ -40,6 +40,12 @@ Los textos se escriben en inglés y el español vive en `i18n/es_AR.po`. Al agre
 
 > Escribir siempre `self.env._("texto")`. Con un alias (`t = self.env._`) el extractor **no** ve los textos.
 
+## Actualizar a 19.0.1.1.0 (origen, tipo y proceso como desplegables)
+
+`-u iso_sgc` convierte los textos libres en opciones (`migrations/19.0.1.1.0`) y borra las columnas de texto.
+El log lista las opciones que se crearon a partir de textos que no estaban en las listas; revisarlas en
+Configuración (la columna *Hallazgos* dice cuántos usan cada una).
+
 ## Correo y notificaciones
 
 - Las **actividades** (tareas en la agenda y en el reloj de Odoo) funcionan sin correo.

@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dropdown options of the finding: the lists of the original app. Administrators edit them from
+     Configuration, so this file is loaded only once (noupdate). -->
+<odoo noupdate="1">
+    <record id="finding_origin_internal_audit" model="iso.finding.origin">
+        <field name="name">Auditoría Interna</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="finding_origin_external_audit" model="iso.finding.origin">
+        <field name="name">Auditoría Externa</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="finding_origin_audit_5s" model="iso.finding.origin">
+        <field name="name">Auditoría 5S</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="finding_origin_self_generated" model="iso.finding.origin">
+        <field name="name">Autogenerada</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="finding_origin_community" model="iso.finding.origin">
+        <field name="name">Comunidad</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="finding_origin_quality_wall" model="iso.finding.origin">
+        <field name="name">Muro/ Control de Calidad</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="finding_origin_supplier" model="iso.finding.origin">
+        <field name="name">Proveedor</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="finding_origin_complaint" model="iso.finding.origin">
+        <field name="name">Queja/Reclamo</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="finding_origin_management_review" model="iso.finding.origin">
+        <field name="name">Revisión por la dirección</field>
+        <field name="sequence">90</field>
+    </record>
+    <record id="finding_origin_change_management" model="iso.finding.origin">
+        <field name="name">Gestión de Cambios</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="finding_origin_other" model="iso.finding.origin">
+        <field name="name">Otros</field>
+        <field name="sequence">99</field>
+    </record>
+    <record id="finding_type_minor_nc" model="iso.finding.type">
+        <field name="name">No conformidad menor</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="finding_type_major_nc" model="iso.finding.type">
+        <field name="name">No conformidad mayor</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="finding_type_potential_nc" model="iso.finding.type">
+        <field name="name">Potencial no conformidad</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="finding_type_nonconforming_product" model="iso.finding.type">
+        <field name="name">Producto no conforme</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="finding_type_complaint" model="iso.finding.type">
+        <field name="name">Queja / Reclamo</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="finding_type_fine" model="iso.finding.type">
+        <field name="name">Multa</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="finding_type_procedure" model="iso.finding.type">
+        <field name="name">Procedimiento / Documentación</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="finding_type_improvement" model="iso.finding.type">
+        <field name="name">Mejora</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="finding_type_other" model="iso.finding.type">
+        <field name="name">Otros</field>
+        <field name="sequence">99</field>
+    </record>
+    <record id="finding_process_administration" model="iso.finding.process">
+        <field name="name">Administración y Finanzas</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="finding_process_quality" model="iso.finding.process">
+        <field name="name">Calidad</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="finding_process_sales" model="iso.finding.process">
+        <field name="name">Comercial</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="finding_process_purchasing" model="iso.finding.process">
+        <field name="name">Compras</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="finding_process_management" model="iso.finding.process">
+        <field name="name">Dirección</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="finding_process_general_management" model="iso.finding.process">
+        <field name="name">Gestión General</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="finding_process_engineering" model="iso.finding.process">
+        <field name="name">Ingeniería</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="finding_process_it" model="iso.finding.process">
+        <field name="name">IT</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="finding_process_logistics" model="iso.finding.process">
+        <field name="name">Logística</field>
+        <field name="sequence">90</field>
+    </record>
+    <record id="finding_process_maintenance" model="iso.finding.process">
+        <field name="name">Mantenimiento</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="finding_process_marketing" model="iso.finding.process">
+        <field name="name">Marketing</field>
+        <field name="sequence">110</field>
+    </record>
+    <record id="finding_process_pcp" model="iso.finding.process">
+        <field name="name">PCP</field>
+        <field name="sequence">120</field>
+    </record>
+    <record id="finding_process_after_sales" model="iso.finding.process">
+        <field name="name">Posventa</field>
+        <field name="sequence">130</field>
+    </record>
+    <record id="finding_process_production" model="iso.finding.process">
+        <field name="name">Producción</field>
+        <field name="sequence">140</field>
+    </record>
+    <record id="finding_process_spare_parts" model="iso.finding.process">
+        <field name="name">Repuestos</field>
+        <field name="sequence">150</field>
+    </record>
+    <record id="finding_process_hr" model="iso.finding.process">
+        <field name="name">RRHH</field>
+        <field name="sequence">160</field>
+    </record>
+    <record id="finding_process_improvement" model="iso.finding.process">
+        <field name="name">Mejora</field>
+        <field name="sequence">170</field>
+    </record>
+    <record id="finding_process_other" model="iso.finding.process">
+        <field name="name">Otros</field>
+        <field name="sequence">99</field>
+    </record>
+</odoo>

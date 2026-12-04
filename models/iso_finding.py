@@ -21,6 +21,7 @@ class IsoFinding(models.Model):
     _description = "ISO finding"
     _inherit = ["mail.thread", "mail.activity.mixin", "iso.workflow.mixin", "iso.attachment.mixin"]
     _order = "id desc"
+    _check_company_auto = True
     _mail_post_access = "read"  # anyone who can read a finding may comment on it
 
     name = fields.Char("Number", readonly=True, copy=False, default="New")
@@ -33,9 +34,19 @@ class IsoFinding(models.Model):
         default="corrective",
     )
     finding_date = fields.Date(required=True, default=fields.Date.context_today)
-    origin = fields.Char(required=True)
-    type = fields.Char()
-    process = fields.Char()
+    # Dropdowns managed by the ISO administrators (Configuration); each list is independent of the others.
+    origin_id = fields.Many2one(
+        "iso.finding.origin", "Origin", required=True, ondelete="restrict", index=True, check_company=True,
+        help="Where the finding comes from: an audit, a complaint, a supplier…",
+    )
+    type_id = fields.Many2one(
+        "iso.finding.type", "Type", ondelete="restrict", index=True, check_company=True,
+        help="Kind of finding. Required for corrective findings.",
+    )
+    process_id = fields.Many2one(
+        "iso.finding.process", "Process", ondelete="restrict", index=True, check_company=True,
+        help="Process that generates the deviation. Required for corrective findings.",
+    )
     description = fields.Text(required=True)
     owner_id = fields.Many2one(
         "res.users", "Owner", required=True, default=lambda s: s.env.user, tracking=True,
@@ -140,11 +151,11 @@ class IsoFinding(models.Model):
                     self.env._("The description cannot exceed %s characters.", MAX_DESCRIPTION),
                 )
 
-    @api.constrains("category", "type", "process")
+    @api.constrains("category", "type_id", "process_id")
     def _check_corrective_fields(self):
         """Corrective findings need a type and a process."""
         for f in self:
-            if f.category == "corrective" and not (f.type and f.process):
+            if f.category == "corrective" and not (f.type_id and f.process_id):
                 raise ValidationError(self.env._("Type and process are required for corrective findings."))
 
     # ---------------------------------------------------------------- ORM
@@ -188,6 +199,11 @@ class IsoFinding(models.Model):
                 user_id=self.analysis_user_id.id,
                 summary=self.env._("Cause analysis for %s", self.name),
             )
+
+    @api.model
+    def _option(self, name):
+        """Id of one of the dropdown options the code uses (see `SYSTEM_XMLIDS`), e.g. `finding_process_other`."""
+        return self.env.ref(f"iso_sgc.{name}").id
 
     @api.model
     def _create_with_action(self, vals, action_name, user, deadline):

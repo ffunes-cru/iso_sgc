@@ -286,9 +286,9 @@ class IsoSpecialRelease(models.Model):
             {
                 "company_id": self.company_id.id,
                 "finding_date": self.date,
-                "origin": "Muro/ Control de Calidad",
-                "type": "Producto no conforme",
-                "process": "Otros",
+                "origin_id": self.env["iso.finding"]._option("finding_origin_quality_wall"),
+                "type_id": self.env["iso.finding"]._option("finding_type_nonconforming_product"),
+                "process_id": self.env["iso.finding"]._option("finding_process_other"),
                 "description": self.env._(
                     "Action linked to special release %s: deviation of %s. Deviation detail: %s",
                     self.name, kind, self.deviation_description,

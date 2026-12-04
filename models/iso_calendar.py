@@ -242,7 +242,9 @@ class IsoAuditLine(models.Model):
         required=True,
     )
     text = fields.Text(required=True)
-    process = fields.Char("Originating process", help="Required for nonconformities.")
+    process_id = fields.Many2one(
+        "iso.finding.process", "Originating process", ondelete="restrict", help="Required for nonconformities.",
+    )
     user_id = fields.Many2one("res.users", "Responsible")
     date_deadline = fields.Date("Deadline")
     finding_id = fields.Many2one("iso.finding", "Finding", readonly=True, copy=False)
@@ -289,6 +291,7 @@ class IsoAuditLine(models.Model):
 
     def action_confirm(self):
         """Raise the finding: opportunity -> improvement (already pending action); NC -> corrective (pending analysis)."""
+        option = self.env["iso.finding"]._option
         for ln in self:
             t = ln.task_id
             t._check_actor()
@@ -302,12 +305,12 @@ class IsoAuditLine(models.Model):
                 raise ValidationError(self.env._("Select a responsible."))
             if not ln.date_deadline:
                 raise ValidationError(self.env._("Select a deadline."))
-            if ln.kind != "opportunity" and not (ln.process or "").strip():
+            if ln.kind != "opportunity" and not ln.process_id:
                 raise ValidationError(self.env._("Fill in the process that generates the deviation."))
             base = {
                 "company_id": t.company_id.id,
                 "finding_date": fields.Date.context_today(ln),
-                "origin": "Auditoría Interna",
+                "origin_id": option("finding_origin_internal_audit"),
                 "owner_id": self.env.user.id,
             }
             if ln.kind == "opportunity":
@@ -315,8 +318,8 @@ class IsoAuditLine(models.Model):
                     {
                         **base,
                         "category": "improvement",
-                        "type": "Mejora",
-                        "process": "Mejora",
+                        "type_id": option("finding_type_improvement"),
+                        "process_id": option("finding_process_improvement"),
                         "description": self.env._(
                             "Improvement opportunities detected during the internal audit (%s)", t.name,
                         ),
@@ -331,8 +334,8 @@ class IsoAuditLine(models.Model):
                     {
                         **base,
                         "category": "corrective",
-                        "type": "No conformidad menor" if ln.kind == "minor" else "No conformidad mayor",
-                        "process": ln.process,
+                        "type_id": option("finding_type_minor_nc" if ln.kind == "minor" else "finding_type_major_nc"),
+                        "process_id": ln.process_id.id,
                         "description": self.env._(
                             "%s detected during the internal audit (%s) - Detail: %s", label, t.name, ln.text,
                         ),
