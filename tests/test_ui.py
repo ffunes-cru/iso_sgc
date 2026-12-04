@@ -39,6 +39,7 @@ class TestUI(TransactionCase):
             "iso.calendar": ["list", "form"],
             "iso.calendar.task": ["list", "calendar", "form", "search"],
             "iso.audit.process": ["list", "form"],
+            "iso.audit.clause": ["list"],
             "iso.change.area": ["list", "form"],
             "iso.calendar.wizard": ["form"],
         }
