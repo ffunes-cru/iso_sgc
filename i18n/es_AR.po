@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 13:23+0000\n"
+"POT-Creation-Date: 2026-12-04 13:34+0000\n"
 "PO-Revision-Date: 2026-10-22 18:33+0000\n"
 "Last-Translator: ISO SGC\n"
 "Language-Team: Spanish (Argentina)\n"
@@ -371,6 +371,13 @@ msgid "Adapt the conclusion template (replace the [bracketed] placeholders) befo
 msgstr "Adapte la plantilla de conclusión (reemplace los textos [entre corchetes]) antes de finalizar."
 
 #. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_calendar.py:0
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_form
+msgid "Add a task"
+msgstr "Agregar una tarea"
+
+#. module: iso_sgc
 #: model:ir.actions.act_window,name:iso_sgc.action_iso_special_release_action_wizard
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_special_release_action_wizard_form
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_special_release_form
@@ -404,6 +411,14 @@ msgstr "Todas las revisiones sectoriales están aprobadas. Asigne el aprobador f
 #: code:addons/iso_sgc/models/iso_finding_action.py:0
 msgid "An action must belong to a finding."
 msgstr "Una acción debe pertenecer a un hallazgo."
+
+#. module: iso_sgc
+#: model_terms:ir.actions.act_window,help:iso_sgc.action_iso_calendar
+msgid ""
+"An administrator creates it with <b>Create annual planning</b>: it generates the internal audits of\n"
+"                every process and the routine activities of the year. Open a planning and use <b>View calendar</b>\n"
+"                to see its tasks on the calendar."
+msgstr "Un administrador la crea con <b>Crear planificación anual</b>: genera las auditorías internas de cada proceso y las actividades rutinarias del año. Abrí una planificación y usá <b>Ver calendario</b> para ver sus tareas en el calendario."
 
 #. module: iso_sgc
 #. odoo-python
@@ -446,6 +461,7 @@ msgid "Annual planning %s published with %s tasks."
 msgstr "La planificación anual %s fue publicada con %s tareas."
 
 #. module: iso_sgc
+#: model:ir.actions.act_window,name:iso_sgc.action_iso_calendar
 #: model:ir.ui.menu,name:iso_sgc.menu_iso_calendars
 msgid "Annual plannings"
 msgstr "Planificaciones anuales"
@@ -658,11 +674,6 @@ msgstr "Auditor"
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_task_search
 msgid "Calendar"
 msgstr "Calendario"
-
-#. module: iso_sgc
-#: model:ir.actions.act_window,name:iso_sgc.action_iso_calendar
-msgid "Calendars"
-msgstr "Calendarios"
 
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_line__can_confirm
@@ -1014,6 +1025,7 @@ msgstr "Crear acción"
 #. module: iso_sgc
 #: model:ir.actions.act_window,name:iso_sgc.action_iso_calendar_wizard
 #: model:ir.ui.menu,name:iso_sgc.menu_iso_new_planning
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_list
 msgid "Create annual planning"
 msgstr "Crear planificación anual"
 
@@ -2111,6 +2123,11 @@ msgid "Name of the process…"
 msgstr "Nombre del proceso…"
 
 #. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_task_form
+msgid "Name of the task…"
+msgstr "Nombre de la tarea…"
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_task__activity_date_deadline
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_request__activity_date_deadline
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__activity_date_deadline
@@ -3200,6 +3217,7 @@ msgstr "Tarea reasignada a %s. Fecha límite: %s."
 
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar__task_ids
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_form
 msgid "Tasks"
 msgstr "Tareas"
 
@@ -3341,6 +3359,11 @@ msgid "The task is already finished."
 msgstr "La tarea ya está finalizada."
 
 #. module: iso_sgc
+#: model_terms:ir.actions.act_window,help:iso_sgc.action_iso_calendar
+msgid "There is no annual planning yet"
+msgstr "Todavía no hay una planificación anual"
+
+#. module: iso_sgc
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_finding_action.py:0
 msgid "This action was already reported."
@@ -3478,6 +3501,11 @@ msgstr "Estado de la verificación"
 #: code:addons/iso_sgc/models/iso_finding.py:0
 msgid "Verify effectiveness of %s"
 msgstr "Verificar la eficacia de %s"
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_form
+msgid "View calendar"
+msgstr "Ver calendario"
 
 #. module: iso_sgc
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_action_form

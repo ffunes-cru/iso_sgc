@@ -37,6 +37,32 @@ class IsoCalendar(models.Model):
             c.done_count = len(c.task_ids.filtered(lambda t: t.state == "done"))
             c.overdue_count = len(c.task_ids.filtered(lambda t: t.state != "done" and t.date_deadline < today))
 
+    def action_view_task_calendar(self):
+        """Open the tasks of this planning on the calendar (also as a list)."""
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.name,
+            "res_model": "iso.calendar.task",
+            "view_mode": "calendar,list,form",
+            "domain": [("calendar_id", "=", self.id)],
+            "context": {"default_calendar_id": self.id, "initial_date": f"{self.year}-01-01"},
+        }
+
+    def action_add_task(self):
+        """Add one more task to this planning (administrators): an extra audit or activity that was not generated."""
+        self.ensure_one()
+        if not self.env.user.has_group("iso_sgc.group_iso_admin"):
+            raise AccessError(self.env._("Only administrators can change the planning of a task."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Add a task"),
+            "res_model": "iso.calendar.task",
+            "view_mode": "form",
+            "target": "current",
+            "context": {"default_calendar_id": self.id},
+        }
+
 
 class IsoCalendarTask(models.Model):
     """One planned occurrence: an internal audit of a process in a quarter, or a routine SGC activity.

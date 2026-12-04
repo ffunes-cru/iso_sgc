@@ -103,6 +103,36 @@ class TestCalendar(TransactionCase):
         monthly = cal.task_ids.filtered(lambda t: t.frequency == "monthly")
         self.assertEqual(sorted(monthly.mapped("date_deadline"))[0], date(2031, 1, 28))
 
+    def test_the_way_to_create_and_see_a_planning_is_evident(self):
+        from lxml import etree  # noqa: PLC0415
+
+        Calendar = self.env["iso.calendar"].with_user(self.admin)
+        wizard = self.env.ref("iso_sgc.action_iso_calendar_wizard")
+        arch = etree.fromstring(Calendar.get_view(view_type="list")["arch"])
+        self.assertEqual(arch.get("create"), "0", '"New" would give an empty planning')
+        self.assertEqual(arch.xpath("//header/button/@name"), [str(wizard.id)], "the list offers the wizard")
+        self.assertFalse(
+            etree.fromstring(self.env["iso.calendar"].with_user(self.other).get_view(view_type="list")["arch"])
+            .xpath("//header/button"),
+            "only administrators see it",
+        )
+        self.assertIn("Create annual planning", self.env.ref("iso_sgc.action_iso_calendar").help)
+        # From a planning: its tasks on the calendar, and one more task.
+        self._task()
+        act = self.calendar.with_user(self.other).action_view_task_calendar()
+        self.assertEqual((act["res_model"], act["view_mode"].split(",")[0]), ("iso.calendar.task", "calendar"))
+        self.assertEqual(self.env["iso.calendar.task"].search(act["domain"]), self.calendar.task_ids)
+        self.assertEqual(self.calendar.with_user(self.admin).action_add_task()["context"],
+                         {"default_calendar_id": self.calendar.id})
+        with self.assertRaises(AccessError):
+            self.calendar.with_user(self.other).action_add_task()
+        # The form it opens lets the administrator name the task; once saved, the name is fixed.
+        with Form(self.env["iso.calendar.task"].with_user(self.admin).with_context(default_calendar_id=self.calendar.id)) as f:
+            f.name = "Auditoría extraordinaria de proveedores"
+            f.user_id = self.resp
+            f.date_deadline = self.today + timedelta(days=30)
+        self.assertEqual((f.record.calendar_id, f.record.label), (self.calendar, "Ad-hoc"))
+
     def test_only_admins_create_plannings(self):
         with self.assertRaises(AccessError):
             self.env["iso.calendar.wizard"].with_user(self.other).create({})
