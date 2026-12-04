@@ -310,6 +310,17 @@ ISO finding type.
 | `name` | char | Name | obligatorio |
 | `sequence` | integer | Sequence |  |
 
+### `iso.reminder`
+ISO deadline reminder sent.
+
+| Campo | Tipo | Etiqueta | Notas |
+|---|---|---|---|
+| `deadline` | date | Deadline | obligatorio |
+| `milestone` | char | Milestone | obligatorio |
+| `res_id` | many2one_reference | Document | obligatorio |
+| `res_model` | char | Document model | obligatorio |
+| `user_id` | many2one → `res.users` | Sent to |  |
+
 ### `iso.special.release`
 ISO special release.
 
@@ -459,6 +470,7 @@ L = leer, E = escribir, C = crear, B = borrar. Sin fila: el grupo no accede al m
 | `iso.change.review.line` | ISO SGC / Administrator | x | x | x | x |
 | `iso.change.review` | ISO SGC / User | x | x |  |  |
 | `iso.change.review` | ISO SGC / Administrator | x | x | x | x |
+| `iso.reminder` | ISO SGC / Administrator | x |  |  | x |
 | `iso.finding.origin` | ISO SGC / User | x |  |  |  |
 | `iso.finding.origin` | ISO SGC / Administrator | x | x | x | x |
 | `iso.finding.process` | ISO SGC / User | x |  |  |  |

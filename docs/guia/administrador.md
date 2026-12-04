@@ -42,3 +42,9 @@ Las áreas que revisan y sus preguntas están en *ISO SGC → Configuración →
 - Podés corregir una firma de una liberación ya enviada con **Marcar aprobada (admin)**, **Marcar rechazada (admin)** o **Restablecer (admin)**.
 - Una auditoría finalizada queda bloqueada para su responsable: solo vos podés **Reabrir**la.
 - Los informes están en *ISO SGC → Reportes → Análisis de hallazgos* y *ISO SGC → Reportes → Análisis de acciones*.
+
+## Recordatorios de vencimiento
+
+Cada mañana el sistema le recuerda por correo al responsable de cada acción, análisis de causas y tarea de la planificación que tiene una fecha límite cerca: un mes antes, tres días antes, el mismo día y, si se venció, una vez por semana.
+
+En *ISO SGC → Configuración → Recordatorios enviados* se ve a quién se le avisó, sobre qué y cuándo. Si alguien dice que no recibió un aviso, revisá ahí primero y después que la persona tenga el correo cargado en su usuario.

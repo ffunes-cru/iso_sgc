@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 16:02+0000\n"
-"PO-Revision-Date: 2026-12-04 16:02+0000\n"
+"POT-Creation-Date: 2026-12-04 18:18+0000\n"
+"PO-Revision-Date: 2026-12-04 18:18+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -114,6 +114,18 @@ msgid ""
 msgstr ""
 
 #. module: iso_sgc
+#: model:mail.template,body_html:iso_sgc.mail_template_finding_analysis_reminder
+msgid ""
+"<div>\n"
+"    <p>Hello <t t-out=\"object.analysis_user_id.name\"/>,</p>\n"
+"    <p>The cause analysis of finding <strong t-out=\"object.name\"/> <strong t-out=\"object._reminder_text()\"/>.</p>\n"
+"    <p>Deadline: <t t-out=\"format_date(object.analysis_deadline)\"/></p>\n"
+"    <p><a t-att-href=\"object._notify_get_action_link('view')\">Open the finding</a></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: iso_sgc
 #: model:mail.template,body_html:iso_sgc.mail_template_finding_created
 msgid ""
 "<div>\n"
@@ -151,11 +163,36 @@ msgid ""
 msgstr ""
 
 #. module: iso_sgc
+#: model:mail.template,body_html:iso_sgc.mail_template_task_reminder
+msgid ""
+"<div>\n"
+"    <p>Hello <t t-out=\"object.user_id.name\"/>,</p>\n"
+"    <p>The task <strong t-out=\"object.name\"/> of <t t-out=\"object.calendar_id.name\"/> <strong t-out=\"object._reminder_text()\"/>.</p>\n"
+"    <p>Deadline: <t t-out=\"format_date(object.date_deadline)\"/></p>\n"
+"    <p><a t-att-href=\"object._notify_get_action_link('view')\">Open the task</a></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: iso_sgc
 #: model:mail.template,body_html:iso_sgc.mail_template_action_assigned
 msgid ""
 "<div>\n"
 "    <p>Hello <t t-out=\"object.user_id.name\"/>,</p>\n"
 "    <p>You are responsible for an action of finding <strong t-out=\"object.finding_id.name\"/>:</p>\n"
+"    <p><em t-out=\"object.name\"/></p>\n"
+"    <p>Deadline: <t t-out=\"format_date(object.date_deadline)\"/></p>\n"
+"    <p><a t-att-href=\"object._notify_get_action_link('view')\">Open the action</a></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: iso_sgc
+#: model:mail.template,body_html:iso_sgc.mail_template_action_reminder
+msgid ""
+"<div>\n"
+"    <p>Hello <t t-out=\"object.user_id.name\"/>,</p>\n"
+"    <p>Your action of finding <strong t-out=\"object.finding_id.name\"/> <strong t-out=\"object._reminder_text()\"/>.</p>\n"
 "    <p><em t-out=\"object.name\"/></p>\n"
 "    <p>Deadline: <t t-out=\"format_date(object.date_deadline)\"/></p>\n"
 "    <p><a t-att-href=\"object._notify_get_action_link('view')\">Open the action</a></p>\n"
@@ -1369,6 +1406,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__create_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__create_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_guide_wizard__create_uid
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_reminder__create_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__create_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_action_wizard__create_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_approval__create_uid
@@ -1406,6 +1444,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__create_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__create_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_guide_wizard__create_date
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_reminder__create_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__create_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_action_wizard__create_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_approval__create_date
@@ -1497,6 +1536,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_line_action_wizard__date_deadline
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_review__date_deadline
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__date_deadline
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_reminder__deadline
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_action_wizard__date_deadline
 #: model_terms:ir.ui.view,arch_db:iso_sgc.report_iso_calendar_progress
 msgid "Deadline"
@@ -1536,6 +1576,11 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields,help:iso_sgc.field_iso_calendar_wizard__date_t3
 msgid "Deadline of the third-quarter audits of every process."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_reminder__deadline
+msgid "Deadline the record had when the reminder was sent."
 msgstr ""
 
 #. module: iso_sgc
@@ -1648,12 +1693,26 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_guide_wizard__display_name
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_reminder__display_name
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_reminder_mixin__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_action_wizard__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_approval__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_workflow_mixin__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_res_company__display_name
 msgid "Display Name"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_reminder__res_id
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_reminder_list
+msgid "Document"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_reminder__res_model
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_reminder_search
+msgid "Document model"
 msgstr ""
 
 #. module: iso_sgc
@@ -1738,6 +1797,13 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields,help:iso_sgc.field_iso_finding__is_verified
 msgid "Every finished action was verified as effective."
+msgstr ""
+
+#. module: iso_sgc
+#: model_terms:ir.actions.act_window,help:iso_sgc.action_iso_reminder
+msgid ""
+"Every morning the responsible of each action, cause analysis and planning task is reminded by mail\n"
+"                a month before the deadline, three days before, on the day and every week once it is overdue."
 msgstr ""
 
 #. module: iso_sgc
@@ -2113,6 +2179,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_guide_wizard__id
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_reminder__id
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_reminder_mixin__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_action_wizard__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_approval__id
@@ -2126,6 +2194,11 @@ msgstr ""
 #: model:res.groups.privilege,name:iso_sgc.res_groups_privilege_iso
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_company_form_iso
 msgid "ISO SGC"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.actions.server,name:iso_sgc.cron_deadline_reminders_ir_actions_server
+msgid "ISO SGC: deadline reminders by mail"
 msgstr ""
 
 #. module: iso_sgc
@@ -2196,6 +2269,16 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model,name:iso_sgc.model_iso_change_review
 msgid "ISO change request sector review"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model,name:iso_sgc.model_iso_reminder
+msgid "ISO deadline reminder sent"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model,name:iso_sgc.model_iso_reminder_mixin
+msgid "ISO deadline reminders"
 msgstr ""
 
 #. module: iso_sgc
@@ -2277,6 +2360,21 @@ msgstr ""
 #. module: iso_sgc
 #: model:mail.template,name:iso_sgc.mail_template_calendar_progress
 msgid "ISO: planning progress (with the report attached)"
+msgstr ""
+
+#. module: iso_sgc
+#: model:mail.template,name:iso_sgc.mail_template_task_reminder
+msgid "ISO: reminder of a planning task (to its responsible)"
+msgstr ""
+
+#. module: iso_sgc
+#: model:mail.template,name:iso_sgc.mail_template_action_reminder
+msgid "ISO: reminder of an action (to its responsible)"
+msgstr ""
+
+#. module: iso_sgc
+#: model:mail.template,name:iso_sgc.mail_template_finding_analysis_reminder
+msgid "ISO: reminder of the cause analysis (to the analysis responsible)"
 msgstr ""
 
 #. module: iso_sgc
@@ -2540,6 +2638,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__write_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__write_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_guide_wizard__write_uid
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_reminder__write_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__write_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_action_wizard__write_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_approval__write_uid
@@ -2572,6 +2671,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__write_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__write_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_guide_wizard__write_date
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_reminder__write_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__write_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_action_wizard__write_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_approval__write_date
@@ -2705,6 +2805,11 @@ msgid "Messages"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_reminder__milestone
+msgid "Milestone"
+msgstr ""
+
+#. module: iso_sgc
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_task_search
 msgid "Mine"
 msgstr ""
@@ -2729,6 +2834,11 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields,help:iso_sgc.field_iso_special_release__machine_model
 msgid "Model of the machine."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_reminder__res_model
+msgid "Model of the reminded record."
 msgstr ""
 
 #. module: iso_sgc
@@ -2885,6 +2995,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_change_request.py:0
 msgid "No comments."
+msgstr ""
+
+#. module: iso_sgc
+#: model_terms:ir.actions.act_window,help:iso_sgc.action_iso_reminder
+msgid "No reminder was sent yet"
 msgstr ""
 
 #. module: iso_sgc
@@ -3450,6 +3565,11 @@ msgid "Person of Posventa who has to confirm they were informed."
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_reminder__user_id
+msgid "Person who was reminded."
+msgstr ""
+
+#. module: iso_sgc
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_special_release.py:0
 msgid ""
@@ -3701,6 +3821,11 @@ msgid "Raw material"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_reminder__res_id
+msgid "Record the reminder was about."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_import_line__ref
 msgid "Reference"
 msgstr ""
@@ -3768,6 +3893,31 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_approval__release_state
 msgid "Release status"
+msgstr ""
+
+#. module: iso_sgc
+#: model:mail.template,subject:iso_sgc.mail_template_finding_analysis_reminder
+msgid ""
+"Reminder: the cause analysis of {{ object.name }} {{ object._reminder_text()"
+" }}"
+msgstr ""
+
+#. module: iso_sgc
+#: model:mail.template,subject:iso_sgc.mail_template_task_reminder
+msgid "Reminder: the task {{ object.name }} {{ object._reminder_text() }}"
+msgstr ""
+
+#. module: iso_sgc
+#: model:mail.template,subject:iso_sgc.mail_template_action_reminder
+msgid ""
+"Reminder: your action of {{ object.finding_id.name }} {{ "
+"object._reminder_text() }}"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.actions.act_window,name:iso_sgc.action_iso_reminder
+#: model:ir.ui.menu,name:iso_sgc.menu_iso_config_reminders
+msgid "Reminders sent"
 msgstr ""
 
 #. module: iso_sgc
@@ -4074,6 +4224,17 @@ msgstr ""
 #. module: iso_sgc
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_change_request_form
 msgid "Send to review"
+msgstr ""
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_reminder_list
+msgid "Sent on"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_reminder__user_id
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_reminder_search
+msgid "Sent to"
 msgstr ""
 
 #. module: iso_sgc
@@ -4695,6 +4856,11 @@ msgid "This question already has a linked action."
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.constraint,message:iso_sgc.constraint_iso_reminder_milestone_unique
+msgid "This reminder was already sent."
+msgstr ""
+
+#. module: iso_sgc
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_change_request.py:0
 msgid "This request is not waiting for the final decision."
@@ -5024,6 +5190,13 @@ msgid "Whether the owner of the finding found the action effective."
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_reminder__milestone
+msgid ""
+"Which reminder it was: a month before, three days before, on the day or "
+"overdue."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,help:iso_sgc.field_iso_change_review__user_id
 msgid "Who answers the questionnaire and approves or rejects for the area."
 msgstr ""
@@ -5207,6 +5380,36 @@ msgstr ""
 #. module: iso_sgc
 #: model_terms:ir.ui.view,arch_db:iso_sgc.report_iso_calendar_progress
 msgid "improvement opportunities,"
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_abstract_reminder.py:0
+msgid "is due in %s days"
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_abstract_reminder.py:0
+msgid "is due today"
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_abstract_reminder.py:0
+msgid "is due tomorrow"
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_abstract_reminder.py:0
+msgid "is overdue by %s days"
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_abstract_reminder.py:0
+msgid "is overdue since yesterday"
 msgstr ""
 
 #. module: iso_sgc

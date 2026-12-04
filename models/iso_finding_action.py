@@ -9,9 +9,16 @@ class IsoFindingAction(models.Model):
     """An action of a finding: reported by its responsible and verified by the finding's owner."""
     _name = "iso.finding.action"
     _description = "ISO finding action"
-    _inherit = ["mail.thread", "mail.activity.mixin", "iso.workflow.mixin", "iso.attachment.mixin"]
+    _inherit = [
+        "mail.thread", "mail.activity.mixin", "iso.workflow.mixin", "iso.attachment.mixin", "iso.reminder.mixin",
+    ]
     _order = "date_deadline, id"
     _mail_post_access = "read"
+    _reminder_template = "mail_template_action_reminder"
+
+    def _reminder_domain(self):
+        """Actions nobody reported yet, of findings that are still waiting for them."""
+        return [("state", "=", "pending"), ("finding_id.state", "=", "pending_action")]
 
     finding_id = fields.Many2one(
         "iso.finding", required=True, ondelete="cascade", index=True,
