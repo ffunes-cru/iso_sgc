@@ -1,0 +1,17 @@
+// Tables edited in place (sector reviews, questionnaires).
+//
+// Odoo draws an editable cell and a read-only one the same way until you click on them. Here the cells
+// the user may change look like inputs, and the rest stay as plain text. Odoo marks every cell the user
+// cannot change with `o_readonly_modifier`, so the rule follows the same conditions as the view.
+.o_iso_editable_table .o_list_renderer .o_data_row {
+    > .o_data_cell:not(.o_readonly_modifier):not(.o_list_button) {
+        background-color: $o-gray-100;
+        box-shadow: inset 0 -2px 0 $o-brand-primary;
+        cursor: pointer;
+    }
+
+    > .o_data_cell.o_readonly_modifier {
+        box-shadow: none;
+        cursor: default;
+    }
+}

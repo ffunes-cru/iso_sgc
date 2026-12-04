@@ -3,7 +3,7 @@
     "summary": "ISO quality system: findings, corrective actions, special releases, "
     "change requests and audit calendar.",
     "description": "ISO quality management system. See README.md and docs/ in the module.",
-    "version": "19.0.1.4.0",
+    "version": "19.0.1.5.0",
     "category": "Quality",
     "author": "Franco Funes",
     "license": "Other proprietary",
@@ -25,6 +25,11 @@
         "views/iso_ui_views.xml",
         "views/iso_menus.xml",
     ],
+    "assets": {
+        "web.assets_backend": [
+            "iso_sgc/static/src/scss/iso_sgc.scss",
+        ],
+    },
     "installable": True,
     "application": True,
 }

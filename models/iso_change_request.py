@@ -514,6 +514,9 @@ class IsoChangeReviewLine(models.Model):
     )
     finding_id = fields.Many2one("iso.finding", "Action", readonly=True, copy=False)
     can_link = fields.Boolean(compute="_compute_can_link")
+    can_remove = fields.Boolean(
+        compute="_compute_can_remove", help="The current user may remove the linked action (creator or administrator).",
+    )
 
     @api.depends_context("uid")
     @api.depends("applies", "requires_action", "finding_id", "review_id.can_decide")
@@ -522,6 +525,12 @@ class IsoChangeReviewLine(models.Model):
             ln.can_link = bool(
                 ln.id and ln.review_id.can_decide and ln.applies == "yes" and ln.requires_action == "yes" and not ln.finding_id,
             )
+
+    @api.depends_context("uid")
+    @api.depends("finding_id", "review_id.request_id.creator_id")
+    def _compute_can_remove(self):
+        for ln in self:
+            ln.can_remove = bool(ln.finding_id) and ln.review_id.request_id._is_creator_or_admin()
 
     def write(self, vals):
         """Only the assigned reviewer answers, while the review is open; the answer is locked once an action is linked."""

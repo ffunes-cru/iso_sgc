@@ -313,7 +313,13 @@ class TestChangeRequest(TransactionCase):
         f = ln.with_user(self.qua).action_link_action("x", self.exec, self.today)
         with self.assertRaises(AccessError):
             ln.with_user(self.other).action_remove_action()
+        # The button is offered only to those who can use it.
+        self.assertEqual(
+            [ln.with_user(u).can_remove for u in (self.other, self.qua, self.creator, self.admin)],
+            [False, False, True, True],
+        )
         ln.with_user(self.creator).action_remove_action()
+        self.assertFalse(ln.with_user(self.creator).can_remove, "nothing left to remove")
         self.assertFalse(ln.finding_id)
         self.assertFalse(f.exists())
 
