@@ -13,7 +13,12 @@
         <field name="name">iso.audit.process.list</field>
         <field name="model">iso.audit.process</field>
         <field name="arch" type="xml">
-            <list><field name="sequence" widget="handle"/><field name="name"/><field name="active" column_invisible="1"/></list>
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="clause_ids" widget="many2many_tags" optional="show"/>
+                <field name="active" column_invisible="1"/>
+            </list>
         </field>
     </record>
     <record id="view_iso_audit_process_form" model="ir.ui.view">
@@ -22,14 +27,56 @@
         <field name="arch" type="xml">
             <form>
                 <sheet>
-                    <group><field name="name"/><field name="active"/></group>
-                    <group><field name="objective"/><field name="clauses"/></group>
-                    <field name="deliverable_ids">
-                        <list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="description"/><field name="evidence"/></list>
-                    </field>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Name of the process…"/></h1>
+                    </div>
+                    <group>
+                        <field name="objective"/>
+                        <field name="active" widget="boolean_toggle"/>
+                    </group>
+                    <notebook>
+                        <page string="Clauses" name="clauses">
+                            <!-- Clauses are picked from the list of Configuration, never typed here. -->
+                            <field name="clause_ids" options="{'no_create': True}">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="parent_id" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Deliverables" name="deliverables">
+                            <field name="deliverable_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="description"/>
+                                    <field name="evidence"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>
+    </record>
+    <record id="view_iso_audit_clause_list" model="ir.ui.view">
+        <field name="name">iso.audit.clause.list</field>
+        <field name="model">iso.audit.clause</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="parent_id" options="{'no_create': True}"/>
+                <field name="process_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_iso_audit_clause" model="ir.actions.act_window">
+        <field name="name">Audit clauses</field>
+        <field name="res_model">iso.audit.clause</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
     </record>
     <record id="view_iso_activity_template_list" model="ir.ui.view">
         <field name="name">iso.activity.template.list</field>
@@ -200,8 +247,12 @@
                         <page string="Process checklist" invisible="not audit_process_id">
                             <group>
                                 <field name="process_objective"/>
-                                <field name="process_clauses"/>
                             </group>
+                            <field name="process_clause_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                </list>
+                            </field>
                             <field name="process_deliverable_ids" readonly="1">
                                 <list>
                                     <field name="name"/>

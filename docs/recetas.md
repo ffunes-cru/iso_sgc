@@ -9,7 +9,10 @@ Cambios habituales, paso a paso. Al terminar cualquiera: correr los tests, regen
   Tipos de hallazgo y Procesos de hallazgo. Una opción sin empresa se ofrece en todas; con empresa, solo en esa.
   Para dejar de ofrecer una opción se **archiva**: los hallazgos que la usan la conservan. Las que usa el propio
   sistema (por ejemplo *Auditoría Interna* u *Otros*) se pueden renombrar o archivar, pero no eliminar.
-- **Procesos de auditoría** (objetivo, cláusulas, entregables): ISO SGC → Configuración → Procesos de auditoría.
+- **Cláusulas de auditoría:** Configuración → Cláusulas de auditoría. Cada cláusula se escribe una sola vez; si se
+  corrige, cambia en todos los procesos que la usan.
+- **Procesos de auditoría** (objetivo, entregables y qué cláusulas le aplican, elegidas de esa lista):
+  ISO SGC → Configuración → Procesos de auditoría.
 - **Actividades rutinarias que se ofrecen al crear la planificación:** Configuración → Actividades rutinarias.
 - **Áreas y preguntas de las solicitudes de cambio:** Configuración → Áreas de solicitudes de cambio.
   Las solicitudes ya creadas **conservan su copia** de las preguntas; el cambio vale para las nuevas.

@@ -1,14 +1,136 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Generated from the legacy auditProcessDetails.ts / NewISOCalendar.tsx. Editable by ISO administrators. -->
 <odoo noupdate="1">
+    <!-- Clauses of the standard. Each audit process picks the ones that apply to it. -->
+    <record id="audit_clause_01" model="iso.audit.clause">
+        <field name="name">Cláusula 7.5 Información Documentada</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="audit_clause_02" model="iso.audit.clause">
+        <field name="name">7.5.1 Generalidades</field>
+        <field name="sequence">20</field>
+        <field name="parent_id" ref="audit_clause_01"/>
+    </record>
+    <record id="audit_clause_03" model="iso.audit.clause">
+        <field name="name">7.5.2 Creación y actualización</field>
+        <field name="sequence">30</field>
+        <field name="parent_id" ref="audit_clause_01"/>
+    </record>
+    <record id="audit_clause_04" model="iso.audit.clause">
+        <field name="name">7.5.3 Control de la información documentada (7.5.3.1 y 7.5.3.2)</field>
+        <field name="sequence">40</field>
+        <field name="parent_id" ref="audit_clause_01"/>
+    </record>
+    <record id="audit_clause_05" model="iso.audit.clause">
+        <field name="name">8.3 "Diseño y desarrollo de los productos y servicios".</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="audit_clause_06" model="iso.audit.clause">
+        <field name="name">8.5 Producción y provisión del servicio</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="audit_clause_07" model="iso.audit.clause">
+        <field name="name">Requisito 7.1.5</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="audit_clause_08" model="iso.audit.clause">
+        <field name="name">Requisito 8.6</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="audit_clause_09" model="iso.audit.clause">
+        <field name="name">Requisito 8.7</field>
+        <field name="sequence">90</field>
+    </record>
+    <record id="audit_clause_10" model="iso.audit.clause">
+        <field name="name">Requisito 9.1.3</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="audit_clause_11" model="iso.audit.clause">
+        <field name="name">Requisito 9.2</field>
+        <field name="sequence">110</field>
+    </record>
+    <record id="audit_clause_12" model="iso.audit.clause">
+        <field name="name">Requisito 9.1</field>
+        <field name="sequence">120</field>
+    </record>
+    <record id="audit_clause_13" model="iso.audit.clause">
+        <field name="name">Requisito 7.1.3</field>
+        <field name="sequence">130</field>
+    </record>
+    <record id="audit_clause_14" model="iso.audit.clause">
+        <field name="name">Requisito 7.1.4</field>
+        <field name="sequence">140</field>
+    </record>
+    <record id="audit_clause_15" model="iso.audit.clause">
+        <field name="name">Requisito 8.5.1</field>
+        <field name="sequence">150</field>
+    </record>
+    <record id="audit_clause_16" model="iso.audit.clause">
+        <field name="name">Cláusula 8.2 "Requisitos para los productos y servicios"</field>
+        <field name="sequence">160</field>
+    </record>
+    <record id="audit_clause_17" model="iso.audit.clause">
+        <field name="name">REQUERIMIENTO 4.1</field>
+        <field name="sequence">170</field>
+    </record>
+    <record id="audit_clause_18" model="iso.audit.clause">
+        <field name="name">REQUERIMIENTO 4.2</field>
+        <field name="sequence">180</field>
+    </record>
+    <record id="audit_clause_19" model="iso.audit.clause">
+        <field name="name">REQUERIMIENTO 6.1</field>
+        <field name="sequence">190</field>
+    </record>
+    <record id="audit_clause_20" model="iso.audit.clause">
+        <field name="name">Requisito 8.2.1</field>
+        <field name="sequence">200</field>
+    </record>
+    <record id="audit_clause_21" model="iso.audit.clause">
+        <field name="name">Requisito 8.5</field>
+        <field name="sequence">210</field>
+    </record>
+    <record id="audit_clause_22" model="iso.audit.clause">
+        <field name="name">Requisito 9.1.2</field>
+        <field name="sequence">220</field>
+    </record>
+    <record id="audit_clause_23" model="iso.audit.clause">
+        <field name="name">Requisito 10.2</field>
+        <field name="sequence">230</field>
+    </record>
+    <record id="audit_clause_24" model="iso.audit.clause">
+        <field name="name">Requisito 8.4: Control de los procesos, productos y servicios suministrados externamente</field>
+        <field name="sequence">240</field>
+    </record>
+    <record id="audit_clause_25" model="iso.audit.clause">
+        <field name="name">7.1.2 Personas (Provisión de personal)</field>
+        <field name="sequence">250</field>
+    </record>
+    <record id="audit_clause_26" model="iso.audit.clause">
+        <field name="name">7.2 Competencia (Educación, formación y experiencia)</field>
+        <field name="sequence">260</field>
+    </record>
+    <record id="audit_clause_27" model="iso.audit.clause">
+        <field name="name">7.3 Toma de conciencia (Políticas, objetivos y SGC)</field>
+        <field name="sequence">270</field>
+    </record>
+    <record id="audit_clause_28" model="iso.audit.clause">
+        <field name="name">Requisito 9.3.1: Generalidades</field>
+        <field name="sequence">280</field>
+    </record>
+    <record id="audit_clause_29" model="iso.audit.clause">
+        <field name="name">Requisito 9.3.2: Entradas de la Revisión por la Dirección</field>
+        <field name="sequence">290</field>
+    </record>
+    <record id="audit_clause_30" model="iso.audit.clause">
+        <field name="name">Requisito 9.3.3: Salidas de la Revisión por la Dirección (Outputs)</field>
+        <field name="sequence">300</field>
+    </record>
+
     <record id="audit_process_01" model="iso.audit.process">
         <field name="name">Información documentada</field>
         <field name="sequence">10</field>
         <field name="objective">Determinar si la gestión del proceso auditado es conforme a los requisitos establecidos, se han implementado y se mantiene eficazmente acorde a lo definido en SGC y a los requerimientos de la norma ISO 9001.</field>
-        <field name="clauses">Cláusula 7.5 Información Documentada
-  7.5.1 Generalidades
-  7.5.2 Creación y actualización
-  7.5.3 Control de la información documentada (7.5.3.1 y 7.5.3.2)</field>
+        <field name="clause_ids" eval="[(6, 0, [ref('audit_clause_01'), ref('audit_clause_02'), ref('audit_clause_03'), ref('audit_clause_04')])]"/>
     </record>
     <record id="audit_process_01_d1" model="iso.audit.process.deliverable">
         <field name="process_id" ref="audit_process_01"/>
@@ -42,7 +164,7 @@ Listado o identificación de documentos externos aplicables (normas legales, man
         <field name="name">Investigación y desarrollo</field>
         <field name="sequence">20</field>
         <field name="objective">Evaluar la conformidad del proceso de diseño y desarrollo de productos y servicios con los requisitos planificados, garantizando el control de las etapas clave según la norma ISO 9001.</field>
-        <field name="clauses">8.3 "Diseño y desarrollo de los productos y servicios".</field>
+        <field name="clause_ids" eval="[(6, 0, [ref('audit_clause_05')])]"/>
     </record>
     <record id="audit_process_02_d1" model="iso.audit.process.deliverable">
         <field name="process_id" ref="audit_process_02"/>
@@ -92,7 +214,7 @@ Manuales de Uso, Instructivos de Ensamble o Criterios de Aceptación: Documentac
         <field name="name">Producción</field>
         <field name="sequence">30</field>
         <field name="objective">Determinar si la gestión del proceso auditado es conforme a los requisitos establecidos, se han implementado y se mantiene eficazmente acorde a lo definido en SGC y a los requerimientos de la norma ISO 9001.</field>
-        <field name="clauses">8.5 Producción y provisión del servicio</field>
+        <field name="clause_ids" eval="[(6, 0, [ref('audit_clause_06')])]"/>
     </record>
     <record id="audit_process_03_d1" model="iso.audit.process.deliverable">
         <field name="process_id" ref="audit_process_03"/>
@@ -141,11 +263,7 @@ Procedimiento de Embalaje and Almacenamiento: Criterios claros de estiba (ej: "M
         <field name="name">Calidad (Control de recepción, Controles de proceso y liberación final de producto, circuito de reclamos de clientes y acciones correctivas)</field>
         <field name="sequence">40</field>
         <field name="objective">Determinar si la gestión del proceso auditado es conforme a los requisitos establecidos, se han implementado y se mantiene eficazmente acorde a lo definido en SGC y a los requerimientos de la norma ISO 9001.</field>
-        <field name="clauses">Requisito 7.1.5
-Requisito 8.6
-Requisito 8.7
-Requisito 9.1.3
-Requisito 9.2</field>
+        <field name="clause_ids" eval="[(6, 0, [ref('audit_clause_07'), ref('audit_clause_08'), ref('audit_clause_09'), ref('audit_clause_10'), ref('audit_clause_11')])]"/>
     </record>
     <record id="audit_process_04_d1" model="iso.audit.process.deliverable">
         <field name="process_id" ref="audit_process_04"/>
@@ -205,8 +323,7 @@ Verificación de la Eficacia: Registro (firmado meses después de cerrar la acci
         <field name="name">Procesos de medición</field>
         <field name="sequence">50</field>
         <field name="objective">Determinar si la gestión del proceso auditado es conforme a los requisitos establecidos, se han implementado y se mantiene eficazmente acorde a lo definido en SGC y a los requerimientos de la norma ISO 9001.</field>
-        <field name="clauses">Requisito 7.1.5
-Requisito 9.1</field>
+        <field name="clause_ids" eval="[(6, 0, [ref('audit_clause_07'), ref('audit_clause_12')])]"/>
     </record>
     <record id="audit_process_05_d1" model="iso.audit.process.deliverable">
         <field name="process_id" ref="audit_process_05"/>
@@ -248,10 +365,7 @@ Estudios de Capacidad del Proceso (Cp y Cpk): Análisis matemáticos que evalúe
         <field name="name">Mantenimiento</field>
         <field name="sequence">60</field>
         <field name="objective">Determinar si la gestión del proceso auditado es conforme a los requisitos establecidos, se han implementado y se mantiene eficazmente acorde a lo definido en SGC y a los requerimientos de la norma ISO 9001.</field>
-        <field name="clauses">Requisito 7.1.3
-Requisito 7.1.4
-Requisito 8.5.1
-Requisito 7.1.5</field>
+        <field name="clause_ids" eval="[(6, 0, [ref('audit_clause_13'), ref('audit_clause_14'), ref('audit_clause_15'), ref('audit_clause_07')])]"/>
     </record>
     <record id="audit_process_06_d1" model="iso.audit.process.deliverable">
         <field name="process_id" ref="audit_process_06"/>
@@ -295,7 +409,7 @@ Plan de Mantenimiento Edilicio: Pintura, reparación de techos (evitar goteras e
         <field name="name">Comercialización</field>
         <field name="sequence">70</field>
         <field name="objective">Determinar si la gestión del proceso auditado es conforme a los requisitos establecidos, se han implementado y se mantiene eficazmente acorde a lo definido en SGC y a los requerimientos de la norma ISO 9001.</field>
-        <field name="clauses">Cláusula 8.2 "Requisitos para los productos y servicios"</field>
+        <field name="clause_ids" eval="[(6, 0, [ref('audit_clause_16')])]"/>
     </record>
     <record id="audit_process_07_d1" model="iso.audit.process.deliverable">
         <field name="process_id" ref="audit_process_07"/>
@@ -335,9 +449,7 @@ Notificaciones de Cambio Internas: Correos electrónicos, alertas del sistema o 
         <field name="name">Análisis de contexto, partes interesadas y Gestión de riesgos</field>
         <field name="sequence">80</field>
         <field name="objective">Determinar si la gestión del proceso auditado es conforme a los requisitos establecidos, se han implementado y se mantiene eficazmente acorde a lo definido en SGC y a los requerimientos de la norma ISO 9001.</field>
-        <field name="clauses">REQUERIMIENTO 4.1
-REQUERIMIENTO 4.2
-REQUERIMIENTO 6.1</field>
+        <field name="clause_ids" eval="[(6, 0, [ref('audit_clause_17'), ref('audit_clause_18'), ref('audit_clause_19')])]"/>
     </record>
     <record id="audit_process_08_d1" model="iso.audit.process.deliverable">
         <field name="process_id" ref="audit_process_08"/>
@@ -370,10 +482,7 @@ Evaluación de la Eficacia de las Acciones: Registros que demuestren que los lí
         <field name="name">Posventa</field>
         <field name="sequence">90</field>
         <field name="objective">Determinar si la gestión del proceso auditado es conforme a los requisitos establecidos, se han implementado y se mantiene eficazmente acorde a lo definido en SGC y a los requerimientos de la norma ISO 9001.</field>
-        <field name="clauses">Requisito 8.2.1
-Requisito 8.5
-Requisito 9.1.2
-Requisito 10.2</field>
+        <field name="clause_ids" eval="[(6, 0, [ref('audit_clause_20'), ref('audit_clause_21'), ref('audit_clause_22'), ref('audit_clause_23')])]"/>
     </record>
     <record id="audit_process_09_d1" model="iso.audit.process.deliverable">
         <field name="process_id" ref="audit_process_09"/>
@@ -425,7 +534,7 @@ Resumen de Indicadores (KPIs) sugeridos para la Auditoría: Tiempo Promedio de R
         <field name="name">Compras</field>
         <field name="sequence">100</field>
         <field name="objective">Determinar si la gestión del proceso auditado es conforme a los requisitos establecidos, se han implementado y se mantiene eficazmente acorde a lo definido en SGC y a los requerimientos de la norma ISO 9001.</field>
-        <field name="clauses">Requisito 8.4: Control de los procesos, productos y servicios suministrados externamente</field>
+        <field name="clause_ids" eval="[(6, 0, [ref('audit_clause_24')])]"/>
     </record>
     <record id="audit_process_10_d1" model="iso.audit.process.deliverable">
         <field name="process_id" ref="audit_process_10"/>
@@ -459,9 +568,7 @@ Protocolo de Devoluciones o Producto No Conforme: Registro de qué haces cuando 
         <field name="name">Recursos Humanos</field>
         <field name="sequence">110</field>
         <field name="objective">Determinar si la gestión del proceso auditado es conforme a los requisitos establecidos, se han implementado y se mantiene eficazmente acorde a lo definido en SGC y a los requerimientos de la norma ISO 9001.</field>
-        <field name="clauses">7.1.2 Personas (Provisión de personal)
-7.2 Competencia (Educación, formación y experiencia)
-7.3 Toma de conciencia (Políticas, objetivos y SGC)</field>
+        <field name="clause_ids" eval="[(6, 0, [ref('audit_clause_25'), ref('audit_clause_26'), ref('audit_clause_27')])]"/>
     </record>
     <record id="audit_process_11_d1" model="iso.audit.process.deliverable">
         <field name="process_id" ref="audit_process_11"/>
@@ -487,9 +594,7 @@ Evaluaciones o encuestas de toma de conciencia realizadas al personal operativo/
         <field name="name">Revisión por la dirección</field>
         <field name="sequence">120</field>
         <field name="objective">Determinar si la gestión del proceso auditado es conforme a los requisitos establecidos, se han implementado y se mantiene eficazmente acorde a lo definido en SGC y a los requerimientos de la norma ISO 9001.</field>
-        <field name="clauses">Requisito 9.3.1: Generalidades
-Requisito 9.3.2: Entradas de la Revisión por la Dirección
-Requisito 9.3.3: Salidas de la Revisión por la Dirección (Outputs)</field>
+        <field name="clause_ids" eval="[(6, 0, [ref('audit_clause_28'), ref('audit_clause_29'), ref('audit_clause_30')])]"/>
     </record>
     <record id="audit_process_12_d1" model="iso.audit.process.deliverable">
         <field name="process_id" ref="audit_process_12"/>

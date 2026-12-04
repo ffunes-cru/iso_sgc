@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 12:47+0000\n"
-"PO-Revision-Date: 2026-12-04 12:47+0000\n"
+"POT-Creation-Date: 2026-12-04 13:14+0000\n"
+"PO-Revision-Date: 2026-12-04 13:14+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -139,6 +139,12 @@ msgstr ""
 #. module: iso_sgc
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_kanban
 msgid "<span class=\"text-muted small\">Pending on</span>"
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_audit_process.py:0
+msgid "A clause cannot be a part of itself."
 msgstr ""
 
 #. module: iso_sgc
@@ -275,6 +281,7 @@ msgstr ""
 
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_activity_template__active
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_clause__active
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process__active
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_catalog_mixin__active
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_area__active
@@ -499,6 +506,11 @@ msgid "Approvers can only be changed by the creator, in draft."
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_audit_clause__active
+msgid "Archive a clause to stop offering it to the processes."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,help:iso_sgc.field_iso_catalog_mixin__active
 #: model:ir.model.fields,help:iso_sgc.field_iso_finding_origin__active
 #: model:ir.model.fields,help:iso_sgc.field_iso_finding_process__active
@@ -574,6 +586,12 @@ msgid "Attachments"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.actions.act_window,name:iso_sgc.action_iso_audit_clause
+#: model:ir.ui.menu,name:iso_sgc.menu_iso_config_clauses
+msgid "Audit clauses"
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_task__line_ids
 msgid "Audit findings"
 msgstr ""
@@ -582,6 +600,11 @@ msgstr ""
 #: model:ir.actions.act_window,name:iso_sgc.action_iso_audit_process
 #: model:ir.ui.menu,name:iso_sgc.menu_iso_config_processes
 msgid "Audit processes"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_audit_clause__process_ids
+msgid "Audit processes that have to meet this clause."
 msgstr ""
 
 #. module: iso_sgc
@@ -742,9 +765,28 @@ msgid "Choose a user to fill every audit…"
 msgstr ""
 
 #. module: iso_sgc
-#: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process__clauses
-#: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_task__process_clauses
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_clause__name
+msgid "Clause"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_audit_clause__parent_id
+msgid "Clause this one is a part of (for sub-clauses)."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process__clause_ids
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_task__process_clause_ids
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_audit_process_form
 msgid "Clauses"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_audit_process__clause_ids
+#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_task__process_clause_ids
+msgid ""
+"Clauses of the standard that this process has to meet. They are edited once,"
+" in Configuration."
 msgstr ""
 
 #. module: iso_sgc
@@ -964,6 +1006,7 @@ msgstr ""
 
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_activity_template__create_uid
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_clause__create_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_line__create_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process__create_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process_deliverable__create_uid
@@ -992,6 +1035,7 @@ msgstr ""
 
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_activity_template__create_date
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_clause__create_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_line__create_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process__create_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process_deliverable__create_date
@@ -1080,6 +1124,7 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process__deliverable_ids
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_task__process_deliverable_ids
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_audit_process_form
 msgid "Deliverables"
 msgstr ""
 
@@ -1119,6 +1164,7 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_activity_template__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_attachment_mixin__display_name
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_clause__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_line__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process_deliverable__display_name
@@ -1456,6 +1502,7 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_activity_template__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_attachment_mixin__id
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_clause__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_line__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process_deliverable__id
@@ -1500,6 +1547,11 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model,name:iso_sgc.model_iso_attachment_mixin
 msgid "ISO attachments and links"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model,name:iso_sgc.model_iso_audit_clause
+msgid "ISO audit clause"
 msgstr ""
 
 #. module: iso_sgc
@@ -1793,6 +1845,7 @@ msgstr ""
 
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_activity_template__write_uid
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_clause__write_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_line__write_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process__write_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process_deliverable__write_uid
@@ -1821,6 +1874,7 @@ msgstr ""
 
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_activity_template__write_date
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_clause__write_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_line__write_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process__write_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process_deliverable__write_date
@@ -2044,6 +2098,11 @@ msgid "Name"
 msgstr ""
 
 #. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_audit_process_form
+msgid "Name of the process…"
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_task__activity_date_deadline
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_request__activity_date_deadline
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__activity_date_deadline
@@ -2134,6 +2193,11 @@ msgid "Number"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_audit_clause__name
+msgid "Number and title of the clause, as cited in the audit reports."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar__message_needaction_counter
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_task__message_needaction_counter
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_request__message_needaction_counter
@@ -2191,12 +2255,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_task__process_objective
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_request__objective
 msgid "Objective"
-msgstr ""
-
-#. module: iso_sgc
-#: model:ir.model.fields,help:iso_sgc.field_iso_audit_process__clauses
-#: model:ir.model.fields,help:iso_sgc.field_iso_calendar_task__process_clauses
-msgid "One clause per line; leading spaces are kept (sub-clauses)."
 msgstr ""
 
 #. module: iso_sgc
@@ -2414,6 +2472,11 @@ msgid "Order in the dropdown: lower numbers come first."
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_audit_clause__sequence
+msgid "Order in the lists: lower numbers come first."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__origin_id
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_search
 msgid "Origin"
@@ -2452,6 +2515,11 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__owner_id
 msgid "Owner"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_clause__parent_id
+msgid "Part of"
 msgstr ""
 
 #. module: iso_sgc
@@ -2571,6 +2639,11 @@ msgstr ""
 #: model:ir.model.fields,help:iso_sgc.field_iso_finding__process_id
 msgid ""
 "Process that generates the deviation. Required for corrective findings."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_clause__process_ids
+msgid "Processes"
 msgstr ""
 
 #. module: iso_sgc
@@ -2915,6 +2988,7 @@ msgstr ""
 
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_activity_template__sequence
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_clause__sequence
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process__sequence
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process_deliverable__sequence
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_catalog_mixin__sequence
@@ -3257,6 +3331,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_finding_action.py:0
 msgid "This action was already reported."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.constraint,message:iso_sgc.constraint_iso_audit_clause_name_unique
+msgid "This clause already exists."
 msgstr ""
 
 #. module: iso_sgc

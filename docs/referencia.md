@@ -6,6 +6,7 @@
 
 ```mermaid
 erDiagram
+    iso_audit_clause ||--o{ iso_audit_clause : "parent_id"
     iso_finding ||--o{ iso_audit_line : "finding_id"
     iso_finding_process ||--o{ iso_audit_line : "process_id"
     iso_calendar_task ||--o{ iso_audit_line : "task_id"
@@ -39,6 +40,17 @@ ISO routine activity template.
 | `name` | char | Name | obligatorio |
 | `sequence` | integer | Sequence |  |
 
+### `iso.audit.clause`
+ISO audit clause.
+
+| Campo | Tipo | Etiqueta | Notas |
+|---|---|---|---|
+| `active` | boolean | Active |  |
+| `name` | char | Clause | obligatorio |
+| `parent_id` | many2one → `iso.audit.clause` | Part of |  |
+| `process_ids` | many2many → `iso.audit.process` | Processes |  |
+| `sequence` | integer | Sequence |  |
+
 ### `iso.audit.line`
 ISO audit finding line.
 
@@ -59,7 +71,7 @@ ISO audit process.
 | Campo | Tipo | Etiqueta | Notas |
 |---|---|---|---|
 | `active` | boolean | Active |  |
-| `clauses` | text | Clauses |  |
+| `clause_ids` | many2many → `iso.audit.clause` | Clauses |  |
 | `deliverable_ids` | one2many → `iso.audit.process.deliverable` | Deliverables |  |
 | `name` | char | Name | obligatorio |
 | `objective` | text | Objective |  |
@@ -111,7 +123,7 @@ ISO calendar task.
 | `label` | char | Instance |  |
 | `line_ids` | one2many → `iso.audit.line` | Audit findings |  |
 | `name` | char | Name | obligatorio |
-| `process_clauses` | text | Clauses | calculado; related `audit_process_id.clauses` |
+| `process_clause_ids` | many2many → `iso.audit.clause` | Clauses | calculado; related `audit_process_id.clause_ids` |
 | `process_deliverable_ids` | one2many → `iso.audit.process.deliverable` | Deliverables | calculado; related `audit_process_id.deliverable_ids` |
 | `process_objective` | text | Objective | calculado; related `audit_process_id.objective` |
 | `scope` | text | Scope |  |
@@ -420,6 +432,8 @@ L = leer, E = escribir, C = crear, B = borrar. Sin fila: el grupo no accede al m
 | `iso.special.release.action.wizard` | ISO SGC / User | x | x | x | x |
 | `iso.calendar.wizard` | ISO SGC / Administrator | x | x | x | x |
 | `iso.change.line.action.wizard` | ISO SGC / User | x | x | x | x |
+| `iso.audit.clause` | ISO SGC / User | x |  |  |  |
+| `iso.audit.clause` | ISO SGC / Administrator | x | x | x | x |
 | `iso.audit.line` | ISO SGC / User | x | x | x | x |
 | `iso.audit.line` | ISO SGC / Administrator | x | x | x | x |
 | `iso.audit.process` | ISO SGC / User | x |  |  |  |
