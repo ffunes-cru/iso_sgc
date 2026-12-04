@@ -6,7 +6,7 @@
     "version": "19.0.1.11.0",
     "category": "Quality",
     "author": "Franco Funes",
-    "license": "Other proprietary",
+    "license": "AGPL-3",
     "depends": ["base", "mail"],
     "data": [
         "security/iso_security.xml",
