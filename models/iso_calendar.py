@@ -37,6 +37,82 @@ class IsoCalendar(models.Model):
             c.done_count = len(c.task_ids.filtered(lambda t: t.state == "done"))
             c.overdue_count = len(c.task_ids.filtered(lambda t: t.state != "done" and t.date_deadline < today))
 
+    # ---------------------------------------------------------------- progress report
+    def _check_progress_access(self):
+        """The progress report covers every task, so only administrators may print or send it."""
+        if not self.env.user.has_group("iso_sgc.group_iso_admin"):
+            raise AccessError(self.env._("Only administrators can print or send the progress of a planning."))
+
+    def _progress_data(self):
+        """Figures of the progress report (`report/iso_calendar_progress.xml`).
+
+        Totals by status, the audits as a grid (one row per process, one cell per quarter) and the routine tasks.
+        """
+        self.ensure_one()
+        self._check_progress_access()
+        today = fields.Date.context_today(self)
+        tasks = self.task_ids
+        labels = dict(tasks._fields["state"]._description_selection(self.env))
+        overdue_label = self.env._("Overdue")
+
+        def status(task):
+            return overdue_label if task.is_overdue else labels[task.state]
+
+        audits = tasks.filtered("is_audit")
+        quarters = [q for q, _month, _day in calendar_rules.AUDIT_QUARTERS]
+        audit_rows = []
+        for process in audits.audit_process_id.sorted("sequence"):
+            cells = []
+            for quarter in quarters:
+                task = audits.filtered(lambda t: t.audit_process_id == process and t.label == quarter)[:1]
+                cells.append(
+                    {"status": status(task), "user": task.user_id.name, "date": task.date_completed or task.date_deadline}
+                    if task else None,
+                )
+            audit_rows.append({"process": process.name, "cells": cells})
+        lines = audits.line_ids
+        done = len(tasks.filtered(lambda t: t.state == "done"))
+        return {
+            "today": today,
+            "total": len(tasks),
+            "done": done,
+            "in_progress": len(tasks.filtered(lambda t: t.state == "in_progress")),
+            "not_started": len(tasks.filtered(lambda t: t.state == "not_started")),
+            "overdue": len(tasks.filtered("is_overdue")),
+            "percent": round(100 * done / len(tasks)) if tasks else 0,
+            "quarters": quarters,
+            "audit_rows": audit_rows,
+            "opportunities": len(lines.filtered(lambda ln: ln.kind == "opportunity")),
+            "minor": len(lines.filtered(lambda ln: ln.kind == "minor")),
+            "major": len(lines.filtered(lambda ln: ln.kind == "major")),
+            "findings": len(lines.filtered("finding_id")),
+            "routine": (tasks - audits).sorted(lambda t: (t.date_deadline, t.id)),
+            "status": {t.id: status(t) for t in tasks},
+        }
+
+    def action_print_progress(self):
+        """Print the progress report of the planning (administrators)."""
+        self._check_progress_access()
+        return self.env.ref("iso_sgc.action_report_iso_calendar_progress").report_action(self)
+
+    def action_send_progress(self):
+        """Open the mail composer with the progress report attached, to choose who receives it (administrators)."""
+        self.ensure_one()
+        self._check_progress_access()
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Send the progress"),
+            "res_model": "mail.compose.message",
+            "view_mode": "form",
+            "target": "new",
+            "context": {
+                "default_model": "iso.calendar",
+                "default_res_ids": self.ids,
+                "default_template_id": self.env.ref("iso_sgc.mail_template_calendar_progress").id,
+                "default_composition_mode": "comment",
+            },
+        }
+
     def action_view_task_calendar(self):
         """Open the tasks of this planning on the calendar (also as a list)."""
         self.ensure_one()

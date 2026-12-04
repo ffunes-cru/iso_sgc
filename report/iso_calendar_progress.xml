@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Progress of an annual planning: totals, the audits grid (process x quarter) and the routine activities.
+         Administrators only: a non-administrator does not see every audit, so their copy would be partial. -->
+    <record id="action_report_iso_calendar_progress" model="ir.actions.report">
+        <field name="name">Planning progress</field>
+        <field name="model">iso.calendar</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">iso_sgc.report_iso_calendar_progress</field>
+        <field name="report_file">iso_sgc.report_iso_calendar_progress</field>
+        <field name="print_report_name">'Progress - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_iso_calendar"/>
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(4, ref('iso_sgc.group_iso_admin'))]"/>
+    </record>
+
+    <template id="report_iso_calendar_progress">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="data" t-value="doc._progress_data()"/>
+                    <div class="page o_iso_report">
+                        <h2>Planning progress: <span t-field="doc.name"/></h2>
+                        <p class="text-muted">
+                            Year <span t-out="doc.year"/> · as of <span t-out="data['today']" t-options="{'widget': 'date'}"/>
+                        </p>
+
+                        <table class="table table-sm table-bordered text-center">
+                            <thead>
+                                <tr>
+                                    <th>Tasks</th>
+                                    <th>Finished</th>
+                                    <th>In progress</th>
+                                    <th>Not started</th>
+                                    <th>Overdue</th>
+                                    <th>Progress</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span t-out="data['total']"/></td>
+                                    <td><span t-out="data['done']"/></td>
+                                    <td><span t-out="data['in_progress']"/></td>
+                                    <td><span t-out="data['not_started']"/></td>
+                                    <td><span t-out="data['overdue']"/></td>
+                                    <td><strong><span t-out="data['percent']"/> %</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <t t-if="data['audit_rows']">
+                            <h4>Internal audits</h4>
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Process</th>
+                                        <th t-foreach="data['quarters']" t-as="quarter" class="text-center"><span t-out="quarter"/></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="data['audit_rows']" t-as="row">
+                                        <td><span t-out="row['process']"/></td>
+                                        <td t-foreach="row['cells']" t-as="cell" class="text-center">
+                                            <t t-if="cell">
+                                                <span t-out="cell['status']"/>
+                                                <div class="small text-muted">
+                                                    <span t-out="cell['user']"/> · <span t-out="cell['date']" t-options="{'widget': 'date'}"/>
+                                                </div>
+                                            </t>
+                                            <t t-else="">—</t>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p>
+                                Raised from the audits:
+                                <span t-out="data['opportunities']"/> improvement opportunities,
+                                <span t-out="data['minor']"/> minor nonconformities and
+                                <span t-out="data['major']"/> major nonconformities;
+                                <span t-out="data['findings']"/> of them already have a finding.
+                            </p>
+                        </t>
+
+                        <t t-if="data['routine']">
+                            <h4>Routine activities</h4>
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Task</th>
+                                        <th>Responsible</th>
+                                        <th>Deadline</th>
+                                        <th>Status</th>
+                                        <th>Done on</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="data['routine']" t-as="task">
+                                        <td><span t-field="task.name"/></td>
+                                        <td><span t-field="task.user_id"/></td>
+                                        <td><span t-field="task.date_deadline"/></td>
+                                        <td><span t-out="data['status'][task.id]"/></td>
+                                        <td><span t-field="task.date_completed"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="mail_template_calendar_progress" model="mail.template">
+        <field name="name">ISO: planning progress (with the report attached)</field>
+        <field name="model_id" ref="model_iso_calendar"/>
+        <field name="subject">Progress of {{ object.name }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="report_template_ids" eval="[(4, ref('action_report_iso_calendar_progress'))]"/>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div>
+    <p>Hello,</p>
+    <p>Attached is the progress report of <strong t-out="object.name"/>: <t t-out="object.done_count"/> of <t t-out="object.task_count"/> tasks are finished and <t t-out="object.overdue_count"/> are overdue.</p>
+</div>
+        </field>
+    </record>
+</odoo>

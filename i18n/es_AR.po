@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 13:34+0000\n"
+"POT-Creation-Date: 2026-12-04 13:48+0000\n"
 "PO-Revision-Date: 2026-10-22 18:33+0000\n"
 "Last-Translator: ISO SGC\n"
 "Language-Team: Spanish (Argentina)\n"
@@ -63,6 +63,11 @@ msgstr "%s de %s acciones no fueron eficaces. El dueño tiene que decidir cómo 
 #: code:addons/iso_sgc/models/iso_calendar_wizard.py:0
 msgid "%s, you were assigned %s tasks in %s:"
 msgstr "%s, se le asignaron %s tareas en %s:"
+
+#. module: iso_sgc
+#: model:ir.actions.report,print_report_name:iso_sgc.action_report_iso_calendar_progress
+msgid "'Progress - %s' % object.name"
+msgstr "'Avance - %s' % object.name"
 
 #. module: iso_sgc
 #: model:mail.template,body_html:iso_sgc.mail_template_finding_analysis_assigned
@@ -160,6 +165,21 @@ msgstr ""
 "    <p><em t-out=\"object.name\"/></p>\n"
 "    <p>Fecha límite: <t t-out=\"format_date(object.date_deadline)\"/></p>\n"
 "    <p><a t-att-href=\"object._notify_get_action_link('view')\">Abrir la acción</a></p>\n"
+"</div>\n"
+"        "
+
+#. module: iso_sgc
+#: model:mail.template,body_html:iso_sgc.mail_template_calendar_progress
+msgid ""
+"<div>\n"
+"    <p>Hello,</p>\n"
+"    <p>Attached is the progress report of <strong t-out=\"object.name\"/>: <t t-out=\"object.done_count\"/> of <t t-out=\"object.task_count\"/> tasks are finished and <t t-out=\"object.overdue_count\"/> are overdue.</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <p>Hola:</p>\n"
+"    <p>Va adjunto el informe de avance de <strong t-out=\"object.name\"/>: <t t-out=\"object.done_count\"/> de <t t-out=\"object.task_count\"/> tareas están finalizadas y <t t-out=\"object.overdue_count\"/> están vencidas.</p>\n"
 "</div>\n"
 "        "
 
@@ -1125,6 +1145,7 @@ msgstr "Fecha"
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_review__date_deadline
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__date_deadline
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_action_wizard__date_deadline
+#: model_terms:ir.ui.view,arch_db:iso_sgc.report_iso_calendar_progress
 msgid "Deadline"
 msgstr "Fecha límite"
 
@@ -1247,6 +1268,11 @@ msgstr "Finalizado"
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar__done_count
 msgid "Done Count"
 msgstr "Finalizadas"
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.report_iso_calendar_progress
+msgid "Done on"
+msgstr "Hecha el"
 
 #. module: iso_sgc
 #: model:ir.model.fields.selection,name:iso_sgc.selection__iso_change_request__state__draft
@@ -1447,6 +1473,7 @@ msgstr "Finalizar"
 
 #. module: iso_sgc
 #: model:ir.model.fields.selection,name:iso_sgc.selection__iso_finding_action__state__finished
+#: model_terms:ir.ui.view,arch_db:iso_sgc.report_iso_calendar_progress
 msgid "Finished"
 msgstr "Finalizada"
 
@@ -1707,6 +1734,11 @@ msgid "ISO: finding recorded (to the owner)"
 msgstr "ISO: hallazgo registrado (al dueño)"
 
 #. module: iso_sgc
+#: model:mail.template,name:iso_sgc.mail_template_calendar_progress
+msgid "ISO: planning progress (with the report attached)"
+msgstr "ISO: avance de la planificación (con el informe adjunto)"
+
+#. module: iso_sgc
 #: model:mail.template,name:iso_sgc.mail_template_change_review_assigned
 msgid "ISO: sector review assigned (to the reviewer of the area)"
 msgstr "ISO: revisión sectorial asignada (al revisor del área)"
@@ -1784,6 +1816,7 @@ msgstr "Oportunidad de mejora"
 
 #. module: iso_sgc
 #: model:ir.model.fields.selection,name:iso_sgc.selection__iso_calendar_task__state__in_progress
+#: model_terms:ir.ui.view,arch_db:iso_sgc.report_iso_calendar_progress
 msgid "In progress"
 msgstr "En proceso"
 
@@ -1810,6 +1843,7 @@ msgstr "Informe de auditoría interna compartido: %s."
 
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard__audit_line_ids
+#: model_terms:ir.ui.view,arch_db:iso_sgc.report_iso_calendar_progress
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_task_search
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_wizard_form
 msgid "Internal audits"
@@ -2185,6 +2219,7 @@ msgstr "No finalizadas"
 
 #. module: iso_sgc
 #: model:ir.model.fields.selection,name:iso_sgc.selection__iso_calendar_task__state__not_started
+#: model_terms:ir.ui.view,arch_db:iso_sgc.report_iso_calendar_progress
 msgid "Not started"
 msgstr "No iniciada"
 
@@ -2341,6 +2376,12 @@ msgstr "Solo los administradores pueden cambiar la planificación de una tarea."
 #: code:addons/iso_sgc/models/iso_calendar_wizard.py:0
 msgid "Only administrators can create the annual planning."
 msgstr "Solo los administradores pueden crear la planificación anual."
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_calendar.py:0
+msgid "Only administrators can print or send the progress of a planning."
+msgstr "Solo los administradores pueden imprimir o enviar el avance de una planificación."
 
 #. module: iso_sgc
 #. odoo-python
@@ -2526,6 +2567,9 @@ msgid "Other"
 msgstr "Otros"
 
 #. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_calendar.py:0
+#: model_terms:ir.ui.view,arch_db:iso_sgc.report_iso_calendar_progress
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_task_search
 msgid "Overdue"
 msgstr "Vencidas"
@@ -2612,6 +2656,16 @@ msgid "Planning"
 msgstr "Planificación"
 
 #. module: iso_sgc
+#: model:ir.actions.report,name:iso_sgc.action_report_iso_calendar_progress
+msgid "Planning progress"
+msgstr "Avance de la planificación"
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.report_iso_calendar_progress
+msgid "Planning progress:"
+msgstr "Avance de la planificación:"
+
+#. module: iso_sgc
 #: model:ir.model,name:iso_sgc.model_iso_calendar_wizard_audit
 msgid "Planning wizard: audits of a process"
 msgstr "Asistente de planificación: auditorías de un proceso"
@@ -2649,9 +2703,15 @@ msgid "Previous cause analysis: %s"
 msgstr "Análisis de causa anterior: %s"
 
 #. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_form
+msgid "Print progress"
+msgstr "Imprimir avance"
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process_deliverable__process_id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard_audit__process_id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__process_id
+#: model_terms:ir.ui.view,arch_db:iso_sgc.report_iso_calendar_progress
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_search
 msgid "Process"
 msgstr "Proceso"
@@ -2675,6 +2735,16 @@ msgstr "Procesos"
 #: model:ir.model.fields.selection,name:iso_sgc.selection__iso_change_request__mission__productivity
 msgid "Productivity"
 msgstr "Productividad"
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.report_iso_calendar_progress
+msgid "Progress"
+msgstr "Avance"
+
+#. module: iso_sgc
+#: model:mail.template,subject:iso_sgc.mail_template_calendar_progress
+msgid "Progress of {{ object.name }}"
+msgstr "Avance de {{ object.name }}"
 
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_request__description
@@ -2738,6 +2808,11 @@ msgstr "RECHAZADA"
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_task_form
 msgid "Raise finding"
 msgstr "Generar hallazgo"
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.report_iso_calendar_progress
+msgid "Raised from the audits:"
+msgstr "Surgido de las auditorías:"
 
 #. module: iso_sgc
 #. odoo-python
@@ -2846,6 +2921,7 @@ msgstr "Restablecer (admin)"
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_line_action_wizard__user_id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__user_id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_action_wizard__user_id
+#: model_terms:ir.ui.view,arch_db:iso_sgc.report_iso_calendar_progress
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_task_search
 msgid "Responsible"
 msgstr "Responsable"
@@ -2900,6 +2976,7 @@ msgstr "Ronda del hallazgo en la que se planificó la acción. Las acciones de r
 #: model:ir.actions.act_window,name:iso_sgc.action_iso_activity_template
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard__activity_line_ids
 #: model:ir.ui.menu,name:iso_sgc.menu_iso_config_activities
+#: model_terms:ir.ui.view,arch_db:iso_sgc.report_iso_calendar_progress
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_wizard_form
 msgid "Routine activities"
 msgstr "Actividades rutinarias"
@@ -2993,6 +3070,17 @@ msgstr "Semestral"
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_special_release_form
 msgid "Send for approval"
 msgstr "Enviar a aprobación"
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_form
+msgid "Send progress by mail"
+msgstr "Enviar avance por mail"
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_calendar.py:0
+msgid "Send the progress"
+msgstr "Enviar el avance"
 
 #. module: iso_sgc
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_change_request_form
@@ -3124,6 +3212,7 @@ msgid "State"
 msgstr "Estado"
 
 #. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.report_iso_calendar_progress
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_task_search
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_change_request_search
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_search
@@ -3201,6 +3290,7 @@ msgstr "Fecha T4"
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_line__task_id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_share_wizard__task_id
+#: model_terms:ir.ui.view,arch_db:iso_sgc.report_iso_calendar_progress
 msgid "Task"
 msgstr "Tarea"
 
@@ -3217,6 +3307,7 @@ msgstr "Tarea reasignada a %s. Fecha límite: %s."
 
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar__task_ids
+#: model_terms:ir.ui.view,arch_db:iso_sgc.report_iso_calendar_progress
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_form
 msgid "Tasks"
 msgstr "Tareas"
@@ -3585,6 +3676,7 @@ msgstr "Escriba una descripción antes de vincular el hallazgo."
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar__year
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard__year
+#: model_terms:ir.ui.view,arch_db:iso_sgc.report_iso_calendar_progress
 msgid "Year"
 msgstr "Año"
 
@@ -3646,7 +3738,32 @@ msgid "e.g. New welding jig on the Fertec line"
 msgstr "Ej.: Nueva plantilla de soldado en la línea Fertec"
 
 #. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.report_iso_calendar_progress
+msgid "improvement opportunities,"
+msgstr "oportunidades de mejora,"
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.report_iso_calendar_progress
+msgid "major nonconformities;"
+msgstr "no conformidades mayores;"
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.report_iso_calendar_progress
+msgid "minor nonconformities and"
+msgstr "no conformidades menores y"
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.report_iso_calendar_progress
+msgid "of them already have a finding."
+msgstr "de ellas ya tienen un hallazgo."
+
+#. module: iso_sgc
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_abstract_attachments.py:0
 msgid "res_model"
 msgstr "res_model"
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.report_iso_calendar_progress
+msgid "· as of"
+msgstr "· al"
