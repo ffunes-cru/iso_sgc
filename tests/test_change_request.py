@@ -193,11 +193,27 @@ class TestChangeRequest(TransactionCase):
             rv.with_user(self.qua).action_approve()  # actions not created
         self.assertEqual(rv.action_missing_count, len(rv.line_ids))
 
-    def test_na_and_no_answers_are_enough(self):
+    def test_no_answers_are_enough(self):
         cr = self._sent()
         rv = self._rev(cr, "calidad")
-        for i, ln in enumerate(rv.line_ids):
-            ln.with_user(self.qua).applies = "no" if i % 2 else "na"
+        for ln in rv.line_ids:
+            ln.with_user(self.qua).applies = "no"
+        rv.with_user(self.qua).action_approve()
+        self.assertEqual(rv.state, "approved")
+
+    def test_applies_is_yes_or_no_and_starts_unanswered(self):
+        cr = self._sent()
+        rv = self._rev(cr, "calidad")
+        self.assertEqual(set(rv.line_ids.mapped("applies")), {False}, "no default: the reviewer has to choose")
+        self.assertEqual(dict(rv.line_ids._fields["applies"].selection), {"yes": "Yes", "no": "No"})
+        with self.assertRaises(ValueError):
+            rv.line_ids[0].with_user(self.qua).applies = "na"
+        # One unanswered row is enough to block the approval.
+        for ln in rv.line_ids[1:]:
+            ln.with_user(self.qua).applies = "no"
+        with self.assertRaises(ValidationError):
+            rv.with_user(self.qua).action_approve()
+        rv.line_ids[0].with_user(self.qua).applies = "no"
         rv.with_user(self.qua).action_approve()
         self.assertEqual(rv.state, "approved")
 

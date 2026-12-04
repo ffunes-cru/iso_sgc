@@ -503,8 +503,15 @@ class IsoChangeReviewLine(models.Model):
     review_id = fields.Many2one("iso.change.review", required=True, ondelete="cascade", index=True)
     sequence = fields.Integer(default=10)
     name = fields.Char("Question", required=True)
-    applies = fields.Selection([("yes", "Yes"), ("no", "No"), ("na", "N/A")], string="Applies")
-    requires_action = fields.Selection([("yes", "Yes"), ("no", "No")], string="Requires action")
+    # Two-way answers without a default: an unanswered row stays empty, so a review cannot be approved unread.
+    applies = fields.Selection(
+        [("yes", "Yes"), ("no", "No")], string="Applies",
+        help="Does this question apply to the change? It starts unanswered: the reviewer has to choose.",
+    )
+    requires_action = fields.Selection(
+        [("yes", "Yes"), ("no", "No")], string="Requires action",
+        help="For a question that applies: does it need an action? If so, create it from the row before approving.",
+    )
     finding_id = fields.Many2one("iso.finding", "Action", readonly=True, copy=False)
     can_link = fields.Boolean(compute="_compute_can_link")
 

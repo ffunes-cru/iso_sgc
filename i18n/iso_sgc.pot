@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 12:33+0000\n"
-"PO-Revision-Date: 2026-12-04 12:33+0000\n"
+"POT-Creation-Date: 2026-12-04 12:39+0000\n"
+"PO-Revision-Date: 2026-12-04 12:39+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -1134,6 +1134,13 @@ msgid "Does this area have to review the change?"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_review_line__applies
+msgid ""
+"Does this question apply to the change? It starts unanswered: the reviewer "
+"has to choose."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields.selection,name:iso_sgc.selection__iso_calendar_task__state__done
 msgid "Done"
 msgstr ""
@@ -1381,6 +1388,13 @@ msgstr ""
 #: model:ir.model.fields,help:iso_sgc.field_iso_finding_action__activity_type_icon
 #: model:ir.model.fields,help:iso_sgc.field_iso_special_release__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_change_review_line__requires_action
+msgid ""
+"For a question that applies: does it need an action? If so, create it from "
+"the row before approving."
 msgstr ""
 
 #. module: iso_sgc
@@ -1992,11 +2006,6 @@ msgstr ""
 #. module: iso_sgc
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_change_request_search
 msgid "My requests"
-msgstr ""
-
-#. module: iso_sgc
-#: model:ir.model.fields.selection,name:iso_sgc.selection__iso_change_review_line__applies__na
-msgid "N/A"
 msgstr ""
 
 #. module: iso_sgc

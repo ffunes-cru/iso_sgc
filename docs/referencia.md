@@ -199,7 +199,7 @@ ISO change request questionnaire line.
 
 | Campo | Tipo | Etiqueta | Notas |
 |---|---|---|---|
-| `applies` | selection | Applies | valores: `yes`, `no`, `na` |
+| `applies` | selection | Applies | valores: `yes`, `no` |
 | `can_link` | boolean | Can Link | calculado |
 | `finding_id` | many2one → `iso.finding` | Action |  |
 | `name` | char | Question | obligatorio |
