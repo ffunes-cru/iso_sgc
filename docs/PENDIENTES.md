@@ -1,7 +1,11 @@
-# Pendientes validados con el cliente (módulo `iso_sgc`)
+# Pedidos validados con el cliente (módulo `iso_sgc`)
 
-Puntos que el módulo debe cumplir, validados en la revisión de noviembre de 2026. Hay submódulos que todavía faltan revisar.
-Cada punto dice si **ya está**, está **parcial** o **falta**, y trae su plan. Los issues de GitHub llevan el detalle.
+> **Registro histórico.** Cuenta qué se pidió en la revisión de noviembre de 2026 y cómo se resolvió cada punto.
+> Lo que está pendiente hoy no se anota acá: se sigue en los
+> [issues del repositorio](https://github.com/ffunes-cru/iso_sgc/issues).
+
+Los siete puntos quedaron resueltos. Debajo de la tabla está, para cada uno, el pedido original y el plan con el
+que se encaró; el detalle de lo que se hizo está en el issue.
 
 Lo que ya existe (ver `docs/flujos.md` del módulo): hallazgo con análisis de causa, acciones, verificación de eficacia,
 multiempresa por `company_id`, actividades (to-dos) para responsables, liberación especial con 4 áreas + Posventa.
@@ -13,10 +17,10 @@ multiempresa por `company_id`, actividades (to-dos) para responsables, liberaci�
 | 1 | Origen, tipo y proceso como desplegables (modelos); multiempresa | **Hecho** (#1): `origin_id`, `type_id` y `process_id` son desplegables | #1 |
 | 2 | Mails: confirmar carga exitosa y avisar al asignado | **Hecho** (#2); falta configurar el mail saliente del servidor | #2 |
 | 3 | Adjuntos, Google Sheet, diagramas, hojas de cálculo de Odoo | **Hecho** (#3): adjuntos y enlaces; hojas de cálculo de Odoo postergadas | #3 |
-| 4 | Análisis de causa: el responsable lo define y asigna quién hace las acciones; el dueño solo asigna | Parcial: el dueño hoy también puede guardar el análisis | ver issue |
+| 4 | Análisis de causa: el responsable lo define y asigna quién hace las acciones; el dueño solo asigna | **Hecho** (#4): solo el responsable del análisis lo escribe y lo guarda | #4 |
 | 5 | Eficacia: avisar al dueño; si no es eficaz, reiniciar; si hay mezcla, decidir si abrir hallazgo nuevo | **Hecho** (#5): reinicio sin límite y decisión del dueño en el caso mixto | #5 |
-| 6 | Acción de mejora: el responsable confirma o rechaza la ejecución | A definir | ver issue |
-| 7 | Liberación especial: desde la agenda, llevar a la liberación; un rechazo termina el flujo y cancela las acciones | Parcial | ver issue |
+| 6 | Acción de mejora: el responsable confirma o rechaza la ejecución | **Hecho** (#6): el flujo de acciones ya lo cubría; un rechazo cierra la mejora como *rechazada* | #6 |
+| 7 | Liberación especial: desde la agenda, llevar a la liberación; un rechazo termina el flujo y cancela las acciones | **Hecho** (#7): se llega desde la agenda y el rechazo cancela las acciones pendientes | #7 |
 
 ## 1. Desplegables de origen, tipo y proceso (y multiempresa)
 

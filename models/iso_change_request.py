@@ -506,7 +506,7 @@ class IsoChangeReview(models.Model):
         return res
 
     def _check_edit_rights(self, keys):
-        """Who may change which field of a review (see docs/BEHAVIOR.md, "Change requests")."""
+        """Who may change which field of a review (see docs/flujos.md, "Solicitud de cambio")."""
         if self._is_iso_admin():
             if "user_id" in keys:
                 # Admin escape hatch (not in the legacy app): reassign the reviewer of an open review.

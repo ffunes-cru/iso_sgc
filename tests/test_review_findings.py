@@ -1,4 +1,4 @@
-"""Regression tests for problems found in the code review (see docs/REVIEW.md)."""
+"""Regression tests for problems found in the code review of October 2026."""
 
 from datetime import timedelta
 
