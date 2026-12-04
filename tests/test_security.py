@@ -1,6 +1,8 @@
 from odoo.exceptions import AccessError
 from odoo.tests import TransactionCase, tagged
 
+from .common import finding_options
+
 
 @tagged("post_install", "-at_install", "iso_sgc")
 class TestSecurityInSharedInstance(TransactionCase):
@@ -32,8 +34,7 @@ class TestSecurityInSharedInstance(TransactionCase):
     def _finding(self, company):
         return self.env["iso.finding"].create(
             {
-                "company_id": company.id, "origin": "x", "type": "t", "process": "p",
-                "description": "d", "owner_id": self.user_both.id,
+                "company_id": company.id, **finding_options(self.env), "description": "d", "owner_id": self.user_both.id,
             },
         )
 

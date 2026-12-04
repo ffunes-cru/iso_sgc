@@ -7,6 +7,7 @@
 ```mermaid
 erDiagram
     iso_finding ||--o{ iso_audit_line : "finding_id"
+    iso_finding_process ||--o{ iso_audit_line : "process_id"
     iso_calendar_task ||--o{ iso_audit_line : "task_id"
     iso_audit_process ||--o{ iso_audit_process_deliverable : "process_id"
     iso_audit_process ||--o{ iso_calendar_task : "audit_process_id"
@@ -17,7 +18,10 @@ erDiagram
     iso_finding ||--o{ iso_change_review_line : "finding_id"
     iso_change_review ||--o{ iso_change_review_line : "review_id"
     iso_change_request ||--o{ iso_finding : "change_request_id"
+    iso_finding_origin ||--o{ iso_finding : "origin_id"
+    iso_finding_process ||--o{ iso_finding : "process_id"
     iso_special_release ||--o{ iso_finding : "special_release_id"
+    iso_finding_type ||--o{ iso_finding : "type_id"
     iso_finding ||--o{ iso_finding_action : "finding_id"
     iso_special_release ||--o{ iso_special_release_approval : "release_id"
 ```
@@ -43,7 +47,7 @@ ISO audit finding line.
 | `date_deadline` | date | Deadline |  |
 | `finding_id` | many2one → `iso.finding` | Finding |  |
 | `kind` | selection | Kind | obligatorio; valores: `opportunity`, `minor`, `major` |
-| `process` | char | Originating process |  |
+| `process_id` | many2one → `iso.finding.process` | Originating process |  |
 | `task_id` | many2one → `iso.calendar.task` | Task | obligatorio |
 | `text` | text | Text | obligatorio |
 | `user_id` | many2one → `res.users` | Responsible |  |
@@ -222,14 +226,14 @@ ISO finding.
 | `is_verified` | boolean | Is Verified |  |
 | `name` | char | Number |  |
 | `next_step` | char | What's next | calculado |
-| `origin` | char | Origin | obligatorio |
+| `origin_id` | many2one → `iso.finding.origin` | Origin | obligatorio |
 | `owner_id` | many2one → `res.users` | Owner | obligatorio |
 | `pending_user_ids` | many2many → `res.users` | Pending on | calculado y guardado |
-| `process` | char | Process |  |
+| `process_id` | many2one → `iso.finding.process` | Process |  |
 | `sheet_url` | char | Google Sheet |  |
 | `special_release_id` | many2one → `iso.special.release` | Special release |  |
 | `state` | selection | State | obligatorio; valores: `pending_analysis`, `pending_action`, `pending_verification`, `completed`, `cancelled`, `rejected` |
-| `type` | char | Type |  |
+| `type_id` | many2one → `iso.finding.type` | Type |  |
 | `verification_date` | datetime | Verification Date |  |
 
 ### `iso.finding.action`
@@ -252,6 +256,39 @@ ISO finding action.
 | `verification_comment` | text | Verification Comment |  |
 | `verification_date` | datetime | Verification Date |  |
 | `verification_state` | selection | Verification State | obligatorio; valores: `unverified`, `ok`, `nok` |
+
+### `iso.finding.origin`
+ISO finding origin.
+
+| Campo | Tipo | Etiqueta | Notas |
+|---|---|---|---|
+| `active` | boolean | Active |  |
+| `company_id` | many2one → `res.company` | Company |  |
+| `finding_count` | integer | Findings | calculado |
+| `name` | char | Name | obligatorio |
+| `sequence` | integer | Sequence |  |
+
+### `iso.finding.process`
+ISO finding process.
+
+| Campo | Tipo | Etiqueta | Notas |
+|---|---|---|---|
+| `active` | boolean | Active |  |
+| `company_id` | many2one → `res.company` | Company |  |
+| `finding_count` | integer | Findings | calculado |
+| `name` | char | Name | obligatorio |
+| `sequence` | integer | Sequence |  |
+
+### `iso.finding.type`
+ISO finding type.
+
+| Campo | Tipo | Etiqueta | Notas |
+|---|---|---|---|
+| `active` | boolean | Active |  |
+| `company_id` | many2one → `res.company` | Company |  |
+| `finding_count` | integer | Findings | calculado |
+| `name` | char | Name | obligatorio |
+| `sequence` | integer | Sequence |  |
 
 ### `iso.special.release`
 ISO special release.
@@ -388,6 +425,12 @@ L = leer, E = escribir, C = crear, B = borrar. Sin fila: el grupo no accede al m
 | `iso.change.review.line` | ISO SGC / Administrator | x | x | x | x |
 | `iso.change.review` | ISO SGC / User | x | x |  |  |
 | `iso.change.review` | ISO SGC / Administrator | x | x | x | x |
+| `iso.finding.origin` | ISO SGC / User | x |  |  |  |
+| `iso.finding.origin` | ISO SGC / Administrator | x | x | x | x |
+| `iso.finding.process` | ISO SGC / User | x |  |  |  |
+| `iso.finding.process` | ISO SGC / Administrator | x | x | x | x |
+| `iso.finding.type` | ISO SGC / User | x |  |  |  |
+| `iso.finding.type` | ISO SGC / Administrator | x | x | x | x |
 | `iso.activity.template` | ISO SGC / User | x |  |  |  |
 | `iso.activity.template` | ISO SGC / Administrator | x | x | x | x |
 | `iso.special.release.approval` | ISO SGC / User | x | x |  |  |
@@ -427,5 +470,8 @@ Filtran qué registros ve o modifica cada grupo. Las reglas de grupos distintos 
 | `iso.change.review.line` | ISO change review line: write if reviewer | ISO SGC / User | ECB | `[('review_id.user_id', '=', user.id)]` |
 | `iso.change.review` | ISO change review: admin all | ISO SGC / Administrator | LECB | `[(1, '=', 1)]` |
 | `iso.change.review` | ISO change review: write if reviewer or creator | ISO SGC / User | ECB | `['\|', ('user_id', '=', user.id), ('request_id.creator_id', '=', user.id)]` |
+| `iso.finding.origin` | ISO finding origin: multi-company (no company = every company) | global | LECB | `['\|', ('company_id', '=', False), ('company_id', 'in', company_ids)]` |
+| `iso.finding.process` | ISO finding process: multi-company (no company = every company) | global | LECB | `['\|', ('company_id', '=', False), ('company_id', 'in', company_ids)]` |
+| `iso.finding.type` | ISO finding type: multi-company (no company = every company) | global | LECB | `['\|', ('company_id', '=', False), ('company_id', 'in', company_ids)]` |
 | `iso.special.release.approval` | ISO special release approval: admin all | ISO SGC / Administrator | LECB | `[(1, '=', 1)]` |
 | `iso.special.release.approval` | ISO special release approval: write if release creator | ISO SGC / User | ECB | `[('release_id.creator_id', '=', user.id)]` |

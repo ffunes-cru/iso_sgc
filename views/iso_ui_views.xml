@@ -16,7 +16,7 @@
                                 <span t-if="record.category.raw_value == 'improvement'" class="badge text-bg-success ms-auto">Improvement</span>
                             </div>
                             <field name="description" class="text-muted text-truncate"/>
-                            <div class="text-muted small"><field name="origin"/></div>
+                            <div class="text-muted small"><field name="origin_id"/></div>
                             <footer class="pt-1">
                                 <field name="activity_ids" widget="kanban_activity"/>
                                 <div class="ms-auto d-flex align-items-center gap-1">

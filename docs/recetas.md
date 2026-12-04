@@ -5,6 +5,10 @@ Cambios habituales, paso a paso. Al terminar cualquiera: correr los tests, regen
 
 ## Cambios que no requieren programar (como administrador ISO)
 
+- **Orígenes, tipos y procesos de hallazgo** (los desplegables del hallazgo): Configuración → Orígenes de hallazgo,
+  Tipos de hallazgo y Procesos de hallazgo. Una opción sin empresa se ofrece en todas; con empresa, solo en esa.
+  Para dejar de ofrecer una opción se **archiva**: los hallazgos que la usan la conservan. Las que usa el propio
+  sistema (por ejemplo *Auditoría Interna* u *Otros*) se pueden renombrar o archivar, pero no eliminar.
 - **Procesos de auditoría** (objetivo, cláusulas, entregables): ISO SGC → Configuración → Procesos de auditoría.
 - **Actividades rutinarias que se ofrecen al crear la planificación:** Configuración → Actividades rutinarias.
 - **Áreas y preguntas de las solicitudes de cambio:** Configuración → Áreas de solicitudes de cambio.

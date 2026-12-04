@@ -5,6 +5,8 @@ from odoo.exceptions import UserError
 from odoo.tests import Form, TransactionCase, tagged
 from odoo.tools.safe_eval import safe_eval
 
+from .common import finding_options
+
 
 @tagged("post_install", "-at_install", "iso_sgc")
 class TestUI(TransactionCase):
@@ -52,9 +54,9 @@ class TestUI(TransactionCase):
     # ------------------------------------------------------------ real flows through the real views
     def test_create_finding_through_the_form(self):
         with Form(self.env["iso.finding"].with_user(self.owner)) as f:
-            f.origin = "Auditoría"
-            f.type = "Proceso"
-            f.process = "Calidad"
+            f.origin_id = self.env.ref("iso_sgc.finding_origin_internal_audit")
+            f.type_id = self.env.ref("iso_sgc.finding_type_minor_nc")
+            f.process_id = self.env.ref("iso_sgc.finding_process_quality")
             f.description = "Falta un registro"
             f.analysis_user_id = self.analyst
             f.analysis_deadline = self.today + timedelta(days=5)
@@ -85,14 +87,14 @@ class TestUI(TransactionCase):
     def test_improvement_hides_analysis_fields_and_needs_no_type(self):
         with Form(self.env["iso.finding"].with_user(self.owner)) as f:
             f.category = "improvement"
-            f.origin = "Idea"
+            f.origin_id = self.env.ref("iso_sgc.finding_origin_self_generated")
             f.description = "Mejorar algo"
         self.assertEqual(f.record.state, "pending_action")
 
     # ------------------------------------------------------------ "what's next" guidance
     def test_next_step_follows_the_finding(self):
         f = self.env["iso.finding"].with_user(self.owner).create(
-            {"origin": "x", "type": "t", "process": "p", "description": "d", "analysis_user_id": self.analyst.id},
+            {**finding_options(self.env), "description": "d", "analysis_user_id": self.analyst.id},
         )
         self.assertIn("cause analysis", f.next_step)
         f.with_user(self.analyst).analysis_summary = "ok"
@@ -122,7 +124,7 @@ class TestUI(TransactionCase):
     # ------------------------------------------------------------ "My agenda"
     def test_my_agenda_shows_only_my_iso_todos(self):
         self.env["iso.finding"].with_user(self.owner).create(
-            {"origin": "x", "type": "t", "process": "p", "description": "d", "analysis_user_id": self.analyst.id},
+            {**finding_options(self.env), "description": "d", "analysis_user_id": self.analyst.id},
         )
         # An unrelated activity of the same person must not show up.
         partner = self.env.ref("base.partner_admin")

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 15:54+0000\n"
-"PO-Revision-Date: 2026-11-30 15:54+0000\n"
+"POT-Creation-Date: 2026-12-04 11:37+0000\n"
+"PO-Revision-Date: 2026-12-04 11:37+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -194,8 +194,12 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_activity_template__active
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process__active
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_catalog_mixin__active
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_area__active
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_question__active
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_origin__active
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__active
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__active
 msgid "Active"
 msgstr ""
 
@@ -413,6 +417,23 @@ msgid "Approvers can only be changed by the creator, in draft."
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_catalog_mixin__active
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_origin__active
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_process__active
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_type__active
+msgid ""
+"Archive an option to stop offering it; the findings that already use it keep"
+" it."
+msgstr ""
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_origin_search
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_process_search
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_type_search
+msgid "Archived"
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_question__area_id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_review__area_id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_approval__area
@@ -422,12 +443,6 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields,help:iso_sgc.field_iso_special_release_approval__excluded
 msgid "Area not involved in this release (not allowed for Commercial)."
-msgstr ""
-
-#. module: iso_sgc
-#. odoo-python
-#: code:addons/iso_sgc/models/iso_change_request.py:0
-msgid "Areas and reviewers can only be set by the creator, in draft."
 msgstr ""
 
 #. module: iso_sgc
@@ -731,9 +746,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar__company_id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_task__company_id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard__company_id
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_catalog_mixin__company_id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_request__company_id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__company_id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__company_id
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_origin__company_id
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__company_id
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__company_id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__company_id
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_search
 msgid "Company"
@@ -836,6 +855,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_review_line__create_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__create_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__create_uid
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_origin__create_uid
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__create_uid
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__create_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__create_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_action_wizard__create_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_approval__create_uid
@@ -861,6 +883,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_review_line__create_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__create_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__create_date
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_origin__create_date
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__create_date
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__create_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__create_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_action_wizard__create_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_approval__create_date
@@ -966,6 +991,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard_activity__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard_audit__display_name
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_catalog_mixin__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_area__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_line_action_wizard__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_question__display_name
@@ -974,6 +1000,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_review_line__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__display_name
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_origin__display_name
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__display_name
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_action_wizard__display_name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_approval__display_name
@@ -1125,7 +1154,29 @@ msgid "Finding Date"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.actions.act_window,name:iso_sgc.action_iso_finding_origin
+#: model:ir.ui.menu,name:iso_sgc.menu_iso_config_finding_origins
+msgid "Finding origins"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.actions.act_window,name:iso_sgc.action_iso_finding_process
+#: model:ir.ui.menu,name:iso_sgc.menu_iso_config_finding_processes
+msgid "Finding processes"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.actions.act_window,name:iso_sgc.action_iso_finding_type
+#: model:ir.ui.menu,name:iso_sgc.menu_iso_config_finding_types
+msgid "Finding types"
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.actions.act_window,name:iso_sgc.action_iso_finding
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_catalog_mixin__finding_count
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_origin__finding_count
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__finding_count
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__finding_count
 #: model:ir.ui.menu,name:iso_sgc.menu_iso_findings
 #: model:ir.ui.menu,name:iso_sgc.menu_iso_findings_section
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_graph
@@ -1222,6 +1273,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard_activity__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard_audit__id
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_catalog_mixin__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_area__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_line_action_wizard__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_question__id
@@ -1230,6 +1282,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_review_line__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__id
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_origin__id
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__id
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_action_wizard__id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_approval__id
@@ -1313,6 +1368,26 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model,name:iso_sgc.model_iso_finding_action
 msgid "ISO finding action"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model,name:iso_sgc.model_iso_catalog_mixin
+msgid "ISO finding dropdown option"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model,name:iso_sgc.model_iso_finding_origin
+msgid "ISO finding origin"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model,name:iso_sgc.model_iso_finding_process
+msgid "ISO finding process"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model,name:iso_sgc.model_iso_finding_type
+msgid "ISO finding type"
 msgstr ""
 
 #. module: iso_sgc
@@ -1495,6 +1570,11 @@ msgid "Kind"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__type_id
+msgid "Kind of finding. Required for corrective findings."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_activity_template__write_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_line__write_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process__write_uid
@@ -1513,6 +1593,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_review_line__write_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__write_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__write_uid
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_origin__write_uid
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__write_uid
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__write_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__write_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_action_wizard__write_uid
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_approval__write_uid
@@ -1538,10 +1621,21 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_review_line__write_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__write_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__write_date
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_origin__write_date
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__write_date
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__write_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__write_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_action_wizard__write_date
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release_approval__write_date
 msgid "Last Updated on"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_catalog_mixin__company_id
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_origin__company_id
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_process__company_id
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_type__company_id
+msgid "Leave empty to offer this option in every company."
 msgstr ""
 
 #. module: iso_sgc
@@ -1729,7 +1823,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_task__name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard__name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard_activity__name
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_catalog_mixin__name
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_area__name
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_origin__name
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__name
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__name
 msgid "Name"
 msgstr ""
 
@@ -1835,6 +1933,14 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__message_has_error_counter
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__message_has_error_counter
 msgid "Number of errors"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_catalog_mixin__finding_count
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_origin__finding_count
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_process__finding_count
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_type__finding_count
+msgid "Number of findings that use this option."
 msgstr ""
 
 #. module: iso_sgc
@@ -2065,7 +2171,16 @@ msgid "Opportunities and nonconformities"
 msgstr ""
 
 #. module: iso_sgc
-#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__origin
+#: model:ir.model.fields,help:iso_sgc.field_iso_catalog_mixin__sequence
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_origin__sequence
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_process__sequence
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_type__sequence
+msgid "Order in the dropdown: lower numbers come first."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__origin_id
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_search
 msgid "Origin"
 msgstr ""
 
@@ -2075,7 +2190,7 @@ msgid "Original activity name (without the instance label)."
 msgstr ""
 
 #. module: iso_sgc
-#: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_line__process
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_line__process_id
 msgid "Originating process"
 msgstr ""
 
@@ -2196,13 +2311,20 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process_deliverable__process_id
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard_audit__process_id
-#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__process
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__process_id
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_search
 msgid "Process"
 msgstr ""
 
 #. module: iso_sgc
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_calendar_task_form
 msgid "Process checklist"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__process_id
+msgid ""
+"Process that generates the deviation. Required for corrective findings."
 msgstr ""
 
 #. module: iso_sgc
@@ -2358,7 +2480,7 @@ msgid "Request status"
 msgstr ""
 
 #. module: iso_sgc
-#: model:ir.model.fields,help:iso_sgc.field_iso_audit_line__process
+#: model:ir.model.fields,help:iso_sgc.field_iso_audit_line__process_id
 msgid "Required for nonconformities."
 msgstr ""
 
@@ -2530,9 +2652,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_activity_template__sequence
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process__sequence
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_audit_process_deliverable__sequence
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_catalog_mixin__sequence
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_area__sequence
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_question__sequence
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_change_review_line__sequence
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_origin__sequence
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_process__sequence
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_type__sequence
 msgid "Sequence"
 msgstr ""
 
@@ -2715,6 +2841,14 @@ msgid "Text"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_catalog_mixin__name
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_origin__name
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_process__name
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_type__name
+msgid "Text shown in the dropdown."
+msgstr ""
+
+#. module: iso_sgc
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_special_release_approval.py:0
 msgid "The Commercial area cannot be excluded."
@@ -2773,6 +2907,20 @@ msgstr ""
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_finding_action.py:0
 msgid "The implementation report is required."
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_finding_catalog.py:0
+msgid "The option \"%s\" already exists."
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_finding_catalog.py:0
+msgid ""
+"The option \"%s\" is used by the system and cannot be deleted. Archive it "
+"instead."
 msgstr ""
 
 #. module: iso_sgc
@@ -2856,7 +3004,8 @@ msgid "Title"
 msgstr ""
 
 #. module: iso_sgc
-#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__type
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__type_id
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_search
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_special_release_search
 msgid "Type"
 msgstr ""
@@ -2985,6 +3134,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__next_step
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__next_step
 msgid "What's next"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__origin_id
+msgid "Where the finding comes from: an audit, a complaint, a supplier…"
 msgstr ""
 
 #. module: iso_sgc

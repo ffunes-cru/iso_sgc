@@ -255,7 +255,10 @@ class TestChangeRequest(TransactionCase):
         self.assertEqual(ln.finding_id, f)
         self.assertEqual(f.state, "pending_action")
         self.assertEqual(f.change_request_id, cr)
-        self.assertEqual((f.origin, f.type, f.process), ("Gestión de Cambios", "Procedimiento / Documentación", "Otros"))
+        self.assertEqual(
+            (f.origin_id.name, f.type_id.name, f.process_id.name),
+            ("Gestión de Cambios", "Procedimiento / Documentación", "Otros"),
+        )
         self.assertEqual(f.owner_id, self.qua)
         self.assertEqual(f.company_id, cr.company_id)
         self.assertEqual(f.action_ids.user_id, self.exec)

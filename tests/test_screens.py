@@ -17,6 +17,8 @@ from odoo import fields
 from odoo.tests import HttpCase, tagged
 from odoo.tests.common import ChromeBrowser
 
+from .common import finding_options
+
 
 @tagged("post_install", "-at_install", "iso_screens")
 @unittest.skipUnless(os.environ.get("ISO_SCREENS"), "opt-in: run scripts/screens.sh")
@@ -40,7 +42,7 @@ class TestScreens(HttpCase):
         )
         today = fields.Date.context_today(self.env["iso.finding"])
         F, A = self.env["iso.finding"], self.env["iso.finding.action"]
-        mk = lambda **kw: F.create({"origin": "Auditoría interna", "type": "Proceso", "process": "Calidad", **kw})  # noqa: E731
+        mk = lambda **kw: F.create({**finding_options(self.env), **kw})  # noqa: E731
         f1 = mk(description="Falta el registro de calibración del calibre pie de rey en la línea 3.",
                 owner_id=self.owner.id, analysis_user_id=self.analyst.id, analysis_deadline=today + timedelta(days=5))
         f2 = mk(description="Remito sin firma del proveedor en recepción de materia prima.",
@@ -50,8 +52,8 @@ class TestScreens(HttpCase):
                                                "user_id": self.resp.id, "date_deadline": today + timedelta(days=12)})
         A.with_user(self.analyst).create({"finding_id": f2.id, "name": "Actualizar el instructivo IT-045",
                                           "user_id": self.owner.id, "date_deadline": today + timedelta(days=20)})
-        f3 = mk(description="Mejora: etiquetar los estantes del depósito.", category="improvement", type=False,
-                process=False, owner_id=self.owner.id)
+        f3 = mk(description="Mejora: etiquetar los estantes del depósito.", category="improvement", type_id=False,
+                process_id=False, owner_id=self.owner.id)
         mk(description="Pieza soldada fuera de tolerancia.", owner_id=self.owner.id,
            analysis_user_id=self.analyst.id, state="completed")
         self.f1, self.f2, self.a1, self.f3 = f1, f2, a1, f3

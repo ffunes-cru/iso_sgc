@@ -5,6 +5,8 @@ from odoo import fields
 from odoo.exceptions import ValidationError
 from odoo.tests import TransactionCase, tagged
 
+from .common import finding_options
+
 
 @tagged("post_install", "-at_install", "iso_sgc")
 class TestAttachments(TransactionCase):
@@ -22,9 +24,7 @@ class TestAttachments(TransactionCase):
         cls.analyst = mkuser("att_analyst")
         cls.finding = cls.env["iso.finding"].with_user(cls.owner).create(
             {
-                "origin": "Auditoría interna",
-                "type": "Proceso",
-                "process": "Calidad",
+                **finding_options(cls.env),
                 "description": "Falta registro",
                 "owner_id": cls.owner.id,
                 "analysis_user_id": cls.analyst.id,
@@ -41,6 +41,7 @@ class TestAttachments(TransactionCase):
         self.assertEqual(self.finding.attachment_count, 0)
         self._attach(self.finding)
         self._attach(self.finding, "otro.txt")
+        self.finding.invalidate_recordset(["attachment_count"])  # as when the form is reloaded
         self.assertEqual(self.finding.attachment_count, 2)
         action = self.finding.action_view_attachments()
         self.assertEqual(action["context"], {"default_res_model": "iso.finding", "default_res_id": self.finding.id})
@@ -53,7 +54,7 @@ class TestAttachments(TransactionCase):
                 self.finding.write({field: "javascript:alert(1)"})
 
     def test_actions_have_the_same_panel(self):
-        self.finding.write({"state": "pending_action"})
+        self.finding._transition({"state": "pending_action"})
         act = self.env["iso.finding.action"].with_user(self.analyst).create(
             {
                 "finding_id": self.finding.id,
@@ -64,4 +65,5 @@ class TestAttachments(TransactionCase):
             },
         )
         self._attach(act)
+        act.invalidate_recordset(["attachment_count"])
         self.assertEqual(act.attachment_count, 1)

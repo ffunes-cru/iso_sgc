@@ -4,6 +4,8 @@ from odoo import fields
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
 
+from .common import finding_options
+
 
 @tagged("post_install", "-at_install", "iso_sgc")
 class TestFindingWorkflow(TransactionCase):
@@ -29,9 +31,7 @@ class TestFindingWorkflow(TransactionCase):
     # -------------------------------------------------------------- helpers
     def _finding(self, **kw):
         vals = {
-            "origin": "Auditoría interna",
-            "type": "Proceso",
-            "process": "Calidad",
+            **finding_options(self.env),
             "description": "Falta registro",
             "owner_id": self.owner.id,
             "analysis_user_id": self.analyst.id,
@@ -57,7 +57,7 @@ class TestFindingWorkflow(TransactionCase):
         self.assertRegex(f.name, r"^H-\d{4,}$")
         self.assertEqual(f.state, "pending_analysis")
         self.assertEqual(f.pending_user_ids, self.analyst)
-        imp = self._finding(category="improvement", type=False, process=False)
+        imp = self._finding(category="improvement", type_id=False, process_id=False)
         self.assertEqual(imp.state, "pending_action")
         # improvements are numbered independently of corrective findings (legacy behaviour)
         self.assertRegex(imp.name, r"^M-\d{4,}$")
@@ -68,7 +68,7 @@ class TestFindingWorkflow(TransactionCase):
             self._finding(description="x" * 2001)
         self._finding(description="x" * 2000)
         with self.assertRaises(ValidationError):
-            self._finding(type=False)
+            self._finding(type_id=False)
 
     def test_workflow_fields_cannot_be_written_directly(self):
         f = self._finding()
@@ -116,7 +116,7 @@ class TestFindingWorkflow(TransactionCase):
                 self._add(f, self.resp1, who=who)
 
     def test_who_can_add_actions_improvement(self):
-        f = self._finding(category="improvement", type=False, process=False)
+        f = self._finding(category="improvement", type_id=False, process_id=False)
         self._add(f, self.resp1, who=self.owner)
         with self.assertRaises(AccessError):
             self._add(f, self.resp1, who=self.analyst)

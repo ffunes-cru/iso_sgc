@@ -35,3 +35,9 @@ access_iso_change_review_admin,iso.change.review admin,model_iso_change_review,g
 access_iso_change_review_line_user,iso.change.review.line user,model_iso_change_review_line,group_iso_user,1,1,0,0
 access_iso_change_review_line_admin,iso.change.review.line admin,model_iso_change_review_line,group_iso_admin,1,1,1,1
 access_iso_change_line_action_wizard,iso.change.line.action.wizard user,model_iso_change_line_action_wizard,group_iso_user,1,1,1,1
+access_iso_finding_origin_user,iso.finding.origin user,model_iso_finding_origin,group_iso_user,1,0,0,0
+access_iso_finding_origin_admin,iso.finding.origin admin,model_iso_finding_origin,group_iso_admin,1,1,1,1
+access_iso_finding_type_user,iso.finding.type user,model_iso_finding_type,group_iso_user,1,0,0,0
+access_iso_finding_type_admin,iso.finding.type admin,model_iso_finding_type,group_iso_admin,1,1,1,1
+access_iso_finding_process_user,iso.finding.process user,model_iso_finding_process,group_iso_user,1,0,0,0
+access_iso_finding_process_admin,iso.finding.process admin,model_iso_finding_process,group_iso_admin,1,1,1,1
