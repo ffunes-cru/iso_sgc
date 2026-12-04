@@ -57,6 +57,8 @@ Configuración (la columna *Hallazgos* dice cuántos usan cada una).
   | Se carga un hallazgo | Al dueño, como confirmación (también si lo cargó otra persona) |
   | Se asigna o se cambia el responsable del análisis | Al nuevo responsable |
   | Se crea una acción o se cambia su responsable | Al nuevo responsable |
+  | Se termina de verificar la eficacia de las acciones | Al dueño, si la cargó otra persona |
+  | El hallazgo arranca de nuevo porque ninguna acción fue eficaz | Al responsable del análisis |
   | Una solicitud de cambio se envía a revisión, o se reasigna un revisor | A cada revisor de área (al nuevo, si se reasigna) |
 
   Cada mail sale una sola vez y en el idioma de quien lo recibe. No se avisa a quien se asignó algo a sí mismo, ni

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 12:28+0000\n"
-"PO-Revision-Date: 2026-12-04 12:28+0000\n"
+"POT-Creation-Date: 2026-12-04 12:33+0000\n"
+"PO-Revision-Date: 2026-12-04 12:33+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -53,6 +53,14 @@ msgstr ""
 
 #. module: iso_sgc
 #. odoo-python
+#: code:addons/iso_sgc/models/iso_finding.py:0
+msgid ""
+"%s of %s actions were not effective. The owner has to decide how the finding"
+" continues."
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
 #: code:addons/iso_sgc/models/iso_calendar_wizard.py:0
 msgid "%s, you were assigned %s tasks in %s:"
 msgstr ""
@@ -76,6 +84,18 @@ msgid ""
 "    <p>Hello <t t-out=\"object.owner_id.name\"/>,</p>\n"
 "    <p>Finding <strong t-out=\"object.name\"/> was recorded correctly.</p>\n"
 "    <p>Origin: <t t-out=\"object.origin_id.name\"/></p>\n"
+"    <p>What is next: <t t-out=\"object.next_step\"/></p>\n"
+"    <p><a t-att-href=\"object._notify_get_action_link('view')\">Open the finding</a></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: iso_sgc
+#: model:mail.template,body_html:iso_sgc.mail_template_finding_effectiveness
+msgid ""
+"<div>\n"
+"    <p>Hello <t t-out=\"object.owner_id.name\"/>,</p>\n"
+"    <p>The effectiveness of the actions of finding <strong t-out=\"object.name\"/> was verified.</p>\n"
 "    <p>What is next: <t t-out=\"object.next_step\"/></p>\n"
 "    <p><a t-att-href=\"object._notify_get_action_link('view')\">Open the finding</a></p>\n"
 "</div>\n"
@@ -155,6 +175,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_calendar.py:0
 msgid "A finished task cannot be reassigned or rescheduled."
+msgstr ""
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_form
+msgid ""
+"A new finding will be opened for what was not effective, and this one will "
+"be completed. Continue?"
 msgstr ""
 
 #. module: iso_sgc
@@ -721,6 +748,17 @@ msgid "Client impact / risks"
 msgstr ""
 
 #. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_form
+msgid "Close without a new finding"
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_finding.py:0
+msgid "Closed by the owner without opening a new finding."
+msgstr ""
+
+#. module: iso_sgc
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_finding.py:0
 msgid "Closed: all actions were effective."
@@ -736,6 +774,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_finding.py:0
 msgid "Closed: an action was rejected."
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_finding.py:0
+msgid "Closed: what was not effective continues in %s."
 msgstr ""
 
 #. module: iso_sgc
@@ -852,6 +896,16 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__contingency_actions
 msgid "Contingency Actions"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__child_finding_ids
+msgid "Continued in"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__parent_finding_id
+msgid "Continues finding"
 msgstr ""
 
 #. module: iso_sgc
@@ -988,6 +1042,12 @@ msgid "Deadline calendar"
 msgstr ""
 
 #. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_finding.py:0
+msgid "Decide how %s continues"
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,help:iso_sgc.field_res_company__iso_audit_scope
 msgid "Default scope text of the internal audit reports of this company."
 msgstr ""
@@ -1103,6 +1163,12 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model.fields.selection,name:iso_sgc.selection__iso_special_release_approval__area__ingenieria
 msgid "Engineering"
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_finding.py:0
+msgid "Every action was effective: the finding is completed."
 msgstr ""
 
 #. module: iso_sgc
@@ -1229,8 +1295,21 @@ msgid "Finding types"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__parent_finding_id
+msgid ""
+"Finding whose actions were only partly effective and that this one "
+"continues."
+msgstr ""
+
+#. module: iso_sgc
 #: model:mail.template,subject:iso_sgc.mail_template_finding_created
 msgid "Finding {{ object.name }} was recorded"
+msgstr ""
+
+#. module: iso_sgc
+#: model:mail.template,subject:iso_sgc.mail_template_finding_effectiveness
+msgid ""
+"Finding {{ object.name }}: the effectiveness of its actions was verified"
 msgstr ""
 
 #. module: iso_sgc
@@ -1250,6 +1329,11 @@ msgstr ""
 #: model:ir.ui.menu,name:iso_sgc.menu_iso_report_findings
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_pivot
 msgid "Findings analysis"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__child_finding_ids
+msgid "Findings opened for the part of this one that was not effective."
 msgstr ""
 
 #. module: iso_sgc
@@ -1307,6 +1391,11 @@ msgid "Frequency"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__is_history
+msgid "From an earlier round"
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_attachment_mixin__sheet_url
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__sheet_url
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__sheet_url
@@ -1321,6 +1410,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__has_message
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_special_release__has_message
 msgid "Has Message"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding__cycle
+msgid ""
+"How many times the finding went through analysis and actions. It grows when "
+"no action was effective and the finding starts again."
 msgstr ""
 
 #. module: iso_sgc
@@ -1486,6 +1582,11 @@ msgstr ""
 #. module: iso_sgc
 #: model:mail.template,name:iso_sgc.mail_template_finding_analysis_assigned
 msgid "ISO: cause analysis assigned (to the analysis responsible)"
+msgstr ""
+
+#. module: iso_sgc
+#: model:mail.template,name:iso_sgc.mail_template_finding_effectiveness
+msgid "ISO: effectiveness verified (to the owner)"
 msgstr ""
 
 #. module: iso_sgc
@@ -1948,6 +2049,12 @@ msgstr ""
 
 #. module: iso_sgc
 #. odoo-python
+#: code:addons/iso_sgc/models/iso_finding.py:0
+msgid "No action was effective: the finding starts again (round %s)."
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
 #: code:addons/iso_sgc/models/iso_change_request.py:0
 msgid "No comments."
 msgstr ""
@@ -2206,6 +2313,12 @@ msgstr ""
 
 #. module: iso_sgc
 #. odoo-python
+#: code:addons/iso_sgc/models/iso_finding.py:0
+msgid "Only the finding owner can decide how the finding continues."
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
 #: code:addons/iso_sgc/models/iso_finding_action.py:0
 msgid "Only the finding owner can verify actions."
 msgstr ""
@@ -2240,6 +2353,17 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_search
 #: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_special_release_search
 msgid "Open"
+msgstr ""
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_form
+msgid "Open linked finding"
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_finding.py:0
+msgid "Opened to continue %s, whose actions were only partly effective."
 msgstr ""
 
 #. module: iso_sgc
@@ -2330,6 +2454,11 @@ msgid "Pending approval"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields.selection,name:iso_sgc.selection__iso_finding__state__pending_decision
+msgid "Pending decision"
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__pending_user_ids
 msgid "Pending on"
 msgstr ""
@@ -2388,6 +2517,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_special_release.py:0
 msgid "Posventa confirmation (%s)"
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_finding.py:0
+msgid "Previous cause analysis: %s"
 msgstr ""
 
 #. module: iso_sgc
@@ -2623,6 +2758,19 @@ msgid "Reviewer"
 msgstr ""
 
 #. module: iso_sgc
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding__cycle
+#: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_action__cycle
+msgid "Round"
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_action__cycle
+msgid ""
+"Round of the finding in which the action was planned. Actions of earlier "
+"rounds are history."
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.actions.act_window,name:iso_sgc.action_iso_activity_template
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_calendar_wizard__activity_line_ids
 #: model:ir.ui.menu,name:iso_sgc.menu_iso_config_activities
@@ -2804,6 +2952,14 @@ msgstr ""
 
 #. module: iso_sgc
 #. odoo-python
+#: code:addons/iso_sgc/models/iso_finding.py:0
+msgid ""
+"Some actions were not effective. %s has to decide: open a linked finding for"
+" them, or close."
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
 #: code:addons/iso_sgc/models/iso_change_request.py:0
 msgid ""
 "Some questions require an action that has not been created yet. Create each "
@@ -2975,6 +3131,13 @@ msgstr ""
 
 #. module: iso_sgc
 #. odoo-python
+#: code:addons/iso_sgc/models/iso_finding.py:0
+msgid ""
+"The effective actions are fulfilled. What was not effective continues in %s."
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
 #: code:addons/iso_sgc/models/iso_change_request.py:0
 msgid "The final approver can only be set at the final approval stage."
 msgstr ""
@@ -2983,6 +3146,26 @@ msgstr ""
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_finding.py:0
 msgid "The finding is not pending analysis."
+msgstr ""
+
+#. module: iso_sgc
+#. odoo-python
+#: code:addons/iso_sgc/models/iso_finding.py:0
+msgid "The finding is not waiting for a decision."
+msgstr ""
+
+#. module: iso_sgc
+#: model:ir.model.fields,help:iso_sgc.field_iso_finding_action__is_history
+msgid ""
+"The finding started again after this action; it no longer counts for closing"
+" it."
+msgstr ""
+
+#. module: iso_sgc
+#: model_terms:ir.ui.view,arch_db:iso_sgc.view_iso_finding_form
+msgid ""
+"The finding will be closed as not fully effective, without opening a new "
+"one. Continue?"
 msgstr ""
 
 #. module: iso_sgc

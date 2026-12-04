@@ -19,6 +19,7 @@ erDiagram
     iso_change_review ||--o{ iso_change_review_line : "review_id"
     iso_change_request ||--o{ iso_finding : "change_request_id"
     iso_finding_origin ||--o{ iso_finding : "origin_id"
+    iso_finding ||--o{ iso_finding : "parent_finding_id"
     iso_finding_process ||--o{ iso_finding : "process_id"
     iso_special_release ||--o{ iso_finding : "special_release_id"
     iso_finding_type ||--o{ iso_finding : "type_id"
@@ -218,8 +219,10 @@ ISO finding.
 | `attachment_count` | integer | Attachments | calculado |
 | `category` | selection | Category | obligatorio; valores: `corrective`, `improvement` |
 | `change_request_id` | many2one → `iso.change.request` | Change request |  |
+| `child_finding_ids` | one2many → `iso.finding` | Continued in |  |
 | `company_id` | many2one → `res.company` | Company | obligatorio |
 | `contingency_actions` | text | Contingency Actions |  |
+| `cycle` | integer | Round |  |
 | `description` | text | Description | obligatorio |
 | `diagram_url` | char | Diagram |  |
 | `finding_date` | date | Finding Date | obligatorio |
@@ -228,11 +231,12 @@ ISO finding.
 | `next_step` | char | What's next | calculado |
 | `origin_id` | many2one → `iso.finding.origin` | Origin | obligatorio |
 | `owner_id` | many2one → `res.users` | Owner | obligatorio |
+| `parent_finding_id` | many2one → `iso.finding` | Continues finding |  |
 | `pending_user_ids` | many2many → `res.users` | Pending on | calculado y guardado |
 | `process_id` | many2one → `iso.finding.process` | Process |  |
 | `sheet_url` | char | Google Sheet |  |
 | `special_release_id` | many2one → `iso.special.release` | Special release |  |
-| `state` | selection | State | obligatorio; valores: `pending_analysis`, `pending_action`, `pending_verification`, `completed`, `cancelled`, `rejected` |
+| `state` | selection | State | obligatorio; valores: `pending_analysis`, `pending_action`, `pending_verification`, `pending_decision`, `completed`, `cancelled`, `rejected` |
 | `type_id` | many2one → `iso.finding.type` | Type |  |
 | `verification_date` | datetime | Verification Date |  |
 
@@ -243,11 +247,13 @@ ISO finding action.
 |---|---|---|---|
 | `attachment_count` | integer | Attachments | calculado |
 | `company_id` | many2one → `res.company` | Company | calculado y guardado; related `finding_id.company_id` |
+| `cycle` | integer | Round |  |
 | `date_deadline` | date | Deadline | obligatorio |
 | `diagram_url` | char | Diagram |  |
 | `execution_date` | datetime | Execution Date |  |
 | `finding_id` | many2one → `iso.finding` | Finding | obligatorio |
 | `implementation_comment` | text | Implementation Comment |  |
+| `is_history` | boolean | From an earlier round | calculado |
 | `name` | text | Description | obligatorio |
 | `sheet_url` | char | Google Sheet |  |
 | `special_release_id` | many2one → `iso.special.release` | Special release | calculado; related `finding_id.special_release_id` |
@@ -362,7 +368,9 @@ Métodos públicos (`action_*`, invocables por RPC o desde botones) y quién los
 | `iso.change.review` | `action_reject` | iso_change_request_views.xml | — |
 | `iso.change.review.line` | `action_link_action` | — | iso_change_request.py |
 | `iso.change.review.line` | `action_remove_action` | iso_change_request_views.xml | — |
+| `iso.finding` | `action_close_not_effective` | iso_finding_views.xml | — |
 | `iso.finding` | `action_ids` | — | — |
+| `iso.finding` | `action_open_linked_finding` | iso_finding_views.xml | — |
 | `iso.finding` | `action_open_special_release` | iso_finding_views.xml | iso_finding_action.py |
 | `iso.finding` | `action_save_analysis` | iso_finding_views.xml | — |
 | `iso.finding` | `action_view_attachments` | iso_finding_views.xml | — |

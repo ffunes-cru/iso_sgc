@@ -4,6 +4,7 @@ from . import (
     test_calendar_rules,
     test_change_request,
     test_documentacion,
+    test_effectiveness,
     test_finding_catalog,
     test_finding_workflow,
     test_mails,
