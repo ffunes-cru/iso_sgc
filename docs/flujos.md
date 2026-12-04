@@ -13,7 +13,7 @@ stateDiagram-v2
     pendiente_accion --> rechazado: alguna acción rechazada (todas terminadas)
     pendiente_accion --> cancelado: todas canceladas
     pendiente_verificacion --> completado: todas verificadas eficaces
-    pendiente_verificacion --> pendiente_analisis: ninguna eficaz<br/>(ronda nueva; una mejora vuelve a pendiente de acción)
+    pendiente_verificacion --> pendiente_analisis: ninguna eficaz<br/>(ronda nueva)
     pendiente_verificacion --> pendiente_decision: algunas eficaces y otras no
     pendiente_decision --> completado: Abrir hallazgo vinculado<br/>(dueño, admin)
     pendiente_decision --> cancelado: Cerrar sin hallazgo nuevo<br/>(dueño, admin)
@@ -30,7 +30,8 @@ stateDiagram-v2
 Al verificar la última acción finalizada:
 
 - **Todas eficaces:** el hallazgo queda *completado*.
-- **Ninguna eficaz:** arranca de nuevo, sin límite de veces. Sube la **ronda**, el análisis se escribe otra vez (el
+- **Ninguna eficaz:** arranca de nuevo, sin límite de veces (una mejora vuelve a *pendiente de acción*, porque no
+  tiene análisis). Sube la **ronda**, el análisis se escribe otra vez (el
   anterior queda en el historial de mensajes) y las acciones de la ronda anterior quedan como historial: se ven
   en gris y ya no cuentan para cerrar.
 - **Algunas eficaces y otras no:** queda *pendiente de decisión* y el dueño elige. Si abre un **hallazgo vinculado**,

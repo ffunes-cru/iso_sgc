@@ -50,3 +50,20 @@ jobs:
                 --test-tags="$MODULO" --stop-after-init --log-level=test 2>&1 | tee /tmp/odoo.log
               grep -q " 0 failed, 0 error(s)" /tmp/odoo.log
             '
+
+  # Sitio de documentación: --strict falla si un enlace entre páginas está roto. Queda como artefacto.
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet mkdocs-material
+      - run: mkdocs build --strict
+      - uses: actions/upload-artifact@v4
+        with:
+          name: documentacion
+          path: site
+          retention-days: 30
