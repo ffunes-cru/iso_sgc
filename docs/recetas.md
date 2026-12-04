@@ -18,6 +18,21 @@ Cambios habituales, paso a paso. Al terminar cualquiera: correr los tests, regen
   Las solicitudes ya creadas **conservan su copia** de las preguntas; el cambio vale para las nuevas.
 - **Alcance de auditoría por empresa:** Ajustes → Empresas → pestaña *ISO SGC*.
 
+## Cargar hallazgos desde una planilla (como administrador ISO)
+
+*Configuración → Importar hallazgos.*
+
+1. **Descargar plantilla**: trae las columnas, un ejemplo y una hoja *Listas* con los valores válidos de origen, tipo
+   y proceso.
+2. Completar **una fila por acción**; las columnas del hallazgo se repiten en las filas del mismo hallazgo, que se
+   reconoce por su *Referencia*. Las personas van por su mail o usuario de Odoo. Sirve `.xlsx` o `.csv`
+   (una planilla de Google Sheets se descarga como `.xlsx`).
+3. **Verificar**: muestra fila por fila qué se crearía y qué está mal, sin crear nada.
+4. **Importar las correctas**: crea los hallazgos sin errores por el flujo normal (numeración, análisis, acciones y
+   actividades). No manda mails. Las fechas límite ya vencidas se conservan.
+
+Se puede volver a subir el archivo corregido: lo que ya se importó (misma *Referencia* y empresa) se saltea.
+
 ## Agregar un campo a un hallazgo (o a otro modelo)
 
 1. Declararlo en el modelo (`models/iso_finding.py`) con `string="..."` en inglés y `help="..."`: todo campo lleva su ayuda

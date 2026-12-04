@@ -239,6 +239,7 @@ ISO finding.
 | `description` | text | Description | obligatorio |
 | `diagram_url` | char | Diagram |  |
 | `finding_date` | date | Finding Date | obligatorio |
+| `import_ref` | char | Import reference |  |
 | `is_verified` | boolean | Is Verified |  |
 | `name` | char | Number |  |
 | `next_step` | char | What's next | calculado |
@@ -389,7 +390,7 @@ Métodos públicos (`action_*`, invocables por RPC o desde botones) y quién los
 | `iso.finding` | `action_ids` | — | — |
 | `iso.finding` | `action_open_linked_finding` | iso_finding_views.xml | — |
 | `iso.finding` | `action_open_special_release` | iso_finding_views.xml | iso_finding_action.py |
-| `iso.finding` | `action_save_analysis` | iso_finding_views.xml | — |
+| `iso.finding` | `action_save_analysis` | iso_finding_views.xml | iso_finding_import.py |
 | `iso.finding` | `action_view_attachments` | iso_finding_views.xml | — |
 | `iso.finding.action` | `action_cancel_action` | iso_finding_views.xml | — |
 | `iso.finding.action` | `action_execute` | — | iso_finding_action.py |
@@ -400,6 +401,11 @@ Métodos públicos (`action_*`, invocables por RPC o desde botones) y quién los
 | `iso.finding.action` | `action_verify_nok` | iso_finding_views.xml | — |
 | `iso.finding.action` | `action_verify_ok` | iso_finding_views.xml | — |
 | `iso.finding.action` | `action_view_attachments` | iso_finding_views.xml | — |
+| `iso.finding.import.wizard` | `action_check` | iso_finding_import_views.xml | — |
+| `iso.finding.import.wizard` | `action_count` | — | iso_finding_import.py |
+| `iso.finding.import.wizard` | `action_download_template` | iso_finding_import_views.xml | — |
+| `iso.finding.import.wizard` | `action_import` | iso_finding_import_views.xml | — |
+| `iso.finding.import.wizard` | `action_view_findings` | iso_finding_import_views.xml | — |
 | `iso.special.release` | `action_add_linked_action` | — | iso_special_release_wizard.py |
 | `iso.special.release` | `action_confirm_posventa` | iso_special_release_views.xml | — |
 | `iso.special.release` | `action_send_for_approval` | iso_special_release_views.xml | — |
@@ -462,6 +468,8 @@ L = leer, E = escribir, C = crear, B = borrar. Sin fila: el grupo no accede al m
 | `iso.activity.template` | ISO SGC / Administrator | x | x | x | x |
 | `iso.special.release.approval` | ISO SGC / User | x | x |  |  |
 | `iso.special.release.approval` | ISO SGC / Administrator | x | x | x | x |
+| `iso.finding.import.wizard` | ISO SGC / Administrator | x | x | x | x |
+| `iso.finding.import.line` | ISO SGC / Administrator | x | x | x | x |
 | `iso.calendar.wizard.audit` | ISO SGC / Administrator | x | x | x | x |
 | `iso.calendar.wizard.activity` | ISO SGC / Administrator | x | x | x | x |
 | `iso.calendar.share.wizard` | ISO SGC / User | x | x | x | x |

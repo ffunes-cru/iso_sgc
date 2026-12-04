@@ -114,6 +114,10 @@ class IsoFinding(models.Model):
         "iso.finding", "parent_finding_id", "Continued in",
         help="Findings opened for the part of this one that was not effective.",
     )
+    import_ref = fields.Char(
+        "Import reference", readonly=True, copy=False, index=True,
+        help="Reference the finding had in the spreadsheet it was imported from. It prevents importing it twice.",
+    )
     is_verified = fields.Boolean(readonly=True, copy=False, help="Every finished action was verified as effective.")
     verification_date = fields.Datetime(
         readonly=True, copy=False,
@@ -244,7 +248,7 @@ class IsoFinding(models.Model):
         for f in findings:
             f._schedule_analysis_activity()
             # Background findings (special releases, change requests) are not something the owner loaded by hand.
-            if not self.env.context.get("iso_background"):
+            if not (self.env.context.get("iso_background") or self.env.context.get("iso_import")):
                 f._mail_created()
             if f.state == "pending_analysis":
                 f._iso_mail("mail_template_finding_analysis_assigned", f.analysis_user_id)

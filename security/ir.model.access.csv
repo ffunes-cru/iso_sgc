@@ -43,3 +43,5 @@ access_iso_finding_process_user,iso.finding.process user,model_iso_finding_proce
 access_iso_finding_process_admin,iso.finding.process admin,model_iso_finding_process,group_iso_admin,1,1,1,1
 access_iso_audit_clause_user,iso.audit.clause user,model_iso_audit_clause,group_iso_user,1,0,0,0
 access_iso_audit_clause_admin,iso.audit.clause admin,model_iso_audit_clause,group_iso_admin,1,1,1,1
+access_iso_finding_import_wizard,iso.finding.import.wizard admin,model_iso_finding_import_wizard,group_iso_admin,1,1,1,1
+access_iso_finding_import_line,iso.finding.import.line admin,model_iso_finding_import_line,group_iso_admin,1,1,1,1

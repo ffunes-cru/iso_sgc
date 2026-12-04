@@ -8,6 +8,7 @@ from . import (
     test_effectiveness,
     test_field_help,
     test_finding_catalog,
+    test_finding_import,
     test_finding_workflow,
     test_mails,
     test_progress_report,

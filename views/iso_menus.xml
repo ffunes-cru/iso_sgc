@@ -28,6 +28,7 @@
     <menuitem id="menu_iso_config_finding_origins" name="Finding origins" parent="menu_iso_config" action="action_iso_finding_origin" sequence="2"/>
     <menuitem id="menu_iso_config_finding_types" name="Finding types" parent="menu_iso_config" action="action_iso_finding_type" sequence="4"/>
     <menuitem id="menu_iso_config_finding_processes" name="Finding processes" parent="menu_iso_config" action="action_iso_finding_process" sequence="6"/>
+    <menuitem id="menu_iso_config_import_findings" name="Import findings" parent="menu_iso_config" action="action_iso_finding_import_wizard" sequence="8"/>
     <menuitem id="menu_iso_config_processes" name="Audit processes" parent="menu_iso_config" action="action_iso_audit_process" sequence="10"/>
     <menuitem id="menu_iso_config_clauses" name="Audit clauses" parent="menu_iso_config" action="action_iso_audit_clause" sequence="15"/>
     <menuitem id="menu_iso_config_activities" name="Routine activities" parent="menu_iso_config" action="action_iso_activity_template" sequence="20"/>

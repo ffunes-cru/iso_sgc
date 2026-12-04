@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_iso_finding_import_wizard_form" model="ir.ui.view">
+        <field name="name">iso.finding.import.wizard.form</field>
+        <field name="model">iso.finding.import.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="state" invisible="1"/>
+                <div class="alert alert-info" role="alert" invisible="state != 'upload'">
+                    Download the template, fill one row per action and upload it. <b>Check</b> shows what would be created
+                    and what is wrong, without creating anything.
+                </div>
+                <group invisible="state != 'upload'">
+                    <field name="file" filename="filename"/>
+                    <field name="filename" invisible="1"/>
+                </group>
+                <group invisible="state == 'upload'">
+                    <group>
+                        <field name="finding_count"/>
+                        <field name="action_count"/>
+                    </group>
+                    <group>
+                        <field name="skipped_count"/>
+                        <field name="error_count" decoration-danger="error_count > 0"/>
+                    </group>
+                </group>
+                <div class="alert alert-warning" role="alert" invisible="state != 'checked' or error_count == 0">
+                    The rows with errors will not be imported. Correct the file and check it again, or import the correct
+                    ones now: what is already imported is skipped the next time.
+                </div>
+                <div class="alert alert-success" role="alert" invisible="state != 'done'">
+                    The findings were created. No mails were sent; each responsible has their to-do.
+                </div>
+                <field name="line_ids" invisible="state != 'checked'" readonly="1">
+                    <list decoration-danger="status == 'error'" decoration-muted="status == 'skipped'">
+                        <field name="row"/>
+                        <field name="ref"/>
+                        <field name="status" widget="badge" decoration-danger="status == 'error'"
+                               decoration-success="status == 'ok'"/>
+                        <field name="message"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_check" type="object" string="Check" class="btn-primary" invisible="state != 'upload'"/>
+                    <button name="action_download_template" type="object" string="Download template" icon="fa-download"
+                            invisible="state != 'upload'"/>
+                    <button name="action_import" type="object" string="Import the correct ones" class="btn-primary"
+                            invisible="state != 'checked' or finding_count == 0"/>
+                    <button name="action_view_findings" type="object" string="View the findings" class="btn-primary"
+                            invisible="state != 'done'"/>
+                    <button special="cancel" string="Close"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_iso_finding_import_wizard" model="ir.actions.act_window">
+        <field name="name">Import findings</field>
+        <field name="res_model">iso.finding.import.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>
