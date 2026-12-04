@@ -173,6 +173,11 @@ class IsoFinding(models.Model):
         findings = super().create(vals_list)
         for f in findings:
             f._schedule_analysis_activity()
+            # Background findings (special releases, change requests) are not something the owner loaded by hand.
+            if not self.env.context.get("iso_background"):
+                f._mail_created()
+            if f.state == "pending_analysis":
+                f._iso_mail("mail_template_finding_analysis_assigned", f.analysis_user_id)
         return findings
 
     def write(self, vals):
@@ -182,18 +187,30 @@ class IsoFinding(models.Model):
             for f in self:
                 if self.env.user != f.analysis_user_id:
                     raise AccessError(self.env._("Only the analysis responsible can write the cause analysis."))
+        analysts = {f.id: f.analysis_user_id for f in self}
         res = super().write(vals)
         if "analysis_user_id" in vals or "analysis_deadline" in vals:
             for f in self.filtered(lambda r: r.state == "pending_analysis"):
                 f.sudo().activity_unlink(["mail.mail_activity_data_todo"])
                 f._schedule_analysis_activity()
+                # Only a new analyst is told; saving again without changing it sends nothing.
+                if f.analysis_user_id != analysts[f.id]:
+                    f._iso_mail("mail_template_finding_analysis_assigned", f.analysis_user_id)
         return res
+
+    def _mail_created(self):
+        """Confirm to the owner that the finding was recorded (also when somebody else loaded it for them)."""
+        for f in self:
+            template = self.env.ref("iso_sgc.mail_template_finding_created", raise_if_not_found=False)
+            if template and f.owner_id.partner_id.email:
+                template.sudo().send_mail(f.id, email_layout_xmlid="mail.mail_notification_light")
 
     def _schedule_analysis_activity(self):
         """Give the analyst a to-do for the cause analysis, due on its deadline."""
         self.ensure_one()
         if self.state == "pending_analysis" and self.analysis_user_id:
-            self.sudo().activity_schedule(
+            # Odoo's generic "assigned to you" mail is skipped: the analyst gets ours, which says what to do.
+            self.sudo().with_context(mail_activity_quick_update=True).activity_schedule(
                 "mail.mail_activity_data_todo",
                 date_deadline=self.analysis_deadline or fields.Date.context_today(self),
                 user_id=self.analysis_user_id.id,
@@ -212,7 +229,9 @@ class IsoFinding(models.Model):
         Used when another process (special release, change request) needs somebody to do something.
         The current user must be the planner (analyst) or an administrator, as for any other action.
         """
-        finding = self.create({**vals, "category": "corrective", "state": "pending_action"})
+        finding = self.with_context(iso_background=True).create(
+            {**vals, "category": "corrective", "state": "pending_action"},
+        ).with_env(self.env)
         self.env["iso.finding.action"].create(
             {"finding_id": finding.id, "name": action_name, "user_id": user.id, "date_deadline": deadline},
         )

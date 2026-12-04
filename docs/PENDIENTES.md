@@ -11,7 +11,7 @@ multiempresa por `company_id`, actividades (to-dos) para responsables, liberaci�
 | # | Punto | Estado | Issue |
 |---|---|---|---|
 | 1 | Origen, tipo y proceso como desplegables (modelos); multiempresa | **Hecho** (#1): `origin_id`, `type_id` y `process_id` son desplegables | #1 |
-| 2 | Mails: confirmar carga exitosa y avisar al asignado | Falta: hoy solo chatter y actividades; el servidor no tiene mail saliente (Q3 del PLAN) | ver issue |
+| 2 | Mails: confirmar carga exitosa y avisar al asignado | **Hecho** (#2); falta configurar el mail saliente del servidor | #2 |
 | 3 | Adjuntos, Google Sheet, diagramas, hojas de cálculo de Odoo | Falta | ver issue |
 | 4 | Análisis de causa: el responsable lo define y asigna quién hace las acciones; el dueño solo asigna | Parcial: el dueño hoy también puede guardar el análisis | ver issue |
 | 5 | Eficacia: avisar al dueño; si no es eficaz, reiniciar; si hay mezcla, decidir si abrir hallazgo nuevo | Parcial: hoy un no eficaz cancela el hallazgo | ver issue |

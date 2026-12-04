@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 11:37+0000\n"
-"PO-Revision-Date: 2026-12-04 11:37+0000\n"
+"POT-Creation-Date: 2026-12-04 12:19+0000\n"
+"PO-Revision-Date: 2026-12-04 12:19+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -55,6 +55,44 @@ msgstr ""
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_calendar_wizard.py:0
 msgid "%s, you were assigned %s tasks in %s:"
+msgstr ""
+
+#. module: iso_sgc
+#: model:mail.template,body_html:iso_sgc.mail_template_finding_analysis_assigned
+msgid ""
+"<div>\n"
+"    <p>Hello <t t-out=\"object.analysis_user_id.name\"/>,</p>\n"
+"    <p><t t-out=\"object.owner_id.name\"/> assigned you the cause analysis of finding <strong t-out=\"object.name\"/>.</p>\n"
+"    <p t-if=\"object.analysis_deadline\">Deadline: <t t-out=\"format_date(object.analysis_deadline)\"/></p>\n"
+"    <p><a t-att-href=\"object._notify_get_action_link('view')\">Open the finding</a></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: iso_sgc
+#: model:mail.template,body_html:iso_sgc.mail_template_finding_created
+msgid ""
+"<div>\n"
+"    <p>Hello <t t-out=\"object.owner_id.name\"/>,</p>\n"
+"    <p>Finding <strong t-out=\"object.name\"/> was recorded correctly.</p>\n"
+"    <p>Origin: <t t-out=\"object.origin_id.name\"/></p>\n"
+"    <p>What is next: <t t-out=\"object.next_step\"/></p>\n"
+"    <p><a t-att-href=\"object._notify_get_action_link('view')\">Open the finding</a></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: iso_sgc
+#: model:mail.template,body_html:iso_sgc.mail_template_action_assigned
+msgid ""
+"<div>\n"
+"    <p>Hello <t t-out=\"object.user_id.name\"/>,</p>\n"
+"    <p>You are responsible for an action of finding <strong t-out=\"object.finding_id.name\"/>:</p>\n"
+"    <p><em t-out=\"object.name\"/></p>\n"
+"    <p>Deadline: <t t-out=\"format_date(object.date_deadline)\"/></p>\n"
+"    <p><a t-att-href=\"object._notify_get_action_link('view')\">Open the action</a></p>\n"
+"</div>\n"
+"        "
 msgstr ""
 
 #. module: iso_sgc
@@ -1172,6 +1210,11 @@ msgid "Finding types"
 msgstr ""
 
 #. module: iso_sgc
+#: model:mail.template,subject:iso_sgc.mail_template_finding_created
+msgid "Finding {{ object.name }} was recorded"
+msgstr ""
+
+#. module: iso_sgc
 #: model:ir.actions.act_window,name:iso_sgc.action_iso_finding
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_catalog_mixin__finding_count
 #: model:ir.model.fields,field_description:iso_sgc.field_iso_finding_origin__finding_count
@@ -1414,6 +1457,21 @@ msgstr ""
 #. module: iso_sgc
 #: model:ir.model,name:iso_sgc.model_iso_workflow_mixin
 msgid "ISO workflow helpers"
+msgstr ""
+
+#. module: iso_sgc
+#: model:mail.template,name:iso_sgc.mail_template_action_assigned
+msgid "ISO: action assigned (to its responsible)"
+msgstr ""
+
+#. module: iso_sgc
+#: model:mail.template,name:iso_sgc.mail_template_finding_analysis_assigned
+msgid "ISO: cause analysis assigned (to the analysis responsible)"
+msgstr ""
+
+#. module: iso_sgc
+#: model:mail.template,name:iso_sgc.mail_template_finding_created
+msgid "ISO: finding recorded (to the owner)"
 msgstr ""
 
 #. module: iso_sgc
@@ -3205,6 +3263,16 @@ msgstr ""
 #. odoo-python
 #: code:addons/iso_sgc/models/iso_special_release.py:0
 msgid "You have no pending signature on this release."
+msgstr ""
+
+#. module: iso_sgc
+#: model:mail.template,subject:iso_sgc.mail_template_action_assigned
+msgid "You were assigned an action of {{ object.finding_id.name }}"
+msgstr ""
+
+#. module: iso_sgc
+#: model:mail.template,subject:iso_sgc.mail_template_finding_analysis_assigned
+msgid "You were assigned the cause analysis of {{ object.name }}"
 msgstr ""
 
 #. module: iso_sgc

@@ -56,9 +56,12 @@ class IsoFindingAction(models.Model):
             deadline = fields.Date.to_date(vals.get("date_deadline"))
             if deadline and deadline < today:
                 raise ValidationError(self.env._("The deadline of an action cannot be in the past."))
-        actions = super().create(vals_list)
+        # Odoo's generic "You have been assigned to…" mail is skipped: the responsible gets ours, once.
+        quiet = self.with_context(mail_auto_subscribe_no_notify=True)
+        actions = super(IsoFindingAction, quiet).create(vals_list).with_env(self.env)
         actions._schedule_todo()
         for a in actions:
+            a._iso_mail("mail_template_action_assigned", a.user_id)
             a.finding_id.sudo().message_post(body=self.env._("Action assigned to %s: %s", a.user_id.name, a.name))
         return actions
 
@@ -73,17 +76,22 @@ class IsoFindingAction(models.Model):
             for a in self:
                 if self.env.user != a.finding_id._planner():
                     raise AccessError(self.env._("Only the planner can change what, who or when of an action."))
-        res = super().write(vals)
+        responsibles = {a.id: a.user_id for a in self}
+        res = super(IsoFindingAction, self.with_context(mail_auto_subscribe_no_notify=True)).write(vals)
         if {"user_id", "date_deadline"} & set(vals):
             for a in self.filtered(lambda r: r.state == "pending"):
                 a.sudo().activity_unlink(["mail.mail_activity_data_todo"])
                 a._schedule_todo()
+                # Only a new responsible is told; the previous one just loses the to-do.
+                if a.user_id != responsibles[a.id]:
+                    a._iso_mail("mail_template_action_assigned", a.user_id)
         return res
 
     def _schedule_todo(self):
         """Give the responsible a to-do on the action, due on its deadline."""
         for a in self:
-            a.sudo().activity_schedule(
+            # Odoo's generic "assigned to you" mail is skipped: the responsible gets ours (see `create`/`write`).
+            a.sudo().with_context(mail_activity_quick_update=True).activity_schedule(
                 "mail.mail_activity_data_todo",
                 date_deadline=a.date_deadline,
                 user_id=a.user_id.id,

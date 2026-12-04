@@ -49,6 +49,18 @@ Configuración (la columna *Hallazgos* dice cuántos usan cada una).
 ## Correo y notificaciones
 
 - Las **actividades** (tareas en la agenda y en el reloj de Odoo) funcionan sin correo.
+- **Mails de los hallazgos** (plantillas en `data/iso_mail_templates.xml`, editables en
+  `Ajustes → Técnico → Plantillas de correo`):
+
+  | Cuándo | A quién |
+  |---|---|
+  | Se carga un hallazgo | Al dueño, como confirmación (también si lo cargó otra persona) |
+  | Se asigna o se cambia el responsable del análisis | Al nuevo responsable |
+  | Se crea una acción o se cambia su responsable | Al nuevo responsable |
+
+  Cada mail sale una sola vez y en el idioma de quien lo recibe. No se avisa a quien se asignó algo a sí mismo, ni
+  al dueño de los hallazgos que crean solas las liberaciones especiales y las solicitudes de cambio. Reemplazan a
+  los avisos genéricos de Odoo («Se le asignó…»), que para estas dos tareas ya no se envían.
 - Los **correos** (asignaciones, resoluciones, avisos) requieren un servidor saliente (`Ajustes → Técnico → Servidores de correo saliente`).
   Sin él, Odoo encola los correos y quedan sin enviar.
 - Los **recordatorios de vencimiento** (30 días, 3 días, el día, vencida) están definidos y testeados en `tools/reminders.py`
