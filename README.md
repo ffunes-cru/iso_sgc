@@ -44,4 +44,4 @@ pull requests.
 
 ## Licencia
 
-Propietaria, de uso interno.
+AGPL-3.0. Ver [`LICENSE`](LICENSE).

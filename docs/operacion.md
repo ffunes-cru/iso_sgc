@@ -98,7 +98,7 @@ la guía de uso por rol, los flujos con sus diagramas, la operación y la refere
   como artefacto `documentacion`, descargable desde la corrida.
 - **Publicación:** el módulo se instala en el servidor interno de la empresa, y ahí se publica el sitio: es una
   carpeta de archivos estáticos (`site/`) que sirve el mismo proxy que Odoo, en una ruta como `/docs/iso-sgc/`.
-  No depende de internet ni de GitHub Pages (el repositorio es privado).
+  No depende de internet.
 - Al agregar una página, sumarla al `nav` de `mkdocs.yml`: una página fuera de la navegación hace fallar el build.
 
 Doxygen se retiró: la referencia de modelos, campos y permisos es `referencia.md`, generada desde el propio Odoo.
