@@ -13,9 +13,15 @@ class IsoFindingAction(models.Model):
     _order = "date_deadline, id"
     _mail_post_access = "read"
 
-    finding_id = fields.Many2one("iso.finding", required=True, ondelete="cascade", index=True)
-    company_id = fields.Many2one(related="finding_id.company_id", store=True)
-    special_release_id = fields.Many2one(related="finding_id.special_release_id", string="Special release")
+    finding_id = fields.Many2one(
+        "iso.finding", required=True, ondelete="cascade", index=True,
+        help="Finding this action belongs to.",
+    )
+    company_id = fields.Many2one(related="finding_id.company_id", store=True, help="Company of the finding.")
+    special_release_id = fields.Many2one(
+        related="finding_id.special_release_id", string="Special release",
+        help="Special release behind the finding of this action.",
+    )
     cycle = fields.Integer(
         "Round", default=1, readonly=True, copy=False,
         help="Round of the finding in which the action was planned. Actions of earlier rounds are history.",
@@ -24,9 +30,15 @@ class IsoFindingAction(models.Model):
         "From an earlier round", compute="_compute_is_history",
         help="The finding started again after this action; it no longer counts for closing it.",
     )
-    name = fields.Text("Description", required=True)
-    user_id = fields.Many2one("res.users", "Responsible", required=True, tracking=True)
-    date_deadline = fields.Date("Deadline", required=True, tracking=True)
+    name = fields.Text("Description", required=True, help="What has to be done.")
+    user_id = fields.Many2one(
+        "res.users", "Responsible", required=True, tracking=True,
+        help="Who has to do it and report the outcome.",
+    )
+    date_deadline = fields.Date(
+        "Deadline", required=True, tracking=True,
+        help="Date by which the action has to be done.",
+    )
     state = fields.Selection(
         [
             ("pending", "Pending"),
@@ -38,18 +50,20 @@ class IsoFindingAction(models.Model):
         required=True,
         tracking=True,
         copy=False,
+        help="Outcome reported by the responsible: finished, cancelled or rejected.",
     )
-    implementation_comment = fields.Text()
-    execution_date = fields.Datetime(readonly=True, copy=False)
+    implementation_comment = fields.Text(help="Report of what was done. Required to finish, cancel or reject.")
+    execution_date = fields.Datetime(readonly=True, copy=False, help="When the responsible reported the outcome.")
     verification_state = fields.Selection(
         [("unverified", "Not verified"), ("ok", "Effective"), ("nok", "Not effective")],
         default="unverified",
         required=True,
         tracking=True,
         copy=False,
+        help="Whether the owner of the finding found the action effective.",
     )
-    verification_comment = fields.Text()
-    verification_date = fields.Datetime(readonly=True, copy=False)
+    verification_comment = fields.Text(help="Comment of the owner on the effectiveness.")
+    verification_date = fields.Datetime(readonly=True, copy=False, help="When the owner verified the action.")
 
     @api.depends("cycle", "finding_id.cycle")
     def _compute_is_history(self):

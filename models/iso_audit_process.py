@@ -9,15 +9,18 @@ class IsoAuditProcess(models.Model):
     _description = "ISO audit process"
     _order = "sequence, id"
 
-    name = fields.Char(required=True, translate=False)
-    sequence = fields.Integer(default=10)
-    active = fields.Boolean(default=True)
-    objective = fields.Text()
+    name = fields.Char(required=True, translate=False, help="Name of the process that is audited every quarter.")
+    sequence = fields.Integer(default=10, help="Order in the lists: lower numbers come first.")
+    active = fields.Boolean(default=True, help="Archive a process to leave it out of the next plannings.")
+    objective = fields.Text(help="What the process is for; the auditor sees it on the audit.")
     clause_ids = fields.Many2many(
         "iso.audit.clause", "iso_audit_process_clause_rel", "process_id", "clause_id", "Clauses",
         help="Clauses of the standard that this process has to meet. They are edited once, in Configuration.",
     )
-    deliverable_ids = fields.One2many("iso.audit.process.deliverable", "process_id", "Deliverables")
+    deliverable_ids = fields.One2many(
+        "iso.audit.process.deliverable", "process_id", "Deliverables",
+        help="What the auditor checks in this process and the evidence that supports it.",
+    )
 
 
 class IsoAuditClause(models.Model):
@@ -53,10 +56,13 @@ class IsoAuditProcessDeliverable(models.Model):
     _description = "ISO audit process deliverable"
     _order = "sequence, id"
 
-    process_id = fields.Many2one("iso.audit.process", required=True, ondelete="cascade")
-    sequence = fields.Integer(default=10)
-    name = fields.Char("Title", required=True)
-    description = fields.Text()
+    process_id = fields.Many2one(
+        "iso.audit.process", required=True, ondelete="cascade",
+        help="Audit process this deliverable belongs to.",
+    )
+    sequence = fields.Integer(default=10, help="Order in the list: lower numbers come first.")
+    name = fields.Char("Title", required=True, help="Short name of what is checked.")
+    description = fields.Text(help="What the auditor has to verify.")
     evidence = fields.Text(help="One piece of evidence per line.")
 
 
@@ -67,13 +73,17 @@ class IsoActivityTemplate(models.Model):
     _description = "ISO routine activity template"
     _order = "sequence, id"
 
-    name = fields.Char(required=True)
-    sequence = fields.Integer(default=10)
-    active = fields.Boolean(default=True)
+    name = fields.Char(
+        required=True,
+        help="Name of the routine activity, as it will appear in the tasks of the planning.",
+    )
+    sequence = fields.Integer(default=10, help="Order in the list: lower numbers come first.")
+    active = fields.Boolean(default=True, help="Archive an activity to stop offering it when a planning is created.")
     frequency = fields.Selection(
         [("annual", "Annual"), ("semester", "Semester"), ("quarterly", "Quarterly"), ("monthly", "Monthly")],
         required=True,
         default="annual",
+        help="How often it is done in the year: it decides how many tasks the planning gets.",
     )
 
 

@@ -31,16 +31,21 @@ class IsoFinding(models.Model):
     _check_company_auto = True
     _mail_post_access = "read"  # anyone who can read a finding may comment on it
 
-    name = fields.Char("Number", readonly=True, copy=False, default="New")
+    name = fields.Char(
+        "Number", readonly=True, copy=False, default="New",
+        help="Number of the finding, assigned automatically (H- corrective, M- improvement).",
+    )
     company_id = fields.Many2one(
         "res.company", required=True, default=lambda s: s.env.company, index=True,
+        help="Company where the finding was detected.",
     )
     category = fields.Selection(
         [("corrective", "Corrective"), ("improvement", "Improvement")],
         required=True,
         default="corrective",
+        help="Corrective: a deviation that needs a cause analysis. Improvement: an opportunity, without analysis.",
     )
-    finding_date = fields.Date(required=True, default=fields.Date.context_today)
+    finding_date = fields.Date(required=True, default=fields.Date.context_today, help="Day the finding was detected.")
     # Dropdowns managed by the ISO administrators (Configuration); each list is independent of the others.
     origin_id = fields.Many2one(
         "iso.finding.origin", "Origin", required=True, ondelete="restrict", index=True, check_company=True,
@@ -54,12 +59,16 @@ class IsoFinding(models.Model):
         "iso.finding.process", "Process", ondelete="restrict", index=True, check_company=True,
         help="Process that generates the deviation. Required for corrective findings.",
     )
-    description = fields.Text(required=True)
+    description = fields.Text(required=True, help="What was found (up to 2000 characters).")
     owner_id = fields.Many2one(
         "res.users", "Owner", required=True, default=lambda s: s.env.user, tracking=True,
+        help="Who follows the finding: assigns the cause analysis and verifies that the actions were effective.",
     )
-    analysis_user_id = fields.Many2one("res.users", "Analysis responsible", tracking=True)
-    analysis_deadline = fields.Date(tracking=True)
+    analysis_user_id = fields.Many2one(
+        "res.users", "Analysis responsible", tracking=True,
+        help="Who writes the cause analysis and plans the actions. The owner assigns this person but cannot do the analysis.",
+    )
+    analysis_deadline = fields.Date(tracking=True, help="Date by which the cause analysis has to be done.")
     state = fields.Selection(
         [
             ("pending_analysis", "Pending analysis"),
@@ -76,12 +85,22 @@ class IsoFinding(models.Model):
         copy=False,
         index=True,
         group_expand="_expand_states",
+        help="Stage of the finding. It changes by itself as the analysis, the actions and the verification are done.",
     )
-    analysis_summary = fields.Text()
-    contingency_actions = fields.Text()
-    action_ids = fields.One2many("iso.finding.action", "finding_id", "Actions")
-    special_release_id = fields.Many2one("iso.special.release", "Special release", ondelete="cascade", copy=False)
-    change_request_id = fields.Many2one("iso.change.request", "Change request", ondelete="cascade", copy=False)
+    analysis_summary = fields.Text(help="Root cause of the deviation. Required to save the analysis.")
+    contingency_actions = fields.Text(help="What was done right away to contain the problem.")
+    action_ids = fields.One2many(
+        "iso.finding.action", "finding_id", "Actions",
+        help="Actions planned for this finding. The finding is not closed until all of them are reported.",
+    )
+    special_release_id = fields.Many2one(
+        "iso.special.release", "Special release", ondelete="cascade", copy=False,
+        help="Special release that raised this finding.",
+    )
+    change_request_id = fields.Many2one(
+        "iso.change.request", "Change request", ondelete="cascade", copy=False,
+        help="Change request that raised this finding.",
+    )
     cycle = fields.Integer(
         "Round", default=1, readonly=True, copy=False,
         help="How many times the finding went through analysis and actions. It grows when no action was effective "
@@ -95,14 +114,18 @@ class IsoFinding(models.Model):
         "iso.finding", "parent_finding_id", "Continued in",
         help="Findings opened for the part of this one that was not effective.",
     )
-    is_verified = fields.Boolean(readonly=True, copy=False)
-    verification_date = fields.Datetime(readonly=True, copy=False)
+    is_verified = fields.Boolean(readonly=True, copy=False, help="Every finished action was verified as effective.")
+    verification_date = fields.Datetime(
+        readonly=True, copy=False,
+        help="When the effectiveness of the actions was verified.",
+    )
     # Derived (the legacy app stored these as arrays and kept them in sync by hand).
     pending_user_ids = fields.Many2many(
         "res.users",
         string="Pending on",
         compute="_compute_pending_user_ids",
         store=True,
+        help="People the finding is waiting for right now.",
     )
 
     @api.model
@@ -151,7 +174,10 @@ class IsoFinding(models.Model):
                 users = f.owner_id
             f.pending_user_ids = users
 
-    next_step = fields.Char("What's next", compute="_compute_next_step")
+    next_step = fields.Char(
+        "What's next", compute="_compute_next_step",
+        help="Who has to do what for the finding to move on.",
+    )
 
     @api.depends(
         "state", "category", "owner_id", "analysis_user_id", "action_ids.state", "action_ids.user_id",

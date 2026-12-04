@@ -6,10 +6,10 @@ class IsoSpecialReleaseActionWizard(models.TransientModel):
     _name = "iso.special.release.action.wizard"
     _description = "Add an action to a special release"
 
-    release_id = fields.Many2one("iso.special.release", required=True)
-    description = fields.Text(required=True)
-    user_id = fields.Many2one("res.users", "Responsible", required=True)
-    date_deadline = fields.Date("Deadline", required=True)
+    release_id = fields.Many2one("iso.special.release", required=True, help="Special release the action is for.")
+    description = fields.Text(required=True, help="What has to be done.")
+    user_id = fields.Many2one("res.users", "Responsible", required=True, help="Who has to do it.")
+    date_deadline = fields.Date("Deadline", required=True, help="Date by which it has to be done.")
 
     def action_confirm(self):
         """Create the finding and its action for the release."""
