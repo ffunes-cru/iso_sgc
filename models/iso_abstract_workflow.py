@@ -36,6 +36,12 @@ class IsoWorkflowMixin(models.AbstractModel):
         for rec in self:
             template.sudo().send_mail(rec.id, email_layout_xmlid="mail.mail_notification_light")
 
+    def _schedule_todo_quietly(self, **kwargs):
+        """Schedule a to-do without Odoo's generic "assigned to you" mail, for the tasks that send their own."""
+        return self.sudo().with_context(mail_activity_quick_update=True).activity_schedule(
+            "mail.mail_activity_data_todo", **kwargs,
+        )
+
     def _check_protected(self, vals, protected):
         """Raise unless the write is trusted (workflow method) or done by an administrator."""
         if (
