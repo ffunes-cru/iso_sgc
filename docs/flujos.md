@@ -89,6 +89,11 @@ stateDiagram-v2
     finalizada --> en_proceso: Reabrir<br/>(auditoría: solo admin)
 ```
 
+- **Cómo se crea:** *Planificación → Planificaciones anuales → Crear planificación anual* (o el menú del mismo
+  nombre). No hay botón *Nuevo*: una planificación siempre se genera con el asistente.
+- **Cómo se ve:** abrir la planificación y usar **Ver calendario**; **Agregar una tarea** suma una auditoría o
+  actividad que no se generó (solo admin).
+- En el asistente, las auditorías internas van en una grilla: una fila por proceso y una columna por trimestre.
 - El asistente (solo admin) genera las tareas: auditorías trimestrales (15 mar/jun/sep/dic) y actividades por frecuencia
   (anual 30 nov; semestral 30 jun y 15 dic; trimestral fin de trimestre; mensual el 28).
 - **Finalizar** exige comentario; en una auditoría, además *personal auditado* y que la conclusión no conserve los `[textos entre corchetes]` de la plantilla.

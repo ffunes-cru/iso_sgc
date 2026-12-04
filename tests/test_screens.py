@@ -111,6 +111,9 @@ class TestScreens(HttpCase):
             ("isoadmin", "action-iso_sgc.action_iso_deadline_calendar", "08_deadline_calendar"),
             ("analyst", f"action-iso_sgc.action_iso_calendar_task_mine/{self.audit.id}", "09_audit_task_form"),
             ("isoadmin", "action-iso_sgc.action_iso_calendar_wizard", "10_planning_wizard"),
+            ("isoadmin", "action-iso_sgc.action_iso_calendar", "10b_plannings_list"),
+            ("isoadmin", f"action-iso_sgc.action_iso_calendar/{self.cal.id}", "10c_planning_form"),
+            ("isoadmin", "action-iso_sgc.action_iso_audit_process", "13_audit_processes"),
             ("isoadmin", "action-iso_sgc.action_iso_findings_analysis", "11_findings_pivot"),
             ("isoadmin", f"action-iso_sgc.action_iso_finding/{self.f3.id}", "12_improvement_form"),
         ]

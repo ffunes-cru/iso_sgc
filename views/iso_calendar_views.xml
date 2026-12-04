@@ -110,11 +110,23 @@
     </record>
 
     <!-- ============ calendar ============ -->
+    <!-- Declared before the planning list, whose button opens it. -->
+    <record id="action_iso_calendar_wizard" model="ir.actions.act_window">
+        <field name="name">Create annual planning</field>
+        <field name="res_model">iso.calendar.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
     <record id="view_iso_calendar_list" model="ir.ui.view">
         <field name="name">iso.calendar.list</field>
         <field name="model">iso.calendar</field>
         <field name="arch" type="xml">
-            <list>
+            <!-- A planning is never typed by hand: "New" would give an empty one. It is created with the wizard. -->
+            <list create="0">
+                <header>
+                    <button name="%(action_iso_calendar_wizard)d" type="action" string="Create annual planning"
+                            class="btn-primary" display="always" groups="iso_sgc.group_iso_admin"/>
+                </header>
                 <field name="name"/>
                 <field name="year" options="{'enable_formatting': false}"/>
                 <field name="company_id" groups="base.group_multi_company"/>
@@ -128,8 +140,17 @@
         <field name="name">iso.calendar.form</field>
         <field name="model">iso.calendar</field>
         <field name="arch" type="xml">
-            <form>
+            <form create="0">
+                <header>
+                    <button name="action_view_task_calendar" type="object" string="View calendar" class="btn-primary"/>
+                    <button name="action_add_task" type="object" string="Add a task" groups="iso_sgc.group_iso_admin"/>
+                </header>
                 <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_task_calendar" type="object" class="oe_stat_button" icon="fa-calendar">
+                            <field name="task_count" widget="statinfo" string="Tasks"/>
+                        </button>
+                    </div>
                     <group>
                         <group>
                             <field name="name" groups="iso_sgc.group_iso_admin"/>
@@ -160,9 +181,17 @@
         </field>
     </record>
     <record id="action_iso_calendar" model="ir.actions.act_window">
-        <field name="name">Calendars</field>
+        <field name="name">Annual plannings</field>
         <field name="res_model">iso.calendar</field>
         <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">There is no annual planning yet</p>
+            <p>
+                An administrator creates it with <b>Create annual planning</b>: it generates the internal audits of
+                every process and the routine activities of the year. Open a planning and use <b>View calendar</b>
+                to see its tasks on the calendar.
+            </p>
+        </field>
     </record>
 
     <!-- ============ tasks ============ -->
@@ -199,10 +228,14 @@
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
-                    <h1><field name="name" readonly="1"/></h1>
+                    <!-- Name, planning and kind are set when an administrator adds a task by hand; then they are fixed. -->
+                    <h1><field name="name" readonly="id" placeholder="Name of the task…"/></h1>
                     <group>
                         <group string="Planning">
-                            <field name="calendar_id" readonly="1"/>
+                            <field name="calendar_id" readonly="id" options="{'no_create': True}"/>
+                            <field name="is_audit" invisible="id"/>
+                            <field name="audit_process_id" invisible="id or not is_audit" required="is_audit and not id"
+                                   options="{'no_create': True}"/>
                             <field name="user_id" groups="iso_sgc.group_iso_admin" readonly="state == 'done'" widget="many2one_avatar_user"/>
                             <field name="user_id" groups="!iso_sgc.group_iso_admin" readonly="1" widget="many2one_avatar_user"/>
                             <field name="date_deadline" groups="iso_sgc.group_iso_admin" readonly="state == 'done'"/>
@@ -357,12 +390,7 @@
             </form>
         </field>
     </record>
-    <record id="action_iso_calendar_wizard" model="ir.actions.act_window">
-        <field name="name">Create annual planning</field>
-        <field name="res_model">iso.calendar.wizard</field>
-        <field name="view_mode">form</field>
-        <field name="target">new</field>
-    </record>
+
     <record id="view_iso_calendar_share_wizard_form" model="ir.ui.view">
         <field name="name">iso.calendar.share.wizard.form</field>
         <field name="model">iso.calendar.share.wizard</field>
