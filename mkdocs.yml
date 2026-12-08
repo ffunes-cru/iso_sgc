@@ -63,6 +63,13 @@ nav:
       - Instalar, probar y actualizar: operacion.md
       - Recetas: recetas.md
       - Resolver conflictos de merge: conflictos.md
+  - Pruebas:
+      - Plan de pruebas: pruebas/index.md
+      - Cargar el histórico: pruebas/migracion.md
+      - Recorrer un hallazgo: pruebas/hallazgos.md
+      - Revisar los correos: pruebas/correos.md
+      - Recordatorios de vencimiento: pruebas/recordatorios.md
+      - Imprimir los PDF: pruebas/pdf.md
   - Desarrollo:
       - Arquitectura: arquitectura.md
       - Conceptos de Odoo: odoo.md
