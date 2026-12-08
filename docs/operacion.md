@@ -64,7 +64,7 @@ Configuración (la columna *Hallazgos* dice cuántos usan cada una).
 ## Correo y notificaciones
 
 - Las **actividades** (tareas en la agenda y en el reloj de Odoo) funcionan sin correo.
-- **Mails de los hallazgos y de las solicitudes de cambio** (plantillas en `data/iso_mail_templates.xml`, editables en
+- **Avisos de los hallazgos y de las solicitudes de cambio** (plantillas en `data/iso_mail_templates.xml`, editables en
   `Ajustes → Técnico → Plantillas de correo`):
 
   | Cuándo | A quién |
@@ -76,9 +76,12 @@ Configuración (la columna *Hallazgos* dice cuántos usan cada una).
   | El hallazgo arranca de nuevo porque ninguna acción fue eficaz | Al responsable del análisis |
   | Una solicitud de cambio se envía a revisión, o se reasigna un revisor | A cada revisor de área (al nuevo, si se reasigna) |
 
-  Cada mail sale una sola vez y en el idioma de quien lo recibe. No se avisa a quien se asignó algo a sí mismo, ni
+  Cada aviso sale una sola vez y en el idioma de quien lo recibe. No se avisa a quien se asignó algo a sí mismo, ni
   al dueño de los hallazgos que crean solas las liberaciones especiales y las solicitudes de cambio. Reemplazan a
   los avisos genéricos de Odoo («Se le asignó…»), que para estas tareas ya no se envían.
+- **Correo o bandeja de Odoo.** Los avisos y los recordatorios usan las notificaciones estándar de Odoo: cada
+  persona elige cómo recibirlos en *Mis preferencias → Notificación*. *Por correos* es el valor por defecto;
+  con *En Odoo* le llegan a la bandeja de entrada de *Conversaciones* y no se le manda correo.
 - Los **correos** (asignaciones, resoluciones, avisos) requieren un servidor saliente (`Ajustes → Técnico → Servidores de correo saliente`).
   Sin él, Odoo encola los correos y quedan sin enviar.
 - Los **recordatorios de vencimiento** salen solos cada mañana (tarea programada *ISO SGC: recordatorios de
@@ -93,7 +96,7 @@ Configuración (la columna *Hallazgos* dice cuántos usan cada una).
   Se avisa **un mes antes** de la fecha límite, **tres días antes**, **el mismo día** y, una vez vencida, **cada
   semana** (la regla está en `tools/reminders.py`). Cada aviso sale una sola vez: lo enviado queda en
   *ISO SGC → Configuración → Recordatorios enviados*. Si se cambia la fecha límite, los avisos empiezan de nuevo
-  para la fecha nueva. A quien no tiene correo cargado no se le avisa, y el aviso queda pendiente hasta que lo tenga.
+  para la fecha nueva. A quien recibe por correo y no tiene la dirección cargada no se le avisa, y el aviso queda pendiente hasta que la tenga.
 
 ## Documentación generada
 

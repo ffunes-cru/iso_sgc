@@ -173,6 +173,20 @@ class TestReminderCron(TransactionCase):
         self.assertIn("vence hoy", mail.body_html)
         self.assertIn("Fecha límite", mail.body_html)
 
+    def test_who_prefers_odoo_is_reminded_in_the_inbox(self):
+        self.no_email.notification_type = "inbox"
+        a = self._action(0, user=self.no_email)
+        self.Reminder._cron_send()
+        self.assertEqual(self._reminders(a), [], "no mail for somebody who reads notifications in Odoo")
+        inbox = self.env["mail.notification"].sudo().search(
+            [("res_partner_id", "=", self.no_email.partner_id.id), ("notification_type", "=", "inbox"),
+             ("mail_message_id.model", "=", a._name), ("mail_message_id.res_id", "=", a.id)],
+        )
+        self.assertIn(
+            f"Reminder: your action of {a.finding_id.name} is due today", inbox.mapped("mail_message_id.subject"),
+        )
+        self.assertEqual(len(self._milestones(a)), 1, "and it is not sent again")
+
     # ------------------------------------------------------------ the job itself
     def test_the_scheduled_action_is_installed_and_daily(self):
         cron = self.env.ref("iso_sgc.cron_deadline_reminders")

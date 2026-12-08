@@ -285,9 +285,7 @@ class IsoFinding(models.Model):
     def _mail_created(self):
         """Confirm to the owner that the finding was recorded (also when somebody else loaded it for them)."""
         for f in self:
-            template = self.env.ref("iso_sgc.mail_template_finding_created", raise_if_not_found=False)
-            if template and f.owner_id.partner_id.email:
-                template.sudo().send_mail(f.id, email_layout_xmlid="mail.mail_notification_light")
+            f._iso_notify("mail_template_finding_created", f.owner_id)
 
     def _schedule_analysis_activity(self):
         """Give the analyst a to-do for the cause analysis, due on its deadline."""

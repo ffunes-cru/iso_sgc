@@ -68,9 +68,9 @@ class IsoReminderMixin(models.AbstractModel):
             done = history.get((rec.id, rec[deadline]), set())
             found = reminder_milestone(rec[deadline], today, bool(done))
             person = rec[user]
-            if not found or found[0] in done or not person.partner_id.email:
+            if not found or found[0] in done or not rec._iso_reachable(person):
                 continue
-            rec._iso_mail(self._reminder_template, person)
+            rec._iso_notify(self._reminder_template, person)
             Reminder.create(
                 {
                     "res_model": self._name, "res_id": rec.id, "deadline": rec[deadline],

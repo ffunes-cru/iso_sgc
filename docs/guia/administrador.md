@@ -45,6 +45,6 @@ Las áreas que revisan y sus preguntas están en *ISO SGC → Configuración →
 
 ## Recordatorios de vencimiento
 
-Cada mañana el sistema le recuerda por correo al responsable de cada acción, análisis de causas y tarea de la planificación que tiene una fecha límite cerca: un mes antes, tres días antes, el mismo día y, si se venció, una vez por semana.
+Cada mañana el sistema le recuerda al responsable de cada acción, análisis de causas y tarea de la planificación que tiene una fecha límite cerca: un mes antes, tres días antes, el mismo día y, si se venció, una vez por semana. El recordatorio llega por correo, o a la bandeja de Odoo de quien lo eligió así en sus preferencias.
 
-En *ISO SGC → Configuración → Recordatorios enviados* se ve a quién se le avisó, sobre qué y cuándo. Si alguien dice que no recibió un aviso, revisá ahí primero y después que la persona tenga el correo cargado en su usuario.
+En *ISO SGC → Configuración → Recordatorios enviados* se ve a quién se le avisó, sobre qué y cuándo. Si alguien dice que no recibió un aviso, revisá ahí primero, y después cómo recibe las notificaciones esa persona (*Mis preferencias → Notificación*) y que tenga el correo cargado en su usuario.
