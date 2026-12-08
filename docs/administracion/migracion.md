@@ -13,8 +13,8 @@ que haga falta antes de cargar.
 
 ## Dónde están los pasos
 
-- [Cargar el histórico de la app anterior](../pruebas/migracion.md), en el plan de pruebas: el paso a paso para
-  exportar, simular, cargar y comprobar.
+- [Cargar el histórico de la app anterior](../pruebas/migracion.md), en el plan de pruebas: qué comprobar
+  después de la carga.
 - [README de la migración](https://github.com/ffunes-cru/iso_sgc/blob/main/scripts/migracion/README.md): qué
   carga cada script, las equivalencias y qué pasa con las personas que no son usuarios de Odoo.
 
