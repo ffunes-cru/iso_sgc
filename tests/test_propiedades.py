@@ -11,28 +11,37 @@ almost never complete and the invariants would hold without testing anything; wi
 every state and keeps checking that whoever must not do something is refused. A refused operation must leave
 nothing changed.
 
+The same sequences run the daily reminder job on days around the deadlines, and a second test feeds the
+importer of the legacy app with made-up exports in every combination of states.
+
 Hypothesis is not a dependency of the module: without it this test is skipped (the CI installs it and sets
 ISO_REQUIRE_HYPOTHESIS=1, which makes its absence an error). Environment variables:
 
-- ISO_HYPOTHESIS_EXAMPLES: number of sequences (default 60).
+- ISO_HYPOTHESIS_EXAMPLES: number of sequences (default 90) and of exports for the importer (default 60).
 - ISO_HYPOTHESIS_STATS=<file>: write there how many times each operation and transition happened.
 - ISO_HYPOTHESIS_RANDOM=1: different sequences on every run. By default they are always the same, so the CI
   does not fail one day and pass the next.
 """
+import json
 import logging
 import os
+import tempfile
 import unittest
 from collections import Counter
 from datetime import timedelta
+from pathlib import Path
 
 from odoo import fields
 from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 
+from odoo.addons.iso_sgc.tools.reminders import reminder_milestone
+
+from . import test_migracion
 from .common import finding_options
 
 try:
-    from hypothesis import HealthCheck, settings
+    from hypothesis import HealthCheck, given, settings
     from hypothesis import strategies as st
     from hypothesis.stateful import (
         Bundle,
@@ -67,6 +76,14 @@ TASK_TRANSITIONS = {
     ("not_started", "in_progress"), ("not_started", "done"), ("in_progress", "done"), ("done", "in_progress"),
 }
 CLOSED_FINDING = ("completed", "cancelled", "rejected")
+# What is reminded, said again here on purpose: a record somebody still has to do something about. The module has
+# its own definition (`_reminder_domain`); if the two stop agreeing, the test fails.
+STILL_WAITING = {
+    "iso.finding": lambda f: f.state == "pending_analysis" and f.analysis_user_id,
+    "iso.finding.action": lambda a: a.state == "pending" and a.finding_id.state == "pending_action",
+    "iso.calendar.task": lambda t: t.state != "done",
+}
+REMINDER_MODELS = tuple(STILL_WAITING)
 AREAS = ("calidad", "ingenieria", "comercial", "operaciones")
 
 if st:
@@ -76,6 +93,10 @@ if st:
     BY_RESPONSIBLE = st.sampled_from(["resp", "resp", "resp", "admin", "owner", "analyst", "other"])
     BY_PLANNER = st.sampled_from(["analyst", "owner", "analyst", "owner", "admin", "resp", "other"])
     BY_SIGNER = st.sampled_from(["analyst", "resp", "other", "owner", "admin"])
+    # Days the calendar moves before the reminder job runs again: the same day, the next ones, weeks later.
+    DAYS_LATER = st.sampled_from([0, 0, 1, 1, 2, 3, 7])
+    # Where a deadline is moved to, in days from the day of the reminder job: on a milestone or between two.
+    NEW_DEADLINE = st.sampled_from([30, 29, 28, 10, 3, 3, 1, 0, 0, -1, -7, -14])
 
 
 def _state_machine(case, stats):
@@ -104,6 +125,8 @@ def _state_machine(case, stats):
             self.savepoint = env.cr.savepoint()  # every sequence is undone when it ends
             self.ids = {"iso.finding": [], "iso.special.release": [], "iso.change.request": [], "iso.calendar.task": []}
             self.last_state = {}
+            self.reminder_day = 0  # days from today; it only moves forward, as the calendar does
+            self.reminded = {}  # (model, id) -> (somebody was waiting, reminders sent so far)
 
         def teardown(self):
             self.savepoint.close(rollback=True)
@@ -159,7 +182,7 @@ def _state_machine(case, stats):
         def record_finding(self, category):
             vals = {**finding_options(env), "description": "d", "owner_id": users["owner"].id, "category": category}
             if category == "corrective":
-                vals["analysis_user_id"] = users["analyst"].id
+                vals.update(analysis_user_id=users["analyst"].id, analysis_deadline=tomorrow)
             else:
                 vals.update(type_id=False, process_id=False)
             finding = self._as("owner", env["iso.finding"]).create(vals)
@@ -448,6 +471,60 @@ def _state_machine(case, stats):
                 allowed = actor == "admin"  # a finished audit is reopened only by administrators
             self._try(run, f"{operation} task", allowed=allowed)
 
+        # ------------------------------------------------------------ deadline reminders
+        def _waiting(self):
+            """Records of this sequence that somebody still has to do something about, by model."""
+            findings = self._records("iso.finding")
+            records = {"iso.finding": findings, "iso.finding.action": findings.action_ids,
+                       "iso.calendar.task": self._records("iso.calendar.task")}
+            return {name: found.filtered(STILL_WAITING[name]) for name, found in records.items()}
+
+        @rule(later=DAYS_LATER,
+              moves=st.lists(st.tuples(st.sampled_from(REMINDER_MODELS), st.integers(0, 50), NEW_DEADLINE), max_size=2))
+        def run_reminders(self, later, moves):
+            """The daily job, some days after its last run, maybe after somebody gave more (or less) time to
+            something: a new deadline starts over. Whoever the job reminds must be the responsible of something
+            that is still waiting for them, on the milestone of that day, and never twice."""
+            self.reminder_day += later
+            for model, which, days in moves:
+                waiting = self._waiting()[model]
+                if waiting:
+                    record = waiting[which % len(waiting)]
+                    record[record._reminder_deadline] = today + timedelta(days=self.reminder_day + days)
+                    stats["move deadline: done"] += 1
+            env.flush_all()
+            day = today + timedelta(days=self.reminder_day)
+            Reminder = env["iso.reminder"].sudo()
+            for name in Reminder._reminder_models():
+                Model = env[name]
+                deadline, user = Model._reminder_deadline, Model._reminder_user
+                waiting = Model.sudo().search([]).filtered(STILL_WAITING[name])
+                before = Reminder.search([("res_model", "=", name)])
+                sent = {(r.res_id, r.deadline, r.milestone) for r in before}
+
+                def due(rec):
+                    """Milestone `rec` has to be reminded of on `day`, or None."""
+                    done = {m for i, d, m in sent if i == rec.id and d == rec[deadline]}  # noqa: B023
+                    found = rec[deadline] and reminder_milestone(rec[deadline], day, bool(done))  # noqa: B023
+                    return found[0] if found and found[0] not in done else None
+
+                reminded = Model._send_reminders(today=day)
+                env.flush_all()
+                assert reminded <= waiting, f"{name}: reminded about something nobody is waiting for"
+                new = Reminder.search([("res_model", "=", name)]) - before
+                assert len(new) == len(reminded), f"{name}: {len(reminded)} reminded, {len(new)} remembered"
+                for r in new:
+                    rec = Model.sudo().browse(r.res_id)
+                    assert r.milestone == due(rec), f"{name}: reminded of {r.milestone}, {due(rec)} was due"
+                    assert r.deadline == rec[deadline], f"{name}: the reminder is of another deadline"
+                    assert r.user_id == rec[user], f"{name}: the reminder went to somebody who is not the responsible"
+                for rec in waiting - reminded:
+                    assert not due(rec) or not rec._iso_reachable(rec[user]), f"{name}: {due(rec)} was due and not sent"
+                assert not Model._send_reminders(today=day), f"{name}: the same day reminded twice"
+                stats["reminders: sent"] += len(reminded)
+                for milestone in new.mapped("milestone"):
+                    stats[f"reminders: {milestone.split('_week_')[0].replace('overdue_initial', 'overdue')}"] += 1
+
         # ------------------------------------------------------------ invariants
         def _check_transitions(self, records, allowed, label):
             for record in records:
@@ -558,6 +635,23 @@ def _state_machine(case, stats):
                 else:
                     assert len(self._todos(t, t.user_id)) == 1, f"{t.name}: not done without exactly one to-do"
 
+        @invariant()
+        def reminders_are_consistent(self):
+            findings = self._records("iso.finding")
+            records = {"iso.finding": findings, "iso.finding.action": findings.action_ids,
+                       "iso.calendar.task": self._records("iso.calendar.task")}
+            for name in REMINDER_MODELS:
+                waiting = records[name].filtered(STILL_WAITING[name])
+                sent = env["iso.reminder"].sudo().search([("res_model", "=", name), ("res_id", "in", records[name].ids)])
+                keys = [(r.res_id, r.deadline, r.milestone) for r in sent]
+                assert len(keys) == len(set(keys)), f"{name}: the same reminder was sent twice"
+                for rec in records[name]:
+                    count = len(sent.filtered(lambda r: r.res_id == rec.id))  # noqa: B023
+                    was_waiting, previous = self.reminded.get((name, rec.id), (True, 0))
+                    if not was_waiting and rec not in waiting:
+                        assert count == previous, f"{name}: reminded while nobody was waiting for it"
+                    self.reminded[name, rec.id] = (rec in waiting, count)
+
     return IsoSgc
 
 
@@ -584,7 +678,7 @@ class TestProperties(TransactionCase):
         run_state_machine_as_test(
             _state_machine(self, stats),
             settings=settings(
-                max_examples=int(os.environ.get("ISO_HYPOTHESIS_EXAMPLES", "60")),
+                max_examples=int(os.environ.get("ISO_HYPOTHESIS_EXAMPLES", "90")),
                 stateful_step_count=40,
                 derandomize=not os.environ.get("ISO_HYPOTHESIS_RANDOM"),
                 deadline=None,
@@ -607,6 +701,7 @@ class TestProperties(TransactionCase):
             "request: pending_review -> pending_approval", "request: pending_approval -> approved",
             "task: not_started -> done",
             "save analysis: refused", "add action: refused",
+            "reminders: pre_30", "reminders: pre_3", "reminders: day_of", "reminders: overdue",
         }
         self.assertFalse(main - set(stats), "The exploration did not walk the main paths (raise ISO_HYPOTHESIS_EXAMPLES). Seen: "
                          + "; ".join(f"{key} = {n}" for key, n in sorted(stats.items())))
@@ -616,3 +711,165 @@ class TestProperties(TransactionCase):
         missing = sorted(every - set(stats))
         _logger.info("Transitions reached: %s of %s. Not reached: %s", len(every) - len(missing), len(every),
                      ", ".join(missing) or "none")
+
+
+if st:
+    VERIFIED = st.sampled_from([None, True, False])
+    # A finding of the legacy app with its actions, in any combination of states: also the ones the app should
+    # never have left (a completed finding with a pending action) and a state the importer does not know.
+    LEGACY_FINDINGS = st.lists(
+        st.fixed_dictionaries({
+            "status": st.sampled_from([
+                "pending_analysis", "pending_action", "pending_verification", "completed", "cancelled", "rejected",
+                "archived",
+            ]),
+            "improvement": st.booleans(),
+            "verified": VERIFIED,
+            "has_analyst": st.booleans(),
+            "actions": st.lists(
+                st.fixed_dictionaries({
+                    "status": st.sampled_from(["pending", "finished", "cancelled", "rejected", "unknown"]),
+                    "verified": VERIFIED,
+                }),
+                max_size=3,
+            ),
+        }),
+        min_size=1, max_size=5,
+    )
+
+
+@tagged("post_install", "-at_install", "iso_sgc")
+@unittest.skipUnless(st or os.environ.get("ISO_REQUIRE_HYPOTHESIS"), "Hypothesis is not installed (pip install hypothesis)")
+class TestImportProperties(TransactionCase):
+    """The importer of the legacy app, with made-up exports in every combination of states: whatever the export
+    says, nothing is lost without a notice, nobody is mailed, closed things are pending on nobody and running it
+    again changes nothing."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.script = test_migracion.load_script()
+        group = cls.env.ref("iso_sgc.group_iso_user")
+        for login in ("owner", "analyst", "resp"):
+            cls.env["res.users"].with_context(no_reset_password=True).create(
+                {"name": login, "login": f"{login}@example.com", "email": f"{login}@example.com",
+                 "group_ids": [(6, 0, group.ids)]},
+            )
+        cls.env.company.name = "TMC"
+        cls.todo = cls.env.ref("mail.mail_activity_data_todo")
+
+    def _export(self, findings):
+        """Write the export of `findings` (as drawn by Hypothesis) to a folder. Returns (folder, finding docs,
+        action docs)."""
+        make = test_migracion.TestMigracion
+        docs, actions = [], []
+        for number, drawn in enumerate(findings, start=1):
+            extra = {"isVerified": drawn["verified"]} if drawn["verified"] is not None else {}
+            if drawn["improvement"]:
+                extra.update(findingCategory="improvement", type="Mejora", process="Mejora", analysisResponsibleId=None)
+            elif not drawn["has_analyst"]:
+                extra.update(analysisResponsibleId=None)
+            docs.append(make._finding(f"f{number}", number, drawn["status"], **extra))
+            for index, action in enumerate(drawn["actions"]):
+                extra = {"isVerified": action["verified"]} if action["verified"] is not None else {}
+                actions.append(make._action(f"a{number}_{index}", f"f{number}", action["status"], **extra))
+        data = {
+            "users": [{"_id": f"u_{n}", "email": f"{n}@example.com", "displayName": n, "role": "user"}
+                      for n in ("owner", "analyst", "resp")],
+            "findings": docs, "correctiveActions": actions,
+        }
+        folder = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: [p.unlink() for p in folder.iterdir()] and folder.rmdir())
+        for name, content in data.items():
+            (folder / f"{name}.json").write_text(json.dumps(content), encoding="utf-8")
+        return folder, docs, actions
+
+    def _todos(self, records):
+        return records.activity_ids.filtered(lambda a: a.activity_type_id == self.todo)
+
+    def _check(self, findings):
+        env = self.env
+        folder, docs, actions = self._export(findings)
+        mails = env["mail.mail"].sudo().search_count([])
+        imp = self.script.Importer(env, folder, {"empresa_por_defecto": "TMC"}).run()
+
+        # Every document was loaded or left out with a notice.
+        for collection, exported in (("findings", docs), ("correctiveActions", actions)):
+            count = imp.counts[collection]
+            assert count["creados"] + count["omitidos"] == len(exported), f"{collection}: {dict(count)} of {len(exported)}"
+        assert sum(len(refs) for refs in imp.issues.values()) >= sum(c["omitidos"] for c in imp.counts.values()), (
+            "something was left out without a notice")
+        assert env["mail.mail"].sudo().search_count([]) == mails, "the import queued a mail"
+
+        loaded = 0
+        for doc in docs:
+            finding = imp.records.get(("findings", doc["_id"]))
+            if not finding:
+                assert doc["status"] == "archived", f"{doc['status']} finding was left out"
+                continue
+            loaded += 1
+            finding = finding.sudo()
+            pending = finding.action_ids.filtered(lambda a: a.state == "pending")
+            assert finding.state == doc["status"], f"{finding.name}: {doc['status']} arrived as {finding.state}"
+            assert not self._todos(finding.action_ids - pending), f"{finding.name}: a to-do on an action that is not pending"
+            if finding.state != "pending_action":
+                assert not self._todos(finding.action_ids), f"{finding.name}: {finding.state} with a to-do on an action"
+            if finding.state in CLOSED_FINDING:
+                assert not self._todos(finding), f"{finding.name}: {finding.state} with an open to-do"
+                assert not finding.pending_user_ids, f"{finding.name}: {finding.state} and still waits for somebody"
+            if finding.state == "pending_analysis" and finding.analysis_user_id:
+                assert self._todos(finding).user_id == finding.analysis_user_id, f"{finding.name}: the analyst has no to-do"
+            if finding.state == "pending_verification":
+                assert self._todos(finding).user_id == finding.owner_id, f"{finding.name}: the owner has no to-do to verify"
+            for action in pending if finding.state == "pending_action" else ():
+                assert self._todos(action).user_id == action.user_id, f"{finding.name}: a pending action without its to-do"
+        assert loaded == imp.counts["findings"]["creados"]
+        # Of the actions, only the ones in an unknown state or of a finding that was left out stay behind.
+        expected = sum(
+            action["status"] != "unknown"
+            for drawn in findings if drawn["status"] != "archived" for action in drawn["actions"])
+        assert imp.counts["correctiveActions"]["creados"] == expected, (
+            f"{expected} actions had to be loaded, {dict(imp.counts['correctiveActions'])}: {dict(imp.issues)}")
+
+        # Running it again changes nothing.
+        models = ("iso.finding", "iso.finding.action", "mail.activity", "mail.message")
+        before = {m: env[m].sudo().search_count([]) for m in models}
+        again = self.script.Importer(env, folder, {"empresa_por_defecto": "TMC"}).run()
+        assert not sum(c["creados"] for c in again.counts.values()), "the second run created something"
+        assert before == {m: env[m].sudo().search_count([]) for m in models}, "the second run changed something"
+
+        # A finding recorded afterwards gets a number nobody has.
+        owner = env["res.users"].search([("login", "=", "owner@example.com")])
+        analyst = env["res.users"].search([("login", "=", "analyst@example.com")])
+        new = env["iso.finding"].with_user(owner).create(
+            {**finding_options(env), "description": "d", "owner_id": owner.id, "analysis_user_id": analyst.id})
+        same = env["iso.finding"].sudo().search_count([("name", "=", new.name), ("company_id", "=", new.company_id.id)])
+        assert same == 1, f"{new.name} is the number of an imported finding"
+
+    def test_any_export_lands_consistent(self):
+        self.assertIsNotNone(st, "ISO_REQUIRE_HYPOTHESIS is set and Hypothesis is not installed")
+        seen = Counter()
+
+        @settings(
+            max_examples=int(os.environ.get("ISO_HYPOTHESIS_EXAMPLES", "60")),
+            derandomize=not os.environ.get("ISO_HYPOTHESIS_RANDOM"),
+            deadline=None, database=None, suppress_health_check=list(HealthCheck),
+        )
+        @given(findings=LEGACY_FINDINGS)
+        def check(findings):
+            savepoint = self.env.cr.savepoint()  # every export is undone when it ends
+            try:
+                self._check(findings)
+                seen.update(f["status"] for f in findings)
+                seen["exports"] += 1
+                seen["actions"] += sum(len(f["actions"]) for f in findings)
+            finally:
+                savepoint.close(rollback=True)
+                self.env.invalidate_all()
+
+        check()
+        _logger.info("Exports imported: %s", ", ".join(f"{key} = {n}" for key, n in sorted(seen.items())))
+        # The exploration must not be empty: every state of the legacy app has to have been imported.
+        missing = {"pending_analysis", "pending_action", "pending_verification", "completed", "cancelled", "rejected"} - set(seen)
+        self.assertFalse(missing, f"No export had a finding in: {sorted(missing)} (raise ISO_HYPOTHESIS_EXAMPLES)")
+

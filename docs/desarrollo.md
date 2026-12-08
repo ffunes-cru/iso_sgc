@@ -29,12 +29,26 @@ cada paso verifica los invariantes del módulo: por ejemplo, que un hallazgo cer
 actividades pendientes, o que una operación rechazada no cambie nada. Si una secuencia rompe un invariante,
 muestra la más corta que lo rompe.
 
+El mismo archivo prueba dos cosas más:
+
+- **Recordatorios de vencimiento.** Dentro de las secuencias, la tarea diaria corre en días que solo avanzan, a
+  veces después de que alguien movió una fecha límite. Cada aviso tiene que ser para el responsable de algo que
+  todavía lo espera, en el hito de ese día y una sola vez; y lo que vencía ese día no puede quedar sin avisar.
+  Qué cuenta como "todavía lo espera" está escrito de nuevo en el test (`STILL_WAITING`), a propósito: si deja de
+  coincidir con `_reminder_domain` del modelo, el test falla.
+- **Importador del histórico.** Un segundo test le da exportaciones inventadas con hallazgos y acciones en
+  cualquier combinación de estados, también las que la app original no debería haber dejado. Comprueba que
+  nada se pierda sin aviso, que no salga ningún correo, que lo cerrado no quede pendiente de nadie, que volver
+  a correrlo no cambie nada y que el próximo hallazgo no repita un número.
+
 - Hypothesis no es dependencia del módulo: sin él, el test se saltea. El CI lo instala y lo exige.
 - Local: `pip install hypothesis` en el entorno de Odoo, o en una carpeta aparte y `PYTHONPATH=<carpeta>`.
-- `ISO_HYPOTHESIS_EXAMPLES` cambia la cantidad de secuencias (por defecto 60, cerca de un minuto y medio).
+- `ISO_HYPOTHESIS_EXAMPLES` cambia la cantidad de secuencias (por defecto 90, unos dos minutos y medio) y de
+  exportaciones para el importador (por defecto 60, unos segundos).
 - `ISO_HYPOTHESIS_RANDOM=1` las hace distintas en cada corrida. Por defecto son siempre las mismas, para que el
   CI no falle un día sí y otro no.
 - Al agregar un estado o una acción a un flujo, sumar la transición y la regla en ese archivo.
+- Al agregar un modelo con recordatorios, sumarlo a `STILL_WAITING`.
 
 ## Traducciones
 
