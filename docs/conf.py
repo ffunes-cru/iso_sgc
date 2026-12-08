@@ -1,6 +1,6 @@
 """Sitio de documentación (Sphinx): los documentos de docs/ más la referencia del código con grafos de llamadas.
 
-Cómo generarlo: docs/operacion.md, "Sitio de documentación". Necesita Graphviz (el programa `dot`).
+Cómo generarlo: docs/sitio.md. Necesita Graphviz (el programa `dot`).
 """
 import sys
 from pathlib import Path

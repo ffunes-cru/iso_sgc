@@ -3,11 +3,11 @@
 Módulo de Odoo 19 para gestionar el **Sistema de Gestión de la Calidad (ISO 9001)**: hallazgos y acciones
 correctivas, liberaciones especiales, solicitudes de cambio y la planificación anual de auditorías.
 
-## Soy usuario: ¿qué tengo que hacer?
+## Para quien usa el módulo
 
-Entrá por tu rol. Cada página es corta y también se imprime desde Odoo, en *ISO SGC → Guía de uso*.
+Hay una página por rol. Cada una es corta y también se imprime desde Odoo, en *ISO SGC → Guía de uso*.
 
-| Si sos… | Leé |
+| Quién | Página |
 |---|---|
 | Quien carga y sigue un hallazgo | [Dueño de un hallazgo](guia/dueno.md) |
 | Quien analiza la causa y define las acciones | [Responsable del análisis](guia/analista.md) |
@@ -16,25 +16,38 @@ Entrá por tu rol. Cada página es corta y también se imprime desde Odoo, en *I
 | Quien administra el SGC en Odoo | [Administrador ISO](guia/administrador.md) |
 
 Lo que vale para todos (la agenda, los avisos, los adjuntos) está en [Para todos](guia/index.md).
+[Conceptos](conceptos.md) explica el negocio en palabras simples, con un glosario, y [Flujos](flujos.md) muestra
+los estados de cada proceso y qué botón los cambia.
 
-## Quiero entender cómo funciona
+## Para quien lo instala y lo configura
 
-- [Conceptos](conceptos.md): el negocio en palabras simples y el glosario.
-- [Flujos](flujos.md): los estados de cada proceso y qué botón los cambia.
-- [Seguridad](seguridad.md): quién ve y hace qué.
+- [Instalar y actualizar el módulo](administracion/instalar.md) y [dar acceso a los usuarios](administracion/usuarios.md).
+- [Configurar el correo](administracion/correo.md).
+- [Mantener las listas](administracion/listas.md) y [cargar hallazgos desde una planilla](administracion/importar-hallazgos.md).
+- [Problemas comunes](administracion/problemas.md).
 
-## Administro o desarrollo el módulo
+## Para quien cambia el código
 
-- [Operación](operacion.md): instalar, actualizar, correr los tests, traducciones y mails.
-- [Recetas](recetas.md): los cambios más habituales, paso a paso.
 - [Arquitectura](arquitectura.md) y [conceptos de Odoo](odoo.md): cómo está armado y por qué.
+- [Seguridad](seguridad.md): quién ve y hace qué.
+- [Comandos, tests y traducciones](desarrollo.md) y [recetas](recetas.md): los cambios más habituales, paso a paso.
 - [Referencia generada](referencia.md): modelos, campos, permisos y puntos de entrada, sacados del propio Odoo.
+- [Código](codigo/index.md): una página por archivo Python, con el grafo de llamadas de cada función.
+- [Sitio de documentación](sitio.md): cómo se genera y se publica este sitio.
 
 ## Estado
 
 Lo que está hecho y lo que falta se sigue en un solo lugar: los
 [issues del repositorio](https://github.com/ffunes-cru/iso_sgc/issues). Los pedidos que se validaron con el cliente
 y cómo se resolvió cada uno están en [Pedidos validados](PENDIENTES.md).
+
+```{toctree}
+:hidden:
+:caption: Para empezar
+
+conceptos
+flujos
+```
 
 ```{toctree}
 :hidden:
@@ -50,32 +63,14 @@ guia/administrador
 
 ```{toctree}
 :hidden:
-:caption: Cómo funciona
+:caption: Administración
 
-conceptos
-flujos
-seguridad
-```
-
-```{toctree}
-:hidden:
-:caption: Operación
-
-operacion
-recetas
-conflictos
-```
-
-```{toctree}
-:hidden:
-:caption: Pruebas
-
-pruebas/index
-pruebas/migracion
-pruebas/hallazgos
-pruebas/correos
-pruebas/recordatorios
-pruebas/pdf
+administracion/instalar
+administracion/usuarios
+administracion/listas
+administracion/importar-hallazgos
+administracion/correo
+administracion/problemas
 ```
 
 ```{toctree}
@@ -83,7 +78,12 @@ pruebas/pdf
 :caption: Desarrollo
 
 arquitectura
+seguridad
 odoo
+desarrollo
+recetas
+conflictos
+sitio
 referencia
 PENDIENTES
 codigo/index

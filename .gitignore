@@ -1,6 +1,6 @@
 __pycache__/
 *.pyc
 .ruff_cache/
-# Sitio de documentación: se genera con Sphinx (ver docs/operacion.md)
+# Sitio de documentación: se genera con Sphinx (ver docs/sitio.md)
 docs/_build/
 docs/codigo/
