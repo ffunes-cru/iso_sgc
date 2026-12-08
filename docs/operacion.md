@@ -117,9 +117,12 @@ la guía de uso por rol, los flujos con sus diagramas, la operación y la refere
 - `./scripts/docs.sh servir` lo muestra en `http://127.0.0.1:8000` y se actualiza al guardar.
 - El **CI** lo arma en cada push con `--strict` (un enlace roto entre páginas hace fallar el job `docs`) y lo deja
   como artefacto `documentacion`, descargable desde la corrida.
-- **Publicación:** el módulo se instala en el servidor interno de la empresa, y ahí se publica el sitio: es una
-  carpeta de archivos estáticos (`site/`) que sirve el mismo proxy que Odoo, en una ruta como `/docs/iso-sgc/`.
-  No depende de internet.
+- **Publicación:** cada push a `main` que toca `docs/` o `mkdocs.yml` publica el sitio en
+  <https://ffunes-cru.github.io/iso_sgc/> (GitHub Pages, flujo `.github/workflows/docs.yml`). También se puede
+  lanzar a mano desde la pestaña *Actions*. Tarda un par de minutos.
+- **Sin internet:** `site/` es una carpeta de archivos estáticos que no pide nada a la red (el plugin `privacy`
+  baja las fuentes y Mermaid al armarlo). Si hace falta en la red interna, alcanza con copiarla detrás del mismo
+  proxy que Odoo.
 - Al agregar una página, sumarla al `nav` de `mkdocs.yml`: una página fuera de la navegación hace fallar el build.
 
 Doxygen se retiró: la referencia de modelos, campos y permisos es `referencia.md`, generada desde el propio Odoo.

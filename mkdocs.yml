@@ -4,8 +4,11 @@
 #   ./scripts/docs.sh servir    → lo sirve en http://127.0.0.1:8000 y se actualiza al guardar
 #
 # El CI lo arma con --strict: un enlace roto entre páginas hace fallar el build.
+# Cada push a main lo publica en GitHub Pages (.github/workflows/docs.yml).
 site_name: ISO SGC
 site_description: Sistema de gestión de la calidad ISO 9001 en Odoo 19
+site_url: https://ffunes-cru.github.io/iso_sgc/
+repo_url: https://github.com/ffunes-cru/iso_sgc
 docs_dir: docs
 site_dir: site
 use_directory_urls: false  # enlaces a archivos .html: el sitio se puede abrir directo del disco o de un zip
