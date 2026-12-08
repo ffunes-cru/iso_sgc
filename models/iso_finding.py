@@ -26,10 +26,20 @@ class IsoFinding(models.Model):
 
     _name = "iso.finding"
     _description = "ISO finding"
-    _inherit = ["mail.thread", "mail.activity.mixin", "iso.workflow.mixin", "iso.attachment.mixin"]
+    _inherit = [
+        "mail.thread", "mail.activity.mixin", "iso.workflow.mixin", "iso.attachment.mixin", "iso.reminder.mixin",
+    ]
     _order = "id desc"
     _check_company_auto = True
     _mail_post_access = "read"  # anyone who can read a finding may comment on it
+    # The reminder of a finding is about its cause analysis.
+    _reminder_deadline = "analysis_deadline"
+    _reminder_user = "analysis_user_id"
+    _reminder_template = "mail_template_finding_analysis_reminder"
+
+    def _reminder_domain(self):
+        """Findings whose cause analysis is still to be written."""
+        return [("state", "=", "pending_analysis"), ("analysis_user_id", "!=", False)]
 
     name = fields.Char(
         "Number", readonly=True, copy=False, default="New",

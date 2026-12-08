@@ -160,9 +160,14 @@ class IsoCalendarTask(models.Model):
     """
     _name = "iso.calendar.task"
     _description = "ISO calendar task"
-    _inherit = ["mail.thread", "mail.activity.mixin", "iso.workflow.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "iso.workflow.mixin", "iso.reminder.mixin"]
     _order = "date_deadline, id"
     _mail_post_access = "read"
+    _reminder_template = "mail_template_task_reminder"
+
+    def _reminder_domain(self):
+        """Tasks that are not finished."""
+        return [("state", "!=", "done")]
 
     calendar_id = fields.Many2one(
         "iso.calendar", required=True, ondelete="cascade", index=True,

@@ -93,4 +93,59 @@
 </div>
         </field>
     </record>
+
+    <record id="mail_template_finding_analysis_reminder" model="mail.template">
+        <field name="name">ISO: reminder of the cause analysis (to the analysis responsible)</field>
+        <field name="model_id" ref="model_iso_finding"/>
+        <field name="subject">Reminder: the cause analysis of {{ object.name }} {{ object._reminder_text() }}</field>
+        <field name="partner_to">{{ object.analysis_user_id.partner_id.id }}</field>
+        <field name="lang">{{ object.analysis_user_id.lang }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div>
+    <p>Hello <t t-out="object.analysis_user_id.name"/>,</p>
+    <p>The cause analysis of finding <strong t-out="object.name"/> <strong t-out="object._reminder_text()"/>.</p>
+    <p>Deadline: <t t-out="format_date(object.analysis_deadline)"/></p>
+    <p><a t-att-href="object._notify_get_action_link('view')">Open the finding</a></p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_template_action_reminder" model="mail.template">
+        <field name="name">ISO: reminder of an action (to its responsible)</field>
+        <field name="model_id" ref="model_iso_finding_action"/>
+        <field name="subject">Reminder: your action of {{ object.finding_id.name }} {{ object._reminder_text() }}</field>
+        <field name="partner_to">{{ object.user_id.partner_id.id }}</field>
+        <field name="lang">{{ object.user_id.lang }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div>
+    <p>Hello <t t-out="object.user_id.name"/>,</p>
+    <p>Your action of finding <strong t-out="object.finding_id.name"/> <strong t-out="object._reminder_text()"/>.</p>
+    <p><em t-out="object.name"/></p>
+    <p>Deadline: <t t-out="format_date(object.date_deadline)"/></p>
+    <p><a t-att-href="object._notify_get_action_link('view')">Open the action</a></p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_template_task_reminder" model="mail.template">
+        <field name="name">ISO: reminder of a planning task (to its responsible)</field>
+        <field name="model_id" ref="model_iso_calendar_task"/>
+        <field name="subject">Reminder: the task {{ object.name }} {{ object._reminder_text() }}</field>
+        <field name="partner_to">{{ object.user_id.partner_id.id }}</field>
+        <field name="lang">{{ object.user_id.lang }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div>
+    <p>Hello <t t-out="object.user_id.name"/>,</p>
+    <p>The task <strong t-out="object.name"/> of <t t-out="object.calendar_id.name"/> <strong t-out="object._reminder_text()"/>.</p>
+    <p>Deadline: <t t-out="format_date(object.date_deadline)"/></p>
+    <p><a t-att-href="object._notify_get_action_link('view')">Open the task</a></p>
+</div>
+        </field>
+    </record>
 </odoo>

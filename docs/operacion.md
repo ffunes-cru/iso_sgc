@@ -81,8 +81,19 @@ Configuración (la columna *Hallazgos* dice cuántos usan cada una).
   los avisos genéricos de Odoo («Se le asignó…»), que para estas tareas ya no se envían.
 - Los **correos** (asignaciones, resoluciones, avisos) requieren un servidor saliente (`Ajustes → Técnico → Servidores de correo saliente`).
   Sin él, Odoo encola los correos y quedan sin enviar.
-- Los **recordatorios de vencimiento** (30 días, 3 días, el día, vencida) están definidos y testeados en `tools/reminders.py`
-  pero **todavía no hay tarea programada que los use** (pendiente M6).
+- Los **recordatorios de vencimiento** salen solos cada mañana (tarea programada *ISO SGC: recordatorios de
+  vencimiento por correo*, en `Ajustes → Técnico → Acciones planificadas`, donde se cambia la hora o se apaga):
+
+  | Qué se recuerda | A quién | Mientras |
+  |---|---|---|
+  | El análisis de causas de un hallazgo | Al responsable del análisis | El hallazgo está pendiente de análisis |
+  | Una acción | A su responsable | La acción está pendiente y el hallazgo espera acciones |
+  | Una tarea de la planificación | A su responsable | La tarea no está finalizada |
+
+  Se avisa **un mes antes** de la fecha límite, **tres días antes**, **el mismo día** y, una vez vencida, **cada
+  semana** (la regla está en `tools/reminders.py`). Cada aviso sale una sola vez: lo enviado queda en
+  *ISO SGC → Configuración → Recordatorios enviados*. Si se cambia la fecha límite, los avisos empiezan de nuevo
+  para la fecha nueva. A quien no tiene correo cargado no se le avisa, y el aviso queda pendiente hasta que lo tenga.
 
 ## Documentación generada
 
