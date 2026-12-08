@@ -14,16 +14,17 @@ Reemplaza a la aplicación anterior (React + Firebase).
 
 ## Documentación
 
-Toda la documentación está en [`docs/`](docs/index.md) y se publica como un sitio con MkDocs.
+Toda la documentación está en [`docs/`](docs/index.md) y se publica como un sitio en
+<https://ffunes-cru.github.io/iso_sgc/>.
 
 | Para | Empezar por |
 |---|---|
-| Usar el módulo | [Guía de uso por rol](docs/guia/index.md) (también se imprime desde Odoo: *ISO SGC → Guía de uso*) |
-| Entender cómo funciona | [Conceptos](docs/conceptos.md), [flujos](docs/flujos.md) y [seguridad](docs/seguridad.md) |
-| Instalarlo y mantenerlo | [Operación](docs/operacion.md) y [recetas](docs/recetas.md) |
-| Cambiar el código | [Arquitectura](docs/arquitectura.md) y la [referencia generada](docs/referencia.md) |
+| Usar el módulo | [Guía de uso por rol](docs/guia/index.md) (también se imprime desde Odoo: *ISO SGC → Guía de uso*), [conceptos](docs/conceptos.md) y [flujos](docs/flujos.md) |
+| Instalarlo y configurarlo | [Instalar y actualizar](docs/administracion/instalar.md), [usuarios](docs/administracion/usuarios.md), [listas](docs/administracion/listas.md) y [correo](docs/administracion/correo.md) |
+| Cambiar el código | [Arquitectura](docs/arquitectura.md), [seguridad](docs/seguridad.md), [recetas](docs/recetas.md) y la [referencia generada](docs/referencia.md) |
 
-Para ver el sitio: `./scripts/docs.sh servir`.
+Para ver el sitio en la máquina mientras se escribe: `./scripts/docs.sh servir`
+([cómo se genera](docs/sitio.md)).
 
 ## Instalación
 
@@ -33,8 +34,9 @@ Agregar el repositorio al `addons_path` con el nombre `iso_sgc` e instalar:
 ./odoo-bin -d <base> -i iso_sgc --stop-after-init
 ```
 
-Después, dar a cada usuario el grupo **ISO SGC / Usuario** o **Administrador**. Actualizar, correr los tests y
-configurar el correo: ver [Operación](docs/operacion.md).
+Después, dar a cada usuario el grupo **ISO SGC / Usuario** o **Administrador**. Actualizar y configurar el
+correo: ver [Instalar y actualizar](docs/administracion/instalar.md). Correr los tests: ver
+[Comandos, tests y traducciones](docs/desarrollo.md).
 
 ## Estado
 

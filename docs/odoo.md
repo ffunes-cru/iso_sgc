@@ -5,7 +5,7 @@ Documentación oficial: <https://www.odoo.com/documentation/19.0/>.
 
 ## Modelo y registro (ORM)
 Un **modelo** (`iso.finding`) es una tabla; un **registro** es una fila. Se define como clase Python
-(`models/iso_finding.py`); Odoo crea la tabla y los métodos de acceso. Los métodos que empiezan con `_` son
+([models/iso_finding.py](../models/iso_finding.py)); Odoo crea la tabla y los métodos de acceso. Los métodos que empiezan con `_` son
 privados; `action_*` son los que llaman los botones.
 
 ## Campos calculados y `store`
@@ -17,7 +17,7 @@ Sin `store`, como `next_step`, se calcula al leer.
 - `mail.thread` da el **chatter** (mensajes, seguidores, historial de cambios con `tracking=True`).
 - `mail.activity.mixin` da las **actividades** (`activity_schedule`, `activity_feedback`): tareas con fecha límite.
   *Mi agenda* es una vista estándar sobre ellas.
-- Propio: `iso.workflow.mixin` (`models/iso_abstract_workflow.py`) con los ayudantes del flujo.
+- Propio: `iso.workflow.mixin` ([models/iso_abstract_workflow.py](../models/iso_abstract_workflow.py)) con los ayudantes del flujo.
 
 ## Grupos, permisos y reglas de registro
 - **Grupo:** conjunto de usuarios (`ISO SGC / Usuario`).
@@ -47,7 +47,7 @@ con expresiones hacen que cada persona vea solo los botones que le corresponden;
 
 ## Traducciones
 El código está en inglés y el español sale de `i18n/es_AR.po`. Los textos deben escribirse con `self.env._("...")`
-(no con alias) para que Odoo los extraiga. Ver [operación](operacion.md#traducciones).
+(no con alias) para que Odoo los extraiga. Ver [Traducciones](desarrollo.md#traducciones).
 
 ## `group_expand`
 Hace que el tablero kanban muestre las columnas en el orden del flujo, aunque estén vacías

@@ -2,15 +2,35 @@
 # Documentation of the module.
 #   scripts/docs.sh          -> regenerates docs/referencia.md from Odoo's own metadata (throw-away DB).
 #                               Commit it: the tests fail when it is stale.
-#   scripts/docs.sh sitio    -> builds the MkDocs site in site/ (strict: a broken link fails)
-#   scripts/docs.sh servir   -> serves the site on http://127.0.0.1:8000, reloading on save
-# The site needs no Odoo: mkdocs runs with uvx (or with an installed mkdocs-material).
+#   scripts/docs.sh sitio    -> builds the Sphinx site in docs/_build/html (-W: a warning, e.g. a broken link, fails)
+#   scripts/docs.sh servir   -> serves the site on http://127.0.0.1:8000, rebuilding on save
+# The site needs no Odoo, only Graphviz (`dot`): Sphinx runs with uv, or with the packages of
+# docs/requirements.txt already installed (then `servir` serves the built site, without rebuilding).
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
-mkdocs() { if command -v uvx >/dev/null; then uvx --with mkdocs-material mkdocs "$@"; else command mkdocs "$@"; fi; }
+sphinx() {  # sphinx <program> [extra uv arguments] -- <arguments of the program>
+  local program="$1"; shift
+  local extra=()
+  while [ "$1" != "--" ]; do extra+=("$1"); shift; done
+  shift
+  if command -v uv >/dev/null; then
+    uv run --no-project --with-requirements docs/requirements.txt "${extra[@]}" "$program" "$@"
+  else
+    command "$program" "$@"
+  fi
+}
 case "${1:-}" in
-  sitio) cd "$HERE" && mkdocs build --strict && echo "Sitio: $HERE/site/index.html"; exit ;;
-  servir) cd "$HERE" && mkdocs serve; exit ;;
+  sitio)
+    cd "$HERE" && sphinx sphinx-build -- -W --keep-going docs docs/_build/html
+    echo "Sitio: $HERE/docs/_build/html/index.html"; exit ;;
+  servir)
+    cd "$HERE"
+    if command -v uv >/dev/null; then
+      sphinx sphinx-autobuild --with sphinx-autobuild -- docs docs/_build/html --host 127.0.0.1 --port 8000
+    else
+      sphinx sphinx-build -- docs docs/_build/html && python3 -m http.server 8000 --bind 127.0.0.1 -d docs/_build/html
+    fi
+    exit ;;
 esac
 LINK="$(mktemp -d)"   # expose the repo as `iso_sgc`, first in the addons path (see test-odoo.sh)
 ln -s "$HERE" "$LINK/iso_sgc"
