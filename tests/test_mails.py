@@ -106,6 +106,31 @@ class TestMails(TransactionCase):
         self.assertEqual(f.activity_ids.user_id, self.no_email, "the to-do is still scheduled")
 
     # ------------------------------------------------------------ background findings
+    # ------------------------------------------------------------ each person's preference
+    def _inbox(self, record, user):
+        """Subjects of what `user` has about `record` in their Odoo inbox."""
+        notifications = self.env["mail.notification"].sudo().search(
+            [("res_partner_id", "=", user.partner_id.id), ("notification_type", "=", "inbox"),
+             ("mail_message_id.model", "=", record._name), ("mail_message_id.res_id", "=", record.id)],
+        )
+        return notifications.mapped("mail_message_id.subject")
+
+    def test_mail_is_the_default_and_the_inbox_is_empty(self):
+        self.assertEqual(self.analyst.notification_type, "email")
+        f = self._finding()
+        self.assertEqual(self._inbox(f, self.analyst), [])
+
+    def test_who_prefers_odoo_gets_it_in_the_inbox_and_no_mail(self):
+        self.analyst.notification_type = "inbox"
+        f = self._finding()
+        self.assertEqual(self._inbox(f, self.analyst), [f"You were assigned the cause analysis of {f.name}"])
+        self.assertEqual(self._mails(f), [(self.owner.name, f"Finding {f.name} was recorded")])
+
+    def test_the_inbox_needs_no_address(self):
+        self.no_email.notification_type = "inbox"
+        f = self._finding(analysis_user_id=self.no_email.id)
+        self.assertEqual(self._inbox(f, self.no_email), [f"You were assigned the cause analysis of {f.name}"])
+
     def test_background_findings_only_tell_the_action_responsible(self):
         """A change request or special release raises a finding by itself: nobody loaded it by hand."""
         f = self.env["iso.finding"].with_user(self.owner)._create_with_action(

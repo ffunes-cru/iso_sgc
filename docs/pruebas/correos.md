@@ -42,3 +42,12 @@ se puede leer. Para probar que **llegan**, sí hace falta.
 1. Cambiar el idioma de un usuario de prueba a inglés en sus preferencias.
 2. Asignarle una acción.
 3. El correo sale en inglés. A los demás les sigue saliendo en español.
+
+## Recibir los avisos dentro de Odoo
+
+1. Entrar como un usuario de prueba y abrir **Mis preferencias ‣ Notificación**.
+2. Elegir **En Odoo** y guardar.
+3. Con otro usuario, asignarle una acción.
+4. El aviso aparece en la bandeja de entrada de **Conversaciones** del usuario de prueba, y en la cola no hay
+   ningún correo para esa persona.
+5. Volver a **Por correos**: el aviso siguiente sale otra vez por correo.
