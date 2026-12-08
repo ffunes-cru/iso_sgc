@@ -1,0 +1,10 @@
+{
+  "empresas": {"Nombre en la app": "Nombre de la empresa en Odoo"},
+  "empresa_por_defecto": "Nombre en la app, para las solicitudes y planificaciones que no dicen empresa",
+  "usuarios": {"mail.en.la.app@ejemplo.com": "login.en.odoo@ejemplo.com"},
+  "usuarios_faltantes": "omitir",
+  "origenes": {"Valor en la app": "Nombre de la opción en Odoo"},
+  "tipos": {},
+  "procesos": {},
+  "zona_horaria": "America/Argentina/Buenos_Aires"
+}

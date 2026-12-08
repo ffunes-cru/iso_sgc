@@ -95,6 +95,16 @@ Configuración (la columna *Hallazgos* dice cuántos usan cada una).
   *ISO SGC → Configuración → Recordatorios enviados*. Si se cambia la fecha límite, los avisos empiezan de nuevo
   para la fecha nueva. A quien no tiene correo cargado no se le avisa, y el aviso queda pendiente hasta que lo tenga.
 
+## Migración desde la app anterior
+
+El histórico de la app original (hallazgos, acciones, liberaciones, solicitudes de cambio y planificaciones) se
+carga con dos scripts de `scripts/migracion/`: uno exporta de Firestore a una carpeta privada y el otro la importa
+en Odoo **con los estados que tenía cada cosa**, sin mandar correos. Tiene simulación previa y se puede repetir.
+Los pasos, las equivalencias y qué pasa con las personas que no son usuarios de Odoo están en el
+[README de la migración](https://github.com/ffunes-cru/iso_sgc/blob/main/scripts/migracion/README.md).
+
+No confundir con *Configuración → Importar hallazgos*, que carga planillas y sólo crea hallazgos abiertos.
+
 ## Documentación generada
 
 `docs/referencia.md` se genera desde Odoo (`scripts/docs.sh`) y `test_documentacion` falla si quedó desactualizado.
