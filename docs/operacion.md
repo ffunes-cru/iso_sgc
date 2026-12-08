@@ -21,7 +21,7 @@ Las cinco empresas del grupo deben existir como `res.company` en la misma base; 
 | Capturas de pantalla (Chrome headless; `ISO_LANG=es_AR` para español) | `./scripts/screens.sh ./capturas` |
 | Actualizar traducciones | `./scripts/i18n.sh pot` y `./scripts/i18n.sh update` |
 | Regenerar la referencia generada | `./scripts/docs.sh` |
-| Armar el sitio de documentación (en `site/`) | `./scripts/docs.sh sitio` |
+| Armar el sitio de documentación (en `docs/_build/html`) | `./scripts/docs.sh sitio` |
 | Ver el sitio mientras se escribe | `./scripts/docs.sh servir` |
 | Lint con la configuración de Odoo | `ruff check --config ~/odoo_sv/odoo/ruff.toml addons/iso_sgc` |
 
@@ -87,24 +87,21 @@ Configuración (la columna *Hallazgos* dice cuántos usan cada una).
 ## Documentación generada
 
 `docs/referencia.md` se genera desde Odoo (`scripts/docs.sh`) y `test_documentacion` falla si quedó desactualizado.
-## Sitio de documentación (MkDocs)
 
-Toda la documentación está en `docs/` y se publica como un sitio con MkDocs y el tema Material (`mkdocs.yml`):
-la guía de uso por rol, los flujos con sus diagramas, la operación y la referencia generada.
+## Sitio de documentación (Sphinx)
 
-- `./scripts/docs.sh sitio` lo arma en `site/` (no se versiona). Se puede abrir `site/index.html` directo del disco.
+Toda la documentación está en `docs/` y se publica como un sitio con [Sphinx](https://www.sphinx-doc.org/)
+(`docs/conf.py`): la guía de uso por rol, los flujos con sus diagramas, la operación, la referencia generada y
+una página por archivo Python de `models/` y `tools/`, con el grafo de llamadas de cada función.
+
+- `./scripts/docs.sh sitio` lo arma en `docs/_build/html` (no se versiona). Necesita Graphviz (`dot`).
 - `./scripts/docs.sh servir` lo muestra en `http://127.0.0.1:8000` y se actualiza al guardar.
-- El **CI** lo arma en cada push con `--strict` (un enlace roto entre páginas hace fallar el job `docs`) y lo deja
-  como artefacto `documentacion`, descargable desde la corrida.
-- **Publicación:** cada push a `main` que toca `docs/` o `mkdocs.yml` publica el sitio en
-  <https://ffunes-cru.github.io/iso_sgc/> (GitHub Pages, flujo `.github/workflows/docs.yml`). También se puede
-  lanzar a mano desde la pestaña *Actions*. Tarda un par de minutos.
-- **Sin internet:** `site/` es una carpeta de archivos estáticos que no pide nada a la red (el plugin `privacy`
-  baja las fuentes y Mermaid al armarlo). Si hace falta en la red interna, alcanza con copiarla detrás del mismo
-  proxy que Odoo.
-- Al agregar una página, sumarla al `nav` de `mkdocs.yml`: una página fuera de la navegación hace fallar el build.
-
-Doxygen se retiró: la referencia de modelos, campos y permisos es `referencia.md`, generada desde el propio Odoo.
+- El **CI** lo arma en cada push con `-W` (cualquier advertencia, por ejemplo un enlace roto entre páginas, hace
+  fallar el job `docs`) y lo deja como artefacto `documentacion`, descargable desde la corrida.
+- **Dónde se lee:** en <https://ffunes-cru.github.io/iso_sgc/> (GitHub Pages). Cada push a `main` que toca
+  `docs/`, `models/` o `tools/` lo publica (flujo `.github/workflows/docs.yml`). También se puede lanzar a mano
+  desde la pestaña *Actions*. Tarda un par de minutos.
+- Al agregar una página, sumarla a un `toctree` de `docs/index.md`: una página fuera del menú hace fallar el build.
 
 ## Problemas comunes
 
