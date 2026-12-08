@@ -21,10 +21,11 @@ los estados de cada proceso y qué botón los cambia.
 
 ## Para quien lo instala y lo configura
 
+- [Primeros pasos](primeros-pasos.md): de la instalación al primer hallazgo.
 - [Instalar y actualizar el módulo](administracion/instalar.md) y [dar acceso a los usuarios](administracion/usuarios.md).
 - [Mantener las listas](administracion/listas.md) y [cargar hallazgos desde una planilla](administracion/importar-hallazgos.md).
 - [Configurar el correo](administracion/correo.md) y los [recordatorios de vencimiento](administracion/recordatorios.md).
-- [Cargar el histórico de la app anterior](administracion/migracion.md).
+- [Cargar el histórico de la app anterior](administracion/migracion.md), con su [archivo de equivalencias](administracion/migracion-equivalencias.md).
 - [Problemas comunes](administracion/problemas.md).
 - [Plan de pruebas](pruebas/index.md): lo que falta probar a mano, paso a paso.
 
@@ -47,6 +48,7 @@ y cómo se resolvió cada uno están en [Pedidos validados](PENDIENTES.md).
 :hidden:
 :caption: Para empezar
 
+primeros-pasos
 conceptos
 flujos
 ```
@@ -74,6 +76,8 @@ administracion/importar-hallazgos
 administracion/correo
 administracion/recordatorios
 administracion/migracion
+administracion/migracion-exportar
+administracion/migracion-equivalencias
 administracion/problemas
 ```
 

@@ -38,7 +38,7 @@ Al verificar la última acción finalizada:
   el nuevo hereda empresa, categoría, origen, tipo, proceso y descripción, este queda *completado* (las eficaces
   se dan por cumplidas) y cada uno enlaza al otro. Si **cierra sin hallazgo nuevo**, queda *cancelado*.
 
-En los tres casos el resultado queda en el historial y, si lo cargó otra persona, se le avisa al dueño por mail.
+En los tres casos el resultado queda en el historial y, si lo cargó otra persona, se le avisa al dueño.
 
 Una acción *cancelada* no necesita verificación y no impide cerrar. Si **todas** se cancelan, el hallazgo queda *cancelado*.
 

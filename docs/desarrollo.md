@@ -41,7 +41,8 @@ muestra la más corta que lo rompe.
 Los textos se escriben en inglés y el español vive en `i18n/es_AR.po`. Al agregar o cambiar un texto:
 
 1. Regenerar `iso_sgc.pot` con `./scripts/i18n.sh pot`.
-2. Regenerar `es_AR.po` con `./scripts/i18n.sh update`. Conserva lo traducido; lo nuevo queda vacío.
+2. Actualizar `es_AR.po` con `./scripts/i18n.sh update`. Conserva lo traducido; lo nuevo queda vacío. Necesita
+   `msgmerge` (paquete `gettext`).
 3. Traducir las entradas vacías. Vocabulario: *Hallazgo, Acción, Liberación especial, Solicitud de cambio,
    Planificación, Firma, Revisión sectorial*.
 4. Correr los tests. `test_translation` falla si falta alguna entrada, si no coinciden los `%s` o el HTML, o si

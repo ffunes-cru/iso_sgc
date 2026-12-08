@@ -8,7 +8,7 @@ El dueño es quien detecta o recibe el hallazgo y lo sigue hasta el cierre. No h
 2. Elegir la **categoría**: *Correctiva* si es un desvío que necesita análisis de causa, *Mejora* si es una oportunidad.
 3. Completar fecha, **origen** y descripción. En un correctivo también son obligatorios el **tipo** y el **proceso**. Las tres listas las mantiene el administrador ISO; si falta una opción, pedírsela.
 4. En un correctivo, elegir el **responsable del análisis** y su fecha límite.
-5. Guardar. El hallazgo recibe su número (H- para correctivos, M- para mejoras) y al dueño le llega un mail que confirma la carga. Al responsable del análisis le llega el suyo.
+5. Guardar. El hallazgo recibe su número (H- para correctivos, M- para mejoras) y al dueño le llega un aviso que confirma la carga. Al responsable del análisis le llega el suyo.
 
 ## Mientras se trabaja
 

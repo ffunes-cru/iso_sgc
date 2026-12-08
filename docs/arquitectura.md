@@ -65,6 +65,8 @@ distintos (`with_user`).
    de las acciones; la aplicación anterior mantenía arreglos que había que sincronizar manualmente.
 3. **Notificaciones = actividades + chatter.** Cada responsable recibe una *actividad* con fecha límite; se
    completa sola al actuar. Reemplaza a la colección de notificaciones, al webhook de correo y a casi todo el cron.
+   Los avisos y los recordatorios de vencimiento salen por las notificaciones estándar de Odoo (`message_notify`):
+   por correo o a la bandeja de Odoo, según la preferencia de cada persona.
    *Mi agenda* es una vista estándar sobre esas actividades.
 4. **Datos de negocio como datos.** Procesos de auditoría, preguntas de cambio y actividades rutinarias son
    registros editables, no listas en el código. Cada solicitud de cambio guarda **su copia** de las preguntas.

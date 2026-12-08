@@ -15,7 +15,8 @@ Sin un grupo no se ve el menú **ISO SGC**. Los administradores de Odoo reciben 
 
 1. Entrar a **Ajustes ‣ Usuarios** y abrir el usuario.
 2. En los permisos de acceso, en **ISO SGC**, elegir **Usuario** o **Administrador**.
-3. Comprobar que el usuario tenga su correo cargado: sin correo no recibe avisos.
+3. Comprobar que el usuario tenga su correo cargado: sin correo no recibe avisos, salvo que elija leerlos
+   dentro de Odoo.
 4. Guardar.
 
 ## Si alguien no tiene permiso
