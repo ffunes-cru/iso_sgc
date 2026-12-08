@@ -11,7 +11,7 @@ Se hacen en el Odoo donde está instalado el módulo, entrando como **Administra
 | 2 | [Recorrer un hallazgo de punta a punta](hallazgos.md) | La verificación de eficacia y sus tres salidas. | Pendiente |
 | 3 | [Revisar los correos](correos.md) | Que cada aviso le llegue a quien corresponde, con el texto correcto. | Pendiente |
 | 4 | [Probar los recordatorios de vencimiento](recordatorios.md) | Que la tarea programada avise una sola vez. | Pendiente |
-| 5 | [Imprimir los PDF](pdf.md) | Que el avance de la planificación y la guía de uso salgan bien. | Pendiente |
+| 5 | [Imprimir el avance de la planificación](pdf.md) | Que el PDF del avance salga bien y se pueda enviar. | Pendiente |
 
 Conviene respetar el orden: con el histórico cargado, las demás pruebas se hacen sobre casos conocidos.
 

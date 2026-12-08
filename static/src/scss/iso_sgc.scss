@@ -15,3 +15,11 @@
         cursor: default;
     }
 }
+
+// Menu "Documentation": a book icon before the name. Odoo's menus have no icon of their own, so it is drawn
+// here, on the entry of the top bar and on the one of the mobile menu.
+[data-menu-xmlid="iso_sgc.menu_iso_docs"]::before {
+    content: "\f02d"; // fa-book
+    font-family: FontAwesome;
+    margin-right: 0.35em;
+}

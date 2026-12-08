@@ -48,7 +48,6 @@ distintos (`with_user`).
 | [models/iso_audit_process.py](../models/iso_audit_process.py) | Procesos de auditoría y sus cláusulas (`iso.audit.clause`, compartidas entre procesos), plantillas de actividades rutinarias y el alcance de auditoría por empresa. |
 | [tools/approvals.py](../tools/approvals.py), [calendar_rules.py](../tools/calendar_rules.py), [reminders.py](../tools/reminders.py) | **Reglas puras** (sin ORM): estado de una LE/SC, fechas por frecuencia, hitos de recordatorio. Se testean sin base. |
 | [tools/documentacion.py](../tools/documentacion.py) | Genera `docs/referencia.md` desde el ORM. |
-| [tools/guide.py](../tools/guide.py) | Convierte `docs/guia/` en la guía de uso que Odoo imprime en PDF. |
 | `security/` | `iso_security.xml` (grupos), `ir.model.access.csv` (permisos), `iso_rules.xml` (reglas de registro). |
 | `data/` | Secuencias, 12 procesos de auditoría (47 entregables), 10 actividades rutinarias, 8 áreas y 74 preguntas de cambio. Generados desde la aplicación anterior; los editan los administradores. |
 | `views/` | Formularios, listas, kanban, calendarios, pivot, buscadores, asistentes y menús. |

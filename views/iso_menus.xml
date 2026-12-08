@@ -24,7 +24,14 @@
     <menuitem id="menu_iso_report_findings" name="Findings analysis" parent="menu_iso_reports" action="action_iso_findings_analysis" sequence="10"/>
     <menuitem id="menu_iso_report_actions" name="Actions analysis" parent="menu_iso_reports" action="action_iso_actions_analysis" sequence="20"/>
 
-    <menuitem id="menu_iso_guide" name="User guide" parent="menu_iso_root" action="action_iso_guide_wizard" sequence="80"/>
+    <!-- The user documentation lives in the site published from docs/: the menu opens it in another tab.
+         Its book icon is in static/src/scss/iso_sgc.scss. -->
+    <record id="action_iso_docs" model="ir.actions.act_url">
+        <field name="name">Documentation</field>
+        <field name="url">https://ffunes-cru.github.io/iso_sgc/</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_iso_docs" name="Documentation" parent="menu_iso_root" action="action_iso_docs" sequence="80"/>
 
     <menuitem id="menu_iso_config" name="Configuration" parent="menu_iso_root" sequence="90" groups="group_iso_admin"/>
     <menuitem id="menu_iso_config_finding_origins" name="Finding origins" parent="menu_iso_config" action="action_iso_finding_origin" sequence="2"/>
