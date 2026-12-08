@@ -35,3 +35,56 @@ Lo que vale para todos (la agenda, los avisos, los adjuntos) está en [Para todo
 Lo que está hecho y lo que falta se sigue en un solo lugar: los
 [issues del repositorio](https://github.com/ffunes-cru/iso_sgc/issues). Los pedidos que se validaron con el cliente
 y cómo se resolvió cada uno están en [Pedidos validados](PENDIENTES.md).
+
+```{toctree}
+:hidden:
+:caption: Guía de uso
+
+guia/index
+guia/dueno
+guia/analista
+guia/responsable-accion
+guia/revisor
+guia/administrador
+```
+
+```{toctree}
+:hidden:
+:caption: Cómo funciona
+
+conceptos
+flujos
+seguridad
+```
+
+```{toctree}
+:hidden:
+:caption: Operación
+
+operacion
+recetas
+conflictos
+```
+
+```{toctree}
+:hidden:
+:caption: Pruebas
+
+pruebas/index
+pruebas/migracion
+pruebas/hallazgos
+pruebas/correos
+pruebas/recordatorios
+pruebas/pdf
+```
+
+```{toctree}
+:hidden:
+:caption: Desarrollo
+
+arquitectura
+odoo
+referencia
+PENDIENTES
+codigo/index
+```
