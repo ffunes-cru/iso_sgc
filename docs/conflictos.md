@@ -22,7 +22,7 @@ Hay que dejar el texto final correcto y **borrar las tres líneas** `<<<<<<<`, `
 Casi siempre el texto final es *los dos lados juntos*.
 
 ## Paso a paso (en la terminal)
-Ejemplo con la rama `issue-7-liberacion-rechazo`; cambiá el nombre por el de tu PR.
+Ejemplo con la rama `issue-7-liberacion-rechazo`; cambiar el nombre por el de la rama del PR.
 
 1. **Traer lo último y pararse en la rama del PR**
    ```bash
@@ -61,14 +61,16 @@ Ejemplo con la rama `issue-7-liberacion-rechazo`; cambiá el nombre por el de tu
 | `views/*.xml`, `models/*.py` | A mano | Casi siempre *los dos lados*. Revisar que el XML quede bien cerrado; el test `test_all_views_build` lo verifica. |
 | `docs/flujos.md` y otros `.md` | A mano | Dejar los dos textos, en orden lógico. |
 
-> Importante: **no uses `scripts/i18n.sh update`** para arreglar el `.po`. Reformatea el archivo entero y el PR queda
-> con cientos de líneas de ruido. Las traducciones nuevas se agregan a mano al final del `.po`.
+:::{important}
+**No usar `scripts/i18n.sh update`** para arreglar el `.po`. Reformatea el archivo entero y el PR queda con cientos
+de líneas de ruido. Las traducciones nuevas se agregan a mano al final del `.po`.
+:::
 
 ## En la web de GitHub (solo para conflictos chicos)
 En el PR, botón **Resolve conflicts**: por cada conflicto, *Accept current change* (la rama), *Accept incoming change*
 (`main`) o *Accept both changes*; después *Mark as resolved* y *Commit merge*.
 **No sirve para los archivos generados** (`.pot`, `referencia.md`), porque ahí no se puede regenerar ni correr los
-tests. Para esos usá la terminal.
+tests. Para esos, usar la terminal.
 
 ## Cómo evitarlos
 - Mergear los PRs de a uno y, antes del siguiente, traer `main` a su rama.

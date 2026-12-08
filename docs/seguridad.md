@@ -5,6 +5,9 @@ pasa por los grupos de este módulo. Nada se puede hacer sin iniciar sesión.
 
 ## Grupos
 
+Los grupos están definidos en [security/iso_security.xml](../security/iso_security.xml). Cómo se le da uno a un
+usuario: [Dar acceso a los usuarios](administracion/usuarios.md).
+
 | Grupo | Para quién | Notas |
 |---|---|---|
 | **ISO SGC / Usuario** (`group_iso_user`) | Cualquier persona que participe | Implica *Usuario interno* de Odoo. Sin este grupo no se ve el menú ni se accede a los modelos. |
@@ -13,8 +16,8 @@ pasa por los grupos de este módulo. Nada se puede hacer sin iniciar sesión.
 ## Cuatro capas, de afuera hacia adentro
 
 1. **Menú por grupo:** el menú raíz es visible solo para `group_iso_user`; *Configuración* y *Crear planificación*, solo para administradores.
-2. **Permisos de acceso** (`security/ir.model.access.csv`): qué modelos puede leer/escribir/crear/borrar cada grupo. Ver la [matriz generada](referencia.md#permisos-por-modelo).
-3. **Reglas de registro** (`security/iso_rules.xml`): *qué registros*. Resumen:
+2. **Permisos de acceso** ([security/ir.model.access.csv](../security/ir.model.access.csv)): qué modelos puede leer/escribir/crear/borrar cada grupo. Ver la [matriz generada](referencia.md#permisos-por-modelo).
+3. **Reglas de registro** ([security/iso_rules.xml](../security/iso_rules.xml)): *qué registros*. Resumen:
 
    | Regla | Efecto |
    |---|---|
@@ -26,7 +29,8 @@ pasa por los grupos de este módulo. Nada se puede hacer sin iniciar sesión.
    | Revisión y cuestionario: escribe el revisor (o el creador, en borrador) | |
 4. **Validación en el modelo** (la más importante): cada método `action_*` comprueba grupo, pertenencia y estado,
    y el `write()` de cada modelo rechaza cambios directos a campos de estado de quien no es administrador
-   (`_check_protected`). Una llamada RPC a mano no se salta nada.
+   (`_check_protected`, en [models/iso_abstract_workflow.py](../models/iso_abstract_workflow.py)). Una llamada RPC a
+   mano no se salta nada.
 
 ## Quién puede qué (resumen)
 
@@ -48,11 +52,9 @@ pasa por los grupos de este módulo. Nada se puede hacer sin iniciar sesión.
 
 ## Diagnosticar un "no tiene permiso"
 
-1. ¿El usuario tiene el grupo *ISO SGC / Usuario*? (Ajustes → Usuarios).
-2. ¿El registro es de una empresa que el usuario tiene habilitada (selector de empresas, arriba a la derecha)?
-3. ¿Es una auditoría? Solo la ven el administrador, su responsable y con quienes se compartió.
-4. ¿El mensaje habla de "botones del flujo"? Se intentó cambiar un estado a mano: usar el botón correspondiente.
-5. Para ver qué regla aplica: [Referencia → Reglas de registro](referencia.md#reglas-de-registro).
+Los pasos para quien administra están en
+[Dar acceso a los usuarios](administracion/usuarios.md#si-alguien-no-tiene-permiso). Para ver qué regla aplica a
+un modelo: [Referencia, reglas de registro](referencia.md#reglas-de-registro).
 
 ## Lo que **no** hace el módulo
 

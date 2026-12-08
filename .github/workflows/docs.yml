@@ -2,7 +2,7 @@
 #
 # Corre en cada push a la rama principal que toque la documentación, y a mano desde la pestaña Actions.
 # El job `docs` del CI sigue armando el sitio en todas las ramas para detectar enlaces rotos antes del merge.
-# El sitio se genera con Sphinx (docs/conf.py); cómo, en docs/operacion.md.
+# El sitio se genera con Sphinx (docs/conf.py); cómo, en docs/sitio.md.
 name: Documentación
 
 on:
