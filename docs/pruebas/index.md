@@ -3,7 +3,7 @@
 Lo que está programado y con tests automáticos, pero que todavía nadie probó a mano con datos y correo reales.
 Cada página es una prueba: qué hace falta, los pasos y qué tiene que pasar.
 
-Se hacen en el Odoo de la red interna, entrando como **Administrador** de ISO SGC.
+Se hacen en el Odoo donde está instalado el módulo, entrando como **Administrador** de ISO SGC.
 
 | Orden | Prueba | Qué falta comprobar | Estado |
 |---|---|---|---|
