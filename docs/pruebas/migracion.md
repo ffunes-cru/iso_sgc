@@ -5,8 +5,7 @@ original quedaron en Odoo completos y con el estado que tenía cada cosa.
 
 ## Antes de empezar
 
-- El histórico ya está cargado con los scripts de migración. Qué carga cada uno y cómo se usan está en el
-  [README de la migración](https://github.com/ffunes-cru/iso_sgc/blob/main/scripts/migracion/README.md).
+- El histórico ya está cargado, como indica [Cargar el histórico de la app anterior](../administracion/migracion.md).
 - Tener a mano el informe de la carga, con la cantidad de registros *creados* de cada tipo.
 
 :::{important}
@@ -36,4 +35,4 @@ cualquier repositorio y no se mandan por correo ni por chat.
 | Síntoma | Causa probable | Qué hacer |
 |---|---|---|
 | Faltan registros respecto del informe | Un documento con un dato que el importador no esperaba. | Buscar el aviso en el informe y abrir un issue con el texto tal cual sale. |
-| Muchos omitidos por «no es usuario de Odoo» | Faltan usuarios, o tienen otro correo. | Crearlos, o indicarlos en las equivalencias, y volver a cargar. |
+| Muchos omitidos por «no es usuario de Odoo» | Faltan usuarios, o tienen otro correo. | Crearlos, o indicarlos en las [equivalencias](../administracion/migracion-equivalencias.md#personas), y volver a cargar. |

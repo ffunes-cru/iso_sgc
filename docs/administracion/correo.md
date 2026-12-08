@@ -18,7 +18,7 @@ Las actividades de **Mi agenda** y del reloj de Odoo funcionan sin correo.
 
 Sin servidor, Odoo deja los correos en la cola y quedan sin enviar.
 
-## Qué correos manda el módulo
+## Qué avisos manda el módulo
 
 | Cuándo | A quién |
 |---|---|
@@ -31,8 +31,9 @@ Sin servidor, Odoo deja los correos en la cola y quedan sin enviar.
 | Se reasigna un revisor | Al nuevo revisor |
 
 - Cada aviso sale una sola vez y en el idioma de quien lo recibe.
-- Usan las notificaciones estándar de Odoo: cada persona elige cómo recibirlos en **Mis preferencias ‣ Notificación**. *Por correos* es
-  el valor por defecto; con *En Odoo* llegan a la bandeja de entrada de Odoo y no se manda correo.
+- Usan las notificaciones estándar de Odoo: cada persona elige cómo recibirlos en
+  **Mis preferencias ‣ Notificación**. **Por correos** es el valor por defecto; con **En Odoo** llegan a la
+  bandeja de entrada de Odoo y no se manda correo.
 - No se avisa a quien se asignó algo a sí mismo.
 - No se avisa al dueño de los hallazgos que crean solas las liberaciones especiales y las solicitudes de cambio.
 - Reemplazan a los avisos genéricos de Odoo («Se le asignó…»), que para estas tareas ya no se envían.

@@ -45,6 +45,6 @@ Para no esperar, se prepara un caso que cae justo hoy en uno de esos avisos y se
 
 | Síntoma | Causa probable | Qué hacer |
 |---|---|---|
-| No aparece ninguna fila | Las fechas no caen en un aviso, o el responsable no tiene mail. | Revisar las fechas y el mail del usuario. |
+| No aparece ninguna fila | Las fechas no caen en un aviso, o el responsable recibe por correo y no tiene la dirección cargada. | Revisar las fechas y el correo del usuario. |
 | Aparece la fila pero no llega el correo | No hay servidor de correo saliente. | El correo queda en la cola; ver [Revisar los correos](correos.md). |
 | La tarea no corre sola | Está apagada. | Activarla en **Acciones planificadas**. |
