@@ -1,6 +1,6 @@
 """The user guide: read from `docs/guia/<role>.md` and turned into HTML for the printable report.
 
-The Markdown files are the only source: the documentation site (MkDocs) publishes them as they are and the PDF
+The Markdown files are the only source: the documentation site (Sphinx) publishes them as they are and the PDF
 printed from Odoo is rendered from the same text, so the two cannot drift apart. Only the small subset of
 Markdown the guide uses is supported: `#`/`##` headings, paragraphs, `-` and `1.` lists, `**bold**`, `*italic*`
 and `` `code` ``.

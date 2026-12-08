@@ -87,7 +87,7 @@ stateDiagram-v2
     no_iniciada --> en_proceso: Iniciar
     en_proceso --> finalizada: Finalizar
     no_iniciada --> finalizada: Finalizar
-    finalizada --> en_proceso: Reabrir<br/>(auditoría: solo admin)
+    finalizada --> en_proceso: Reabrir<br/>(en una auditoría, solo admin)
 ```
 
 - **Cómo se crea:** *Planificación → Planificaciones anuales → Crear planificación anual* (o el menú del mismo

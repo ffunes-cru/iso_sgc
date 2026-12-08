@@ -1,6 +1,6 @@
 # Guía de uso de ISO SGC
 
-Esta guía explica qué hace cada persona en el módulo. Buscá tu rol y leé esa página; una misma persona puede
+Esta guía explica qué hace cada persona en el módulo. Cada rol tiene su página; una misma persona puede
 tener varios roles.
 
 - **Dueño de un hallazgo:** lo carga, asigna quién analiza la causa y al final verifica si las acciones fueron eficaces.
@@ -11,9 +11,9 @@ tener varios roles.
 
 ## Lo que vale para todos
 
-- **Mi agenda** es la primera pantalla: una lista con todo lo que está esperando por vos, con su fecha límite. Entrá por *ISO SGC → Mi agenda* y abrí cada ítem desde ahí.
+- **Mi agenda** es la primera pantalla: una lista con todo lo que espera a cada persona, con su fecha límite. Se entra por *ISO SGC → Mi agenda* y cada ítem se abre desde ahí.
 - En cada ficha, el recuadro celeste de arriba (**Próximo paso**) dice quién tiene que hacer qué para que avance.
-- Los estados cambian solos con los botones de la ficha. Si un botón no aparece, es porque no te toca a vos o porque todavía no es el momento.
-- Cuando te asignan algo recibís un mail y una actividad en tu agenda. La actividad se cierra sola al usar el botón que corresponde; no hace falta marcarla como hecha.
+- Los estados cambian solos con los botones de la ficha. Si un botón no aparece, es porque le toca a otra persona o porque todavía no es el momento.
+- Cuando se asigna algo, la persona recibe un mail y una actividad en su agenda. La actividad se cierra sola al usar el botón que corresponde; no hace falta marcarla como hecha.
 - Al pasar el mouse por el nombre de un campo aparece su explicación.
-- En cualquier ficha podés adjuntar archivos y dejar mensajes en el historial de la derecha.
+- En cualquier ficha se pueden adjuntar archivos y dejar mensajes en el historial de la derecha.
