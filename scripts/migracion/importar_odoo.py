@@ -696,13 +696,13 @@ def main(env):
         detail = Path(folder) / "personas-faltantes.txt"
         detail.write_text(importer.people_report(), encoding="utf-8")
         detail.chmod(0o600)
-        print(f"\nEl detalle de las personas que faltan quedó en {detail} (tiene mails: no compartirlo).")
+        print(f"\nEl detalle de las personas que faltan quedó en {detail.name}, en la carpeta de datos (tiene mails: no compartirlo).")
     if apply and importer.can_apply:
         env.cr.commit()
         print("\nAPLICADO.")
     else:
         env.cr.rollback()
-        reason = "falta decidir equivalencias" if apply else "simulación; para aplicar: MIGRACION_APLICAR=1"
+        reason = "falta decidir equivalencias" if apply else "simulación"
         print(f"\nNo se guardó nada ({reason}).")
 
 
