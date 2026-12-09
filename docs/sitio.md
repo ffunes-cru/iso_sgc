@@ -41,10 +41,9 @@ o a un archivo del módulo. Los enlaces del `README.md`, que queda fuera del sit
 
 ## Cómo se escribe cada tipo de página
 
-- **Guía de uso** (`docs/guia/`): una página por rol. Odoo imprime estas mismas páginas en PDF, y
-  [tools/guide.py](../tools/guide.py) solo entiende títulos, párrafos, listas, negrita, cursiva y código. No
-  usar tablas, notas ni enlaces ahí. Los menús se escriben en cursiva con flechas (*ISO SGC → Mi agenda*) y los
-  botones en negrita: [tests/test_guide.py](../tests/test_guide.py) comprueba que existan.
+- **Guía de uso** (`docs/guia/`): una página por rol. Es lo que abre el menú **ISO SGC ‣ Documentación** de
+  Odoo. Los menús se escriben en cursiva con flechas (*ISO SGC → Mi agenda*) y los botones en negrita:
+  [tests/test_guide.py](../tests/test_guide.py) comprueba que existan en pantalla.
 - **Administración** (`docs/administracion/`) y **pruebas** (`docs/pruebas/`): una tarea por página, con pasos
   numerados. Menús en negrita con ‣, botones, campos y estados en negrita, tal cual se ven en pantalla. Sin
   nombres técnicos.

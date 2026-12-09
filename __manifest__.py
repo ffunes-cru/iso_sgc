@@ -3,7 +3,7 @@
     "summary": "ISO quality system: findings, corrective actions, special releases, "
     "change requests and audit calendar.",
     "description": "ISO quality management system. See README.md and docs/ in the module.",
-    "version": "19.0.1.12.0",
+    "version": "19.0.1.13.0",
     "category": "Quality",
     "author": "Franco Funes",
     "license": "AGPL-3",
@@ -27,7 +27,6 @@
         "views/iso_ui_views.xml",
         "views/iso_reminder_views.xml",
         "report/iso_calendar_progress.xml",
-        "report/iso_guide.xml",
         "views/iso_menus.xml",
     ],
     "assets": {

@@ -5,7 +5,7 @@ correctivas, liberaciones especiales, solicitudes de cambio y la planificación 
 
 ## Para quien usa el módulo
 
-Hay una página por rol. Cada una es corta y también se imprime desde Odoo, en *ISO SGC → Guía de uso*.
+Hay una página por rol. Desde Odoo se llega acá con el menú **ISO SGC ‣ Documentación**.
 
 | Quién | Página |
 |---|---|

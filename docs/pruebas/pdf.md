@@ -1,9 +1,9 @@
-# Imprimir los PDF
+# Imprimir el avance de la planificación
 
-Comprueba los dos documentos que el módulo arma en PDF. En la máquina de desarrollo no se pudieron ver, porque
-no tiene el programa que los genera; el servidor sí.
+Comprueba el informe de avance, el único documento que el módulo arma en PDF. En la máquina de desarrollo no se
+pudo ver, porque no tiene el programa que lo genera; el servidor sí.
 
-## Avance de la planificación
+## Imprimir y enviar
 
 1. Entrar a **ISO SGC ‣ Planificación ‣ Planificaciones anuales** y abrir una planificación con tareas en
    distintos estados.
@@ -15,15 +15,6 @@ no tiene el programa que los genera; el servidor sí.
 4. Hacer clic en **Enviar avance por mail**. Se abre la ventana de redacción con el PDF ya adjunto.
 5. Elegir un destinatario de prueba y enviar. Revisar en la [cola de correos](correos.md) que el correo lleva
    el PDF.
-
-## Guía de uso
-
-1. Entrar a **ISO SGC ‣ Guía de uso**.
-2. Elegir un rol y hacer clic en **Imprimir la guía**.
-3. Revisar el PDF:
-   - Tiene las secciones de ese rol y no las de los otros.
-   - Los títulos, las listas numeradas y las tablas se ven como en la documentación.
-4. Repetir con cada rol.
 
 ## Si algo sale mal
 
